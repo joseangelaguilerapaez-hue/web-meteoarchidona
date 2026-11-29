@@ -84,6 +84,10 @@ La procedencia de AEMET se muestra siempre. El texto de la IA lleva una nota del
 
 Decidido por José el 29-11-2026: junto al título del texto sale un **altavoz**; al pulsarlo se oye el texto y al pulsarlo otra vez se para. El MP3 lo graba la API con Piper en el VPS en cuanto la IA redacta el texto (no al pulsar), con la voz elegida en Administración → Configuración («Voz de lectura»: masculina o femenina). La API lo anuncia en el campo `audio` de `GET /prediccion/{municipio}/texto`; sin él, no sale el altavoz. El botón es el componente reutilizable `js/componentes/lectura-voz.js`, pensado para cualquier otro texto que se quiera leer. Detalles en `docs/lectura-voz.md` de la API.
 
+### Vídeo del presentador (29-11-2026)
+
+Decidido por José el 29-11-2026: la API monta un vídeo vertical en el que su retrato dibujado lee el texto, con los datos del día, la cámara (directo o timelapse, a elegir en Configuración) de fondo y subtítulos (`docs/presentador-video.md` de la API). Con vídeo, el bloque del presentador enseña la cabecera con el altavoz (para oírlo sin verlo), el vídeo y el texto plegado bajo «Leer el texto»; sin vídeo, el texto como siempre. El vídeo es también un componente propio, `prediccion-video` (`js/componentes/video-presentador.js`), y los administradores tienen el botón «Compartir en Facebook» (`js/componentes/compartir-video.js`). La voz y el vídeo nunca suenan a la vez.
+
 ### Correo
 
 El mismo texto se enviará por correo a los usuarios suscritos. Cada usuario elige cuántas veces al día (una, dos o tres) y a qué horas (por ejemplo 8:00, 14:00 y 20:00, después de cada pasada); a cada hora se le envía el último texto disponible. Depende del sistema de usuarios (`docs/Usuarios.md`).

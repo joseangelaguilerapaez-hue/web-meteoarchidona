@@ -1,0 +1,142 @@
+/*
+ * MeteoArchidona
+ * Vídeo del presentador (js/componentes/video-presentador.js) y su botón
+ * de compartir (js/componentes/compartir-video.js).
+ *
+ * El vídeo es vertical (9:16): en el móvil ocupa el ancho; en el ordenador
+ * se limita la altura para que no obligue a desplazarse.
+ */
+
+.video-presentador {
+    margin: 14px 0 0;
+    display: grid;
+    justify-items: center;
+    gap: 10px;
+}
+
+
+.video-presentador-video {
+    display: block;
+    width: 100%;
+    max-width: min(100%, calc(78vh * 9 / 16));
+    aspect-ratio: 9 / 16;
+    border-radius: 18px;
+    background: var(--bg-deep);
+    border: 1px solid var(--border);
+    object-fit: contain;
+}
+
+
+.video-presentador-componente[hidden] {
+    display: none;
+}
+
+
+.video-presentador-titulo {
+    margin: 0;
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+
+/* «Leer el texto»: el texto del presentador plegado cuando hay vídeo. */
+.presentador-leer {
+    margin-top: 12px;
+}
+
+
+.presentador-leer > summary {
+    cursor: pointer;
+    color: var(--cyan);
+    font-size: 14px;
+    font-weight: 600;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    list-style: none;
+}
+
+
+.presentador-leer > summary::-webkit-details-marker {
+    display: none;
+}
+
+
+.presentador-leer > summary::before {
+    content: "▸";
+    margin-right: 8px;
+    transition: transform 0.15s ease;
+}
+
+
+.presentador-leer[open] > summary::before {
+    transform: rotate(90deg);
+}
+
+
+.presentador-leer > summary:focus-visible {
+    outline: 2px solid var(--cyan);
+    outline-offset: 2px;
+    border-radius: 6px;
+}
+
+
+/* Compartir (solo administradores). */
+.video-compartir {
+    display: grid;
+    gap: 8px;
+    width: 100%;
+    max-width: min(100%, calc(78vh * 9 / 16));
+}
+
+
+.video-compartir-listo {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+
+.video-compartir-boton {
+    min-height: 44px;
+    padding: 0 16px;
+    border: 1px solid var(--border-strong);
+    border-radius: 10px;
+    background: var(--card-soft);
+    color: var(--text);
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+
+.video-compartir-principal {
+    border-color: var(--cyan);
+    color: var(--cyan);
+}
+
+
+.video-compartir-boton:disabled {
+    opacity: 0.6;
+    cursor: progress;
+}
+
+
+.video-compartir-estado {
+    margin: 0;
+    color: var(--text-faint);
+    font-size: 13px;
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+    .presentador-leer > summary::before {
+        transition: none;
+    }
+}
+
+
+/* Fin de fichero: css/video-presentador.css */

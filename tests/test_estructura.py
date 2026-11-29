@@ -321,8 +321,8 @@ class TestFechaEnNombreTimelapse(unittest.TestCase):
     def test_las_paginas_cargan_los_principal_con_version_nueva(self):
         """El navegador guarda /js un año: si cambia principal.js, cambia su ?v= en la página."""
         for pagina, patron in (
-            ("actualidad", r"actualidad/principal\.js\?v=20261129-voz2"),
-            ("administracion", r"administracion/principal\.js\?v=20261129-voz2"),
+            ("actualidad", r"actualidad/principal\.js\?v=20261129-video1"),
+            ("administracion", r"administracion/principal\.js\?v=20261129-video1"),
         ):
             self.assertRegex(leer(RAIZ / "pages" / f"{pagina}.html"), patron)
 
@@ -1502,7 +1502,7 @@ class TestAlertasMeteorologicas(unittest.TestCase):
         self.assertIn('getElementById("portada-avisos")', leer(RAIZ / "js" / "novedades.js"))
         # Si cambia principal.js, la página tiene que pedir la versión nueva
         # (16-11-2026: el móvil se quedó con la vieja y no salía la tira).
-        self.assertIn("js/actualidad/principal.js?v=20261129-voz2", pagina)
+        self.assertIn("js/actualidad/principal.js?v=20261129-video1", pagina)
         # La tira resume también los avisos de la franja (16-11-2026).
         self.assertIn("portada:avisos", codigo)
         self.assertIn("portada:avisos", leer(RAIZ / "js" / "novedades.js"))
@@ -1595,7 +1595,7 @@ class TestCamarasEnVivoUnaCamara(unittest.TestCase):
     def test_versiones_nuevas_hasta_las_paginas(self):
         self.assertIn("camaras-en-vivo.js?v=20261120-destacada1", leer(RAIZ / "js" / "dashboards" / "pintor.js"))
         self.assertIn("camaras-en-vivo.js?v=20261120-destacada1", leer(RAIZ / "js" / "en-vivo.js"))
-        self.assertIn("pintor.js?v=20261129-voz2", leer(RAIZ / "js" / "dashboards" / "actualidad.js"))
+        self.assertIn("pintor.js?v=20261129-video1", leer(RAIZ / "js" / "dashboards" / "actualidad.js"))
         self.assertIn("en-vivo.js?v=20261120-destacada1", leer(RAIZ / "pages" / "en-vivo.html"))
 
 
@@ -1609,18 +1609,18 @@ class TestEditorDashboards(unittest.TestCase):
         self.assertIn('id="contenedorEditorDashboard"', pagina)
         self.assertIn("css/dashboards-editor.css?v=20261117-editor2", pagina)
         principal = leer(RAIZ / "js" / "administracion" / "principal.js")
-        self.assertIn("./dashboards.js?v=20261129-voz2", principal)
+        self.assertIn("./dashboards.js?v=20261129-video1", principal)
 
     def test_el_editor_usa_la_api_publica_y_el_pintor(self):
         editor = leer(RAIZ / "js" / "dashboards" / "editor.js")
         self.assertIn("/dashboards/componentes", editor)
         self.assertIn("/dashboards/valores/", editor)
-        self.assertIn('from "./pintor.js?v=20261129-voz2"', editor)
+        self.assertIn('from "./pintor.js?v=20261129-video1"', editor)
         self.assertIn("componenteOculto", editor)
         # El texto de la API nunca como HTML.
         self.assertNotIn("innerHTML", editor)
         modulo = leer(RAIZ / "js" / "administracion" / "dashboards.js")
-        self.assertIn("../dashboards/editor.js?v=20261129-voz2", modulo)
+        self.assertIn("../dashboards/editor.js?v=20261129-video1", modulo)
         self.assertNotIn("innerHTML", modulo)
 
 
@@ -1631,7 +1631,7 @@ class TestMiWeb(unittest.TestCase):
         pagina = leer(RAIZ / "pages" / "mi-web.html")
         for identificador in ("tituloMiWeb", "estadoMiWeb", "miWebSinSesion", "miWebContenido"):
             self.assertIn(f'id="{identificador}"', pagina)
-        self.assertIn("js/mi-web/pagina.js?v=20261129-voz2", pagina)
+        self.assertIn("js/mi-web/pagina.js?v=20261129-video1", pagina)
         self.assertIn("css/mi-web.css?v=20261117-miweb1", pagina)
 
     def test_menu_desde_la_cabecera(self):
@@ -1648,8 +1648,8 @@ class TestMiWeb(unittest.TestCase):
 
     def test_la_pagina_usa_el_editor_y_el_pintor(self):
         codigo = leer(RAIZ / "js" / "mi-web" / "pagina.js")
-        self.assertIn("../dashboards/editor.js?v=20261129-voz2", codigo)
-        self.assertIn("../dashboards/pintor.js?v=20261129-voz2", codigo)
+        self.assertIn("../dashboards/editor.js?v=20261129-video1", codigo)
+        self.assertIn("../dashboards/pintor.js?v=20261129-video1", codigo)
         self.assertIn("(max-width: 850px)", codigo)
 
     def test_sin_html_desde_la_api(self):
@@ -1963,23 +1963,55 @@ class TestLecturaVoz(unittest.TestCase):
 
     def test_el_presentador_pone_el_altavoz_si_hay_audio(self):
         codigo = leer(RAIZ / "js" / "prediccion" / "presentador.js")
-        self.assertIn('"../componentes/lectura-voz.js?v=20261129-voz1"', codigo)
+        self.assertIn('"../componentes/lectura-voz.js?v=20261129-video1"', codigo)
         self.assertIn("datos.audio", codigo)
 
     def test_la_tendencia_de_15_dias_pone_el_altavoz_si_hay_audio(self):
         codigo = leer(RAIZ / "js" / "modelos-numericos.js")
-        self.assertIn('"./componentes/lectura-voz.js?v=20261129-voz1"', codigo)
+        self.assertIn('"./componentes/lectura-voz.js?v=20261129-video1"', codigo)
         self.assertIn("datos.audio", codigo)
 
     def test_el_presentador_cambia_de_version_en_toda_la_cadena(self):
         """El navegador guarda /js un año: cada importador sube su ?v=."""
         for ruta, texto in (
-            ("js/prediccion-aemet.js", "presentador.js?v=20261129-voz1"),
-            ("js/dashboards/pintor.js", "presentador.js?v=20261129-voz1"),
-            ("js/prediccion.js", "prediccion-aemet.js?v=20261129-voz1"),
-            ("pages/prediccion.html", "js/prediccion.js?v=20261129-voz2"),
-            ("js/prediccion.js", "modelos-numericos.js?v=20261129-voz2"),
-            ("js/dashboards/pintor.js", "modelos-numericos.js?v=20261129-voz2"),
-            ("js/compartir-modelos.js", "modelos-numericos.js?v=20261129-voz2"),
+            ("js/prediccion-aemet.js", "presentador.js?v=20261129-video1"),
+            ("js/dashboards/pintor.js", "presentador.js?v=20261129-video1"),
+            ("js/prediccion.js", "prediccion-aemet.js?v=20261129-video1"),
+            ("pages/prediccion.html", "js/prediccion.js?v=20261129-video1"),
+            ("js/prediccion.js", "modelos-numericos.js?v=20261129-video1"),
+            ("js/dashboards/pintor.js", "modelos-numericos.js?v=20261129-video1"),
+            ("js/compartir-modelos.js", "modelos-numericos.js?v=20261129-video1"),
         ):
             self.assertIn(texto, leer(RAIZ / ruta), ruta)
+
+
+class TestVideoPresentador(unittest.TestCase):
+    """Vídeo del presentador (José, 29-11-2026; docs/presentador-video.md de la API)."""
+
+    def test_componente_y_compartir(self):
+        codigo = leer(RAIZ / "js" / "componentes" / "video-presentador.js")
+        self.assertIn("export function crearVideoPresentador(", codigo)
+        self.assertIn("export function montarVideoPresentador(", codigo)
+        self.assertIn('video.preload = "none"', codigo)
+        self.assertIn('"./lectura-voz.js?v=20261129-video1"', codigo)
+        self.assertIn('"./compartir-video.js?v=20261129-video1"', codigo)
+        self.assertTrue((RAIZ / "css" / "video-presentador.css").is_file())
+        compartir = leer(RAIZ / "js" / "componentes" / "compartir-video.js")
+        self.assertIn("export function ponerBotonCompartirVideo(", compartir)
+
+    def test_el_presentador_pliega_el_texto_si_hay_video(self):
+        codigo = leer(RAIZ / "js" / "prediccion" / "presentador.js")
+        self.assertIn('"../componentes/video-presentador.js?v=20261129-video1"', codigo)
+        self.assertIn('"Leer el texto"', codigo)
+        self.assertIn("raiz.dataset.firma", codigo)
+
+    def test_un_solo_modulo_de_lectura_en_toda_la_web(self):
+        """La voz y el vídeo se coordinan: todos importan la misma versión."""
+        versiones = set()
+        for ruta in (RAIZ / "js").rglob("*.js"):
+            versiones.update(re.findall(r'lectura-voz\.js\?v=([\w-]+)', leer(ruta)))
+        self.assertEqual(versiones, {"20261129-video1"})
+
+    def test_el_pintor_conoce_el_componente(self):
+        pintor = leer(RAIZ / "js" / "dashboards" / "pintor.js")
+        self.assertIn('"prediccion-video": ["/js/componentes/video-presentador.js?v=20261129-video1", "montarVideoPresentador"]', pintor)

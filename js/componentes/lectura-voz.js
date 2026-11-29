@@ -16,6 +16,8 @@
  *   lo estaba, y pulsarlo la para.
  * - La dirección lleva la versión del audio, así que el navegador puede
  *   guardarlo sin miedo a que suene uno viejo.
+ * - pararLectura() y alEmpezarLectura() coordinan la voz con otros
+ *   reproductores de la página (el vídeo del presentador, 29-11-2026).
  */
 
 import {asegurarHoja} from "./comun.js?v=20261104-componentes1";
@@ -67,7 +69,15 @@ function obtenerReproductor() {
 }
 
 
+/* Aviso para el resto de la página (el vídeo del presentador se pausa
+ * cuando empieza una lectura). */
+const EVENTO_LECTURA = "meteoarchidona:lectura-voz";
+
+
 function ponerEstado(estado) {
+    if (estado === "cargando" && estadoActual !== "cargando") {
+        window.dispatchEvent(new CustomEvent(EVENTO_LECTURA, {detail: {url: urlActual}}));
+    }
     estadoActual = estado;
     for (const boton of document.querySelectorAll(`[${ATRIBUTO}]`)) {
         pintarBoton(boton);
@@ -90,6 +100,19 @@ function pintarBoton(boton) {
 
     boton.setAttribute("aria-label", texto);
     boton.title = texto;
+}
+
+
+/* Para la lectura que esté sonando (p. ej., al dar al play de un vídeo). */
+export function pararLectura() {
+    if (!reproductor || estadoActual === "parado") return;
+    parar();
+    ponerEstado("parado");
+}
+
+
+export function alEmpezarLectura(funcion) {
+    window.addEventListener(EVENTO_LECTURA, funcion);
 }
 
 
