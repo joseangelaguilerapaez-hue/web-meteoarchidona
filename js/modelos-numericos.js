@@ -21,6 +21,9 @@
  *
  * - El resumen automático (GET /prediccion-conjuntos/resumen): texto
  *   redactado por IA a partir de las cifras del consenso de los modelos.
+ *   Si la API trae «audio» (el MP3 grabado con Piper en el VPS), junto al
+ *   título sale el altavoz de js/componentes/lectura-voz.js (José,
+ *   29-11-2026).
  * - «Por modelo»: el penacho de un modelo, una línea por escenario
  *   (miembro), la media, la franja 10-90 y la salida operativa del
  *   mismo centro (la determinista de alta resolución; Google no tiene)
@@ -38,6 +41,8 @@
  * altura, no la de Archidona); la nota de la gráfica lo dice. Gráficas en SVG propio, sin
  * librerías. Horas siempre en hora de Madrid.
  */
+
+import {crearBotonVoz, urlAudioApi} from "./componentes/lectura-voz.js?v=20261129-voz1";
 
 const ZONA = "Europe/Madrid";
 const REFRESCO_MS = 30 * 60 * 1000;
@@ -443,7 +448,7 @@ function hayAdministrador() {
 
 function ponerCompartir(tarjeta, texto) {
     if (!hayAdministrador()) return;
-    import("./compartir-modelos.js?v=20261103-compartir2")
+    import("./compartir-modelos.js?v=20261129-voz2")
         .then((modulo) => modulo.ponerBotonCompartir(tarjeta, texto))
         .catch((error) => console.warn("No se pudo cargar «Compartir en Facebook»:", error));
 }
@@ -814,7 +819,14 @@ export function montarModelosNumericos(raiz) {
             if (!datos.texto) throw new Error("sin texto");
 
             resumen.textContent = "";
-            resumen.append(crear("h2", "pred-hoy-titulo", "Tendencia de los próximos 15 días"));
+            const titulo = crear("h2", "pred-hoy-titulo", "Tendencia de los próximos 15 días");
+            if (typeof datos.audio === "string" && datos.audio) {
+                const fila = crear("div", "lectura-voz-titulo");
+                fila.append(titulo, crearBotonVoz(urlAudioApi(datos.audio), "Escuchar la tendencia de los próximos 15 días"));
+                resumen.append(fila);
+            } else {
+                resumen.append(titulo);
+            }
             for (const parrafo of datos.texto.split(/\n\s*\n/)) {
                 if (parrafo.trim()) resumen.append(crear("p", "pred-presentador-texto", parrafo.trim()));
             }
