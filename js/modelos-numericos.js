@@ -42,7 +42,7 @@
  * librerías. Horas siempre en hora de Madrid.
  */
 
-import {crearBotonVoz, urlAudioApi} from "./componentes/lectura-voz.js?v=20261129-voz1";
+import {crearBotonVoz, urlAudioApi} from "./componentes/lectura-voz.js?v=20261129-video1";
 
 const ZONA = "Europe/Madrid";
 const REFRESCO_MS = 30 * 60 * 1000;
@@ -448,7 +448,7 @@ function hayAdministrador() {
 
 function ponerCompartir(tarjeta, texto) {
     if (!hayAdministrador()) return;
-    import("./compartir-modelos.js?v=20261129-voz2")
+    import("./compartir-modelos.js?v=20261129-video1")
         .then((modulo) => modulo.ponerBotonCompartir(tarjeta, texto))
         .catch((error) => console.warn("No se pudo cargar «Compartir en Facebook»:", error));
 }

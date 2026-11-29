@@ -7,7 +7,7 @@
  *
  *     <div data-componente="prediccion-presentador"></div>
  *
- *     import {montarPresentador} from "/js/prediccion/presentador.js?v=20261129-voz1";
+ *     import {montarPresentador} from "/js/prediccion/presentador.js?v=20261129-video1";
  *     montarPresentador(hueco);
  *
  * Lee GET /prediccion/{municipio}/texto (hoy solo existe el de Archidona).
@@ -15,13 +15,20 @@
  * Lectura en voz (José, 29-11-2026): si la API trae «audio» (el MP3 del
  * texto, grabado con Piper en el VPS), junto al título sale el altavoz de
  * js/componentes/lectura-voz.js. Sin audio, no sale.
+ *
+ * Vídeo (José, 29-11-2026): si la API trae «video», el bloque enseña la
+ * cabecera con el altavoz (para quien quiera solo oírlo), el vídeo y el
+ * texto plegado bajo «Leer el texto». Sin vídeo, el texto se ve como
+ * siempre. No se repinta si el texto no ha cambiado, para no cortar el
+ * vídeo o la lectura a quien los está viendo u oyendo.
  */
 
 import {
     PREDICCION_CADA_MS,
     crear, prepararRaiz, municipioDe, pedir, horaDe, cadaRato
 } from "./comun.js?v=20261104-componentes1";
-import {crearBotonVoz, urlAudioApi} from "../componentes/lectura-voz.js?v=20261129-voz1";
+import {crearBotonVoz, urlAudioApi} from "../componentes/lectura-voz.js?v=20261129-video1";
+import {crearVideoPresentador} from "../componentes/video-presentador.js?v=20261129-video1";
 
 
 export function montarPresentador(raiz) {
@@ -43,9 +50,16 @@ export function montarPresentador(raiz) {
 
 
 function pintar(raiz, datos) {
+    const valido = datos && typeof datos.texto === "string" && datos.texto.trim();
+    const firma = valido ? [datos.generado, datos.audio || "", datos.video || ""].join("|") : "";
+
+    // Mismo texto, mismo audio y mismo vídeo: no se toca nada.
+    if (firma && firma === raiz.dataset.firma) return;
+    raiz.dataset.firma = firma;
+
     raiz.textContent = "";
 
-    if (!datos || typeof datos.texto !== "string" || !datos.texto.trim()) {
+    if (!valido) {
         raiz.hidden = true;
         return;
     }
@@ -60,9 +74,20 @@ function pintar(raiz, datos) {
         raiz.append(titulo);
     }
 
+    const video = crearVideoPresentador(datos);
+    let destinoTexto = raiz;
+
+    if (video) {
+        raiz.append(video);
+        const plegado = crear("details", "presentador-leer");
+        plegado.append(crear("summary", null, "Leer el texto"));
+        raiz.append(plegado);
+        destinoTexto = plegado;
+    }
+
     for (const parrafo of datos.texto.split(/\n\s*\n/)) {
         if (parrafo.trim()) {
-            raiz.append(crear("p", "pred-presentador-texto", parrafo.trim()));
+            destinoTexto.append(crear("p", "pred-presentador-texto", parrafo.trim()));
         }
     }
 
@@ -71,7 +96,8 @@ function pintar(raiz, datos) {
 
     raiz.append(crear("p", "pred-presentador-nota",
         "Texto redactado automáticamente" + (hora ? ` a las ${hora}` : "") +
-        ` a partir de la predicción de AEMET${estacion}.`));
+        ` a partir de la predicción de AEMET${estacion}` +
+        (video ? "; voz y vídeo también automáticos." : ".")));
 
     raiz.hidden = false;
 }
