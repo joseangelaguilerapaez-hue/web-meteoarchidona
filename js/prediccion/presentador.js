@@ -7,16 +7,21 @@
  *
  *     <div data-componente="prediccion-presentador"></div>
  *
- *     import {montarPresentador} from "/js/prediccion/presentador.js?v=20261104-componentes1";
+ *     import {montarPresentador} from "/js/prediccion/presentador.js?v=20261129-voz1";
  *     montarPresentador(hueco);
  *
  * Lee GET /prediccion/{municipio}/texto (hoy solo existe el de Archidona).
+ *
+ * Lectura en voz (José, 29-11-2026): si la API trae «audio» (el MP3 del
+ * texto, grabado con Piper en el VPS), junto al título sale el altavoz de
+ * js/componentes/lectura-voz.js. Sin audio, no sale.
  */
 
 import {
     PREDICCION_CADA_MS,
     crear, prepararRaiz, municipioDe, pedir, horaDe, cadaRato
 } from "./comun.js?v=20261104-componentes1";
+import {crearBotonVoz, urlAudioApi} from "../componentes/lectura-voz.js?v=20261129-voz1";
 
 
 export function montarPresentador(raiz) {
@@ -45,7 +50,15 @@ function pintar(raiz, datos) {
         return;
     }
 
-    raiz.append(crear("h2", "pred-hoy-titulo", "El tiempo hoy, contado por MeteoArchidona"));
+    const titulo = crear("h2", "pred-hoy-titulo", "El tiempo hoy, contado por MeteoArchidona");
+
+    if (typeof datos.audio === "string" && datos.audio) {
+        const fila = crear("div", "lectura-voz-titulo");
+        fila.append(titulo, crearBotonVoz(urlAudioApi(datos.audio), "Escuchar el tiempo de hoy"));
+        raiz.append(fila);
+    } else {
+        raiz.append(titulo);
+    }
 
     for (const parrafo of datos.texto.split(/\n\s*\n/)) {
         if (parrafo.trim()) {

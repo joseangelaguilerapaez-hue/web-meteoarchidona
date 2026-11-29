@@ -27,7 +27,7 @@
 
 import {montarAvisos} from "./prediccion/avisos.js?v=20261104-componentes1";
 import {montarAhora} from "./prediccion/ahora.js?v=20261104-componentes1";
-import {montarPresentador} from "./prediccion/presentador.js?v=20261104-componentes1";
+import {montarPresentador} from "./prediccion/presentador.js?v=20261129-voz1";
 import {montarHoy} from "./prediccion/hoy.js?v=20261104-componentes1";
 import {montarHoras} from "./prediccion/horas.js?v=20261104-componentes1";
 import {montarDias} from "./prediccion/dias.js?v=20261104-componentes1";
