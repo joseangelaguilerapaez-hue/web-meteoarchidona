@@ -25,9 +25,10 @@ comprobado en meteoarchidona.com.
 
 ## Hecho (en `main`)
 
+- Vídeo del presentador (José, 29-11-2026; `docs/presentador-video.md` de la API; PR #231, `75c7dcc`, **en el VPS** el 29-11 y **visto por José**). En Predicción, con vídeo: cabecera con el altavoz, el vídeo vertical con su portada «El tiempo con Yoseba» y el texto plegado bajo «Leer el texto»; sin vídeo, el texto como siempre. Componente `prediccion-video` (`js/componentes/video-presentador.js`) para Actualidad, dashboards y Mi web; «Compartir en Facebook» para administradores (`js/componentes/compartir-video.js`); la voz y el vídeo no suenan a la vez. Versiones `20261129-video1` en toda la cadena. Por confirmar: el componente en un dashboard.
 - Lectura en voz alta (José, 29-11-2026; `docs/lectura-voz.md` de la API). Componente reutilizable `js/componentes/lectura-voz.js` (`crearBotonVoz`) con `css/lectura-voz.css`: altavoz que suena y se para al pulsarlo, una sola lectura a la vez en la página. El MP3 lo graba la API con Piper en el VPS, con la voz de Configuración. Está en:
   - la **tendencia de los próximos 15 días** (Modelos numéricos; PR #228, en el VPS en `9d3d3a7`; **comprobado por José** el 29-11);
-  - el **texto del presentador** (PR #227, en el VPS desde `394a565`): por confirmar en meteoarchidona.com con el primer texto del día (el del 28 ya no se sirve).
+  - el **texto del presentador** (PR #227, en el VPS desde `394a565`): **visto por José** en meteoarchidona.com el 29-11 a las 19:20.
 
 - Emisión destacada ahora (PR #215, `051e47f`, en el VPS desde el 21-11-2026 a las 00:13). Componente `emision-destacada` (`js/componentes/emision-destacada.js`) en Actualidad debajo del Vistazo general y en el pintor de dashboards; Administración → Emisión destacada; claves fijas en el catálogo de cámaras. Necesita la API 0076. Comprobado en meteoarchidona.com: sale la panorámica de Los Llanos en directo.
 - Directos de YouTube de En vivo con arranque automático (José, 20-11-2026; PR #209, #210 y #211, **en el VPS** el 20 nov, `1bb0cd1`): sin la portada «Reproducir», el reproductor (youtube-nocookie) arranca solo y en silencio (`autoplay=1&mute=1&playsinline=1`); el sonido se activa con el altavoz de YouTube. Arranque limpio: invisible sobre negro con «Conectando con el directo…» y fundido cuando han pasado 7 s desde que se abre el visor y 4,5 s desde que YouTube avisa por postMessage de que reproduce (tope 12 s), para no enseñar su capa de controles. Textos de privacidad actualizados (ya no prometen que YouTube no se carga hasta pulsar) y deja de llegar VISOR_YOUTUBE / ACTIVACION_VISOR a la auditoría. Versión `?v=20261120-arranque3`. Comprobado por José en el móvil («queda bastante bien»).
@@ -254,3 +255,4 @@ comprobado en meteoarchidona.com.
 - 2026-11-20 · Directos de YouTube que arrancan solos y en silencio, con arranque limpio a los 7 s, en el VPS (`1bb0cd1`, PR #209 a #211); comprobado por José.
 - 2026-11-21 · Emisión destacada ahora en el VPS (`051e47f`, PR #215), con su novedad hasta el 22-11.
 - 2026-11-29 · Lectura en voz: altavoz del presentador (PR #227) y de la tendencia de 15 días (PR #228) en el VPS (`9d3d3a7`); el de la tendencia, comprobado por José.
+- 2026-11-30 · Vídeo del presentador en Predicción (`75c7dcc`, PR #231) con el altavoz y el texto plegado, componente `prediccion-video` y compartir en Facebook; visto por José.
