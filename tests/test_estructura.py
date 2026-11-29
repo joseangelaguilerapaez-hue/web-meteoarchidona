@@ -321,8 +321,8 @@ class TestFechaEnNombreTimelapse(unittest.TestCase):
     def test_las_paginas_cargan_los_principal_con_version_nueva(self):
         """El navegador guarda /js un año: si cambia principal.js, cambia su ?v= en la página."""
         for pagina, patron in (
-            ("actualidad", r"actualidad/principal\.js\?v=20261121-llenar1"),
-            ("administracion", r"administracion/principal\.js\?v=20261126-jornadas1"),
+            ("actualidad", r"actualidad/principal\.js\?v=20261129-voz1"),
+            ("administracion", r"administracion/principal\.js\?v=20261129-voz1"),
         ):
             self.assertRegex(leer(RAIZ / "pages" / f"{pagina}.html"), patron)
 
@@ -1502,7 +1502,7 @@ class TestAlertasMeteorologicas(unittest.TestCase):
         self.assertIn('getElementById("portada-avisos")', leer(RAIZ / "js" / "novedades.js"))
         # Si cambia principal.js, la página tiene que pedir la versión nueva
         # (16-11-2026: el móvil se quedó con la vieja y no salía la tira).
-        self.assertIn("js/actualidad/principal.js?v=20261121-llenar1", pagina)
+        self.assertIn("js/actualidad/principal.js?v=20261129-voz1", pagina)
         # La tira resume también los avisos de la franja (16-11-2026).
         self.assertIn("portada:avisos", codigo)
         self.assertIn("portada:avisos", leer(RAIZ / "js" / "novedades.js"))
@@ -1595,7 +1595,7 @@ class TestCamarasEnVivoUnaCamara(unittest.TestCase):
     def test_versiones_nuevas_hasta_las_paginas(self):
         self.assertIn("camaras-en-vivo.js?v=20261120-destacada1", leer(RAIZ / "js" / "dashboards" / "pintor.js"))
         self.assertIn("camaras-en-vivo.js?v=20261120-destacada1", leer(RAIZ / "js" / "en-vivo.js"))
-        self.assertIn("pintor.js?v=20261121-llenar1", leer(RAIZ / "js" / "dashboards" / "actualidad.js"))
+        self.assertIn("pintor.js?v=20261129-voz1", leer(RAIZ / "js" / "dashboards" / "actualidad.js"))
         self.assertIn("en-vivo.js?v=20261120-destacada1", leer(RAIZ / "pages" / "en-vivo.html"))
 
 
@@ -1609,18 +1609,18 @@ class TestEditorDashboards(unittest.TestCase):
         self.assertIn('id="contenedorEditorDashboard"', pagina)
         self.assertIn("css/dashboards-editor.css?v=20261117-editor2", pagina)
         principal = leer(RAIZ / "js" / "administracion" / "principal.js")
-        self.assertIn("./dashboards.js?v=20261121-llenar1", principal)
+        self.assertIn("./dashboards.js?v=20261129-voz1", principal)
 
     def test_el_editor_usa_la_api_publica_y_el_pintor(self):
         editor = leer(RAIZ / "js" / "dashboards" / "editor.js")
         self.assertIn("/dashboards/componentes", editor)
         self.assertIn("/dashboards/valores/", editor)
-        self.assertIn('from "./pintor.js?v=20261121-llenar1"', editor)
+        self.assertIn('from "./pintor.js?v=20261129-voz1"', editor)
         self.assertIn("componenteOculto", editor)
         # El texto de la API nunca como HTML.
         self.assertNotIn("innerHTML", editor)
         modulo = leer(RAIZ / "js" / "administracion" / "dashboards.js")
-        self.assertIn("../dashboards/editor.js?v=20261121-llenar1", modulo)
+        self.assertIn("../dashboards/editor.js?v=20261129-voz1", modulo)
         self.assertNotIn("innerHTML", modulo)
 
 
@@ -1631,7 +1631,7 @@ class TestMiWeb(unittest.TestCase):
         pagina = leer(RAIZ / "pages" / "mi-web.html")
         for identificador in ("tituloMiWeb", "estadoMiWeb", "miWebSinSesion", "miWebContenido"):
             self.assertIn(f'id="{identificador}"', pagina)
-        self.assertIn("js/mi-web/pagina.js?v=20261121-llenar1", pagina)
+        self.assertIn("js/mi-web/pagina.js?v=20261129-voz1", pagina)
         self.assertIn("css/mi-web.css?v=20261117-miweb1", pagina)
 
     def test_menu_desde_la_cabecera(self):
@@ -1648,8 +1648,8 @@ class TestMiWeb(unittest.TestCase):
 
     def test_la_pagina_usa_el_editor_y_el_pintor(self):
         codigo = leer(RAIZ / "js" / "mi-web" / "pagina.js")
-        self.assertIn("../dashboards/editor.js?v=20261121-llenar1", codigo)
-        self.assertIn("../dashboards/pintor.js?v=20261121-llenar1", codigo)
+        self.assertIn("../dashboards/editor.js?v=20261129-voz1", codigo)
+        self.assertIn("../dashboards/pintor.js?v=20261129-voz1", codigo)
         self.assertIn("(max-width: 850px)", codigo)
 
     def test_sin_html_desde_la_api(self):
@@ -1948,3 +1948,30 @@ class TestFaunaFlora(unittest.TestCase):
             versiones.update(re.findall(r'comun\.js\?v=([\w-]+)', leer(modulo)))
         versiones.update(re.findall(r'orquideas/comun\.js\?v=([\w-]+)', principal))
         self.assertEqual(versiones, {"20261126-jornadas1"})
+
+
+class TestLecturaVoz(unittest.TestCase):
+    """Lectura en voz alta del presentador (José, 29-11-2026; docs/lectura-voz.md de la API)."""
+
+    def test_componente_reutilizable(self):
+        codigo = leer(RAIZ / "js" / "componentes" / "lectura-voz.js")
+        self.assertIn("export function crearBotonVoz(", codigo)
+        self.assertIn("export function urlAudioApi(", codigo)
+        self.assertIn('"/css/lectura-voz.css?v=20261129-voz1"', codigo)
+        self.assertIn("aria-pressed", codigo)
+        self.assertTrue((RAIZ / "css" / "lectura-voz.css").is_file())
+
+    def test_el_presentador_pone_el_altavoz_si_hay_audio(self):
+        codigo = leer(RAIZ / "js" / "prediccion" / "presentador.js")
+        self.assertIn('"../componentes/lectura-voz.js?v=20261129-voz1"', codigo)
+        self.assertIn("datos.audio", codigo)
+
+    def test_el_presentador_cambia_de_version_en_toda_la_cadena(self):
+        """El navegador guarda /js un año: cada importador sube su ?v=."""
+        for ruta, texto in (
+            ("js/prediccion-aemet.js", "presentador.js?v=20261129-voz1"),
+            ("js/dashboards/pintor.js", "presentador.js?v=20261129-voz1"),
+            ("js/prediccion.js", "prediccion-aemet.js?v=20261129-voz1"),
+            ("pages/prediccion.html", "js/prediccion.js?v=20261129-voz1"),
+        ):
+            self.assertIn(texto, leer(RAIZ / ruta), ruta)

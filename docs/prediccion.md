@@ -80,6 +80,10 @@ La procedencia de AEMET se muestra siempre. El texto de la IA lleva una nota del
 - Instrucciones estrictas: usar solo los datos recibidos, no inventar, citar AEMET como fuente.
 - Alcance inicial: hoy y mañana. Más adelante, ya se verá.
 
+### Lectura en voz (29-11-2026)
+
+Decidido por José el 29-11-2026: junto al título del texto sale un **altavoz**; al pulsarlo se oye el texto y al pulsarlo otra vez se para. El MP3 lo graba la API con Piper en el VPS en cuanto la IA redacta el texto (no al pulsar), con la voz elegida en Administración → Configuración («Voz de lectura»: masculina o femenina). La API lo anuncia en el campo `audio` de `GET /prediccion/{municipio}/texto`; sin él, no sale el altavoz. El botón es el componente reutilizable `js/componentes/lectura-voz.js`, pensado para cualquier otro texto que se quiera leer. Detalles en `docs/lectura-voz.md` de la API.
+
 ### Correo
 
 El mismo texto se enviará por correo a los usuarios suscritos. Cada usuario elige cuántas veces al día (una, dos o tres) y a qué horas (por ejemplo 8:00, 14:00 y 20:00, después de cada pasada); a cada hora se le envía el último texto disponible. Depende del sistema de usuarios (`docs/Usuarios.md`).

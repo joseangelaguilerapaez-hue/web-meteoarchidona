@@ -47,7 +47,7 @@ const COMPONENTES = {
     // Predicción
     "prediccion-avisos": ["/js/prediccion/avisos.js?v=20261104-componentes1", "montarAvisos"],
     "prediccion-ahora": ["/js/prediccion/ahora.js?v=20261104-componentes1", "montarAhora"],
-    "prediccion-presentador": ["/js/prediccion/presentador.js?v=20261104-componentes1", "montarPresentador"],
+    "prediccion-presentador": ["/js/prediccion/presentador.js?v=20261129-voz1", "montarPresentador"],
     "prediccion-hoy": ["/js/prediccion/hoy.js?v=20261104-componentes1", "montarHoy"],
     "prediccion-horas": ["/js/prediccion/horas.js?v=20261104-componentes1", "montarHoras"],
     "prediccion-dias": ["/js/prediccion/dias.js?v=20261104-componentes1", "montarDias"],
