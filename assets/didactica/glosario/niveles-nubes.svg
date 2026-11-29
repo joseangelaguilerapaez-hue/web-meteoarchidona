@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-labelledby="t d">
+  <title id="t">Los diez géneros de nubes según su altura</title>
+  <desc id="d">Esquema por pisos. Nubes altas, por encima de unos 6.000 metros: cirro, cirrocúmulo y cirroestrato. Nubes medias, entre unos 2.000 y 7.000 metros: altocúmulo y altoestrato. Nubes bajas, por debajo de unos 2.000 metros: estratocúmulo, estrato y nimboestrato. De desarrollo vertical: cúmulo y cumulonimbo, que puede llegar hasta lo alto de la troposfera.</desc>
+  <!-- MeteoArchidona · Didáctica · gama «Pizarra y tiza» · dibujo propio. Alturas de latitudes medias (OMM). -->
+  <defs>
+    <filter id="tiza" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="5" result="ruido"/>
+      <feDisplacementMap in="SourceGraphic" in2="ruido" scale="2"/>
+    </filter>
+    <radialGradient id="pizarra" cx="50%" cy="40%" r="80%">
+      <stop offset="0" stop-color="#2a4a40"/>
+      <stop offset="1" stop-color="#1b3029"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="500" rx="18" fill="url(#pizarra)"/>
+  <rect x="8" y="8" width="784" height="484" rx="12" fill="none" stroke="#8a6b43" stroke-width="6" opacity=".55"/>
+
+  <!-- Pisos -->
+  <g stroke="#f1f1e6" stroke-width="1.5" stroke-dasharray="6 8" opacity=".45">
+    <line x1="120" y1="170" x2="640" y2="170"/>
+    <line x1="120" y1="320" x2="660" y2="320"/>
+  </g>
+  <line x1="40" y1="455" x2="770" y2="455" stroke="#c9a46b" stroke-width="4" filter="url(#tiza)"/>
+  <g font-family="'Segoe Print','Bradley Hand','Comic Sans MS',sans-serif" fill="#f3d86b" font-size="17">
+    <text x="30" y="70">Altas</text>
+    <text x="30" y="92" font-size="13" fill="#f1f1e6" opacity=".75">más de 6 km</text>
+    <text x="30" y="235">Medias</text>
+    <text x="30" y="257" font-size="13" fill="#f1f1e6" opacity=".75">2 a 7 km</text>
+    <text x="30" y="385">Bajas</text>
+    <text x="30" y="407" font-size="13" fill="#f1f1e6" opacity=".75">hasta 2 km</text>
+  </g>
+
+  <g filter="url(#tiza)" fill="none" stroke="#f1f1e6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Cirro: filamentos -->
+    <path d="M150 80 q40 -30 90 -10 M160 100 q50 -25 110 -8 M175 62 q30 -18 70 -6"/>
+    <!-- Cirrocúmulo: granitos -->
+    <g fill="#f1f1e6" stroke="none" opacity=".85">
+      <circle cx="320" cy="70" r="5"/><circle cx="338" cy="66" r="5"/><circle cx="356" cy="70" r="5"/><circle cx="374" cy="66" r="5"/>
+      <circle cx="328" cy="86" r="5"/><circle cx="346" cy="84" r="5"/><circle cx="364" cy="86" r="5"/><circle cx="382" cy="84" r="5"/>
+    </g>
+    <!-- Cirroestrato: velo -->
+    <path d="M430 92 q90 -22 180 0" stroke-width="10" opacity=".35"/>
+    <path d="M430 92 q90 -22 180 0"/>
+    <!-- Altocúmulo: bolitas en filas -->
+    <path d="M150 230 a14 12 0 0 1 26 -6 a14 12 0 0 1 26 2 a12 10 0 0 1 4 18 h-52 a10 10 0 0 1 -4 -14 z"/>
+    <path d="M220 222 a14 12 0 0 1 26 -6 a14 12 0 0 1 26 2 a12 10 0 0 1 4 18 h-52 a10 10 0 0 1 -4 -14 z"/>
+    <path d="M290 232 a14 12 0 0 1 26 -6 a14 12 0 0 1 26 2 a12 10 0 0 1 4 18 h-52 a10 10 0 0 1 -4 -14 z"/>
+    <!-- Altoestrato: capa gris -->
+    <rect x="420" y="215" width="250" height="34" rx="16" fill="#f1f1e6" fill-opacity=".25"/>
+    <!-- Estratocúmulo -->
+    <path d="M150 380 q15 -26 45 -18 q20 -22 50 -6 q25 -16 48 4 q18 2 14 20 h-150 q-12 -2 -7 0 z" fill="#f1f1e6" fill-opacity=".18"/>
+    <!-- Estrato: capa baja uniforme -->
+    <path d="M325 410 h115" stroke-width="12" opacity=".35"/>
+    <path d="M320 400 h125 M332 420 h100"/>
+    <!-- Nimboestrato con lluvia -->
+    <rect x="458" y="335" width="92" height="50" rx="20" fill="#f1f1e6" fill-opacity=".3"/>
+    <path d="M470 395 l-6 22 M490 395 l-6 22 M510 395 l-6 22 M530 395 l-6 22" stroke="#8fd3e8"/>
+    <!-- Cúmulo -->
+    <path d="M565 440 q-6 -30 22 -34 q4 -28 34 -22 q20 -18 38 6 q24 4 16 34 q12 10 0 16 z" fill="#f1f1e6" fill-opacity=".18"/>
+    <!-- Cumulonimbo: torre hasta el yunque -->
+    <path d="M692 440 Q676 412 700 390 Q680 356 708 332 Q690 296 720 270 Q706 236 734 214 L732 150 Q684 132 650 96 Q720 62 788 80 Q760 112 752 146 L756 208 Q784 222 778 266 Q790 290 780 330 Q790 360 778 392 Q790 418 772 440 Z" fill="#f1f1e6" fill-opacity=".2"/>
+  </g>
+  <path d="M742 300 l-10 22 h12 l-12 24" fill="none" stroke="#f3d86b" stroke-width="3" stroke-linecap="round" filter="url(#tiza)"/>
+
+  <g font-family="'Segoe Print','Bradley Hand','Comic Sans MS',sans-serif" fill="#f1f1e6" font-size="14" text-anchor="middle">
+    <text x="210" y="135">Cirro (Ci)</text>
+    <text x="352" y="120">Cirrocúmulo (Cc)</text>
+    <text x="520" y="122">Cirroestrato (Cs)</text>
+    <text x="246" y="282">Altocúmulo (Ac)</text>
+    <text x="545" y="282">Altoestrato (As)</text>
+    <text x="222" y="438">Estratocúmulo (Sc)</text>
+    <text x="382" y="445">Estrato (St)</text>
+    <text x="504" y="440">Nimboestrato (Ns)</text>
+    <text x="610" y="478">Cúmulo (Cu)</text>
+    <text x="718" y="36" fill="#f3d86b">Cumulonimbo (Cb)</text>
+  </g>
+</svg>

@@ -322,7 +322,7 @@ class TestFechaEnNombreTimelapse(unittest.TestCase):
         """El navegador guarda /js un año: si cambia principal.js, cambia su ?v= en la página."""
         for pagina, patron in (
             ("actualidad", r"actualidad/principal\.js\?v=20261121-llenar1"),
-            ("administracion", r"administracion/principal\.js\?v=20261126-jornadas1"),
+            ("administracion", r"administracion/principal\.js\?v=20261129-glosario1"),
         ):
             self.assertRegex(leer(RAIZ / "pages" / f"{pagina}.html"), patron)
 
@@ -1948,3 +1948,81 @@ class TestFaunaFlora(unittest.TestCase):
             versiones.update(re.findall(r'comun\.js\?v=([\w-]+)', leer(modulo)))
         versiones.update(re.findall(r'orquideas/comun\.js\?v=([\w-]+)', principal))
         self.assertEqual(versiones, {"20261126-jornadas1"})
+
+
+class TestDidactica(unittest.TestCase):
+    """Didáctica · Glosario (José, 29-11-2026; docs/didactica.md de la API)."""
+
+    COMPONENTES = {
+        "glosario": ("glosario.js", "montarGlosario"),
+        "glosario-termino": ("termino.js", "montarTerminoGlosario"),
+        "glosario-del-dia": ("del-dia.js", "montarTerminoDelDia"),
+    }
+
+    def test_cada_componente_exporta_su_funcion_y_esta_en_el_pintor(self):
+        principal = leer(RAIZ / "js" / "didactica.js")
+        pintor = leer(RAIZ / "js" / "dashboards" / "pintor.js")
+        for atributo, (fichero, funcion) in self.COMPONENTES.items():
+            with self.subTest(componente=atributo):
+                codigo = leer(RAIZ / "js" / "didactica" / fichero)
+                self.assertRegex(codigo, rf"export (async )?function {funcion}\(raiz\)")
+                self.assertIn(f'"{atributo}": {funcion}', principal)
+                self.assertIn(f'"{atributo}": ["/js/didactica/{fichero}?v=', pintor)
+                self.assertIn(f'"{funcion}"]', pintor)
+        self.assertIn('data-componente="glosario"', sin_comentarios(RAIZ / "pages" / "didactica.html"))
+
+    def test_sin_id_ni_html_para_poder_repetirlos(self):
+        for fichero in ["comun.js"] + [f for f, _ in self.COMPONENTES.values()]:
+            with self.subTest(fichero=fichero):
+                codigo = leer(RAIZ / "js" / "didactica" / fichero)
+                self.assertNotIn("getElementById", codigo)
+                self.assertNotIn("innerHTML", codigo)
+                self.assertIsNone(re.search(r"\.id\s*=(?!=)", codigo), "asigna un id")
+        self.assertNotIn("innerHTML", leer(RAIZ / "js" / "administracion" / "didactica.js"))
+
+    def test_la_hoja_se_carga_sola_y_lleva_su_gama_pizarra_y_tiza(self):
+        comun = leer(RAIZ / "js" / "didactica" / "comun.js")
+        ruta = re.search(r'"(/css/didactica-componentes\.css\?v=[\w-]+)"', comun)
+        self.assertIsNotNone(ruta)
+        self.assertIn(ruta.group(1).lstrip("/"), leer(RAIZ / "pages" / "didactica.html").replace("../", ""))
+        hoja = leer(RAIZ / "css" / "didactica-componentes.css")
+        for variable in ("--did-pizarra", "--did-marco", "--did-tiza", "--did-amarillo", "--did-celeste"):
+            self.assertIn(variable, hoja)
+        self.assertIn("container-type: inline-size", hoja)
+        self.assertNotIn("--did-", leer(RAIZ / "css" / "paleta.css"))
+
+    def test_una_sola_version_de_comun(self):
+        versiones = set()
+        for modulo in list((RAIZ / "js" / "didactica").glob("*.js")) + [
+            RAIZ / "js" / "didactica.js", RAIZ / "js" / "administracion" / "didactica.js"
+        ]:
+            versiones.update(re.findall(r'comun\.js\?v=([\w-]+)', leer(modulo)))
+        self.assertEqual(versiones, {"20261129-glosario1"})
+
+    def test_la_pagina_y_administracion(self):
+        pagina = sin_comentarios(RAIZ / "pages" / "didactica.html")
+        self.assertRegex(pagina, r'type="module"\s+src="\.\./js/didactica\.js\?v=[\w-]+"')
+        self.assertIn('<body data-seccion="didactica">', pagina)
+        self.assertIn('role="tab"', pagina)
+        self.assertIn('data-pestana="glosario"', pagina)
+        admin = sin_comentarios(RAIZ / "pages" / "administracion.html")
+        self.assertIn('id="modulo-didactica"', admin)
+        self.assertIn('data-modulo="didactica"', admin)
+        self.assertIn("css/didactica-admin.css", admin)
+        self.assertIn('"./didactica.js?v=20261129-glosario1"', leer(RAIZ / "js" / "administracion" / "principal.js"))
+        codigo = leer(RAIZ / "js" / "administracion" / "didactica.js")
+        for ruta in ("/glosario/estado", "/glosario/revision", "/glosario/exportar", "/imagenes/foto", "/categorias"):
+            self.assertIn(ruta, codigo)
+        self.assertIn('modulo.SECCION = "didactica"', leer(RAIZ / "scripts" / "configurar_seccion_didactica.py"))
+
+    def test_los_dibujos_son_svg_propios_y_accesibles(self):
+        carpeta = RAIZ / "assets" / "didactica" / "glosario"
+        dibujos = sorted(carpeta.glob("*.svg"))
+        self.assertTrue(dibujos)
+        for dibujo in dibujos:
+            with self.subTest(dibujo=dibujo.name):
+                texto = leer(dibujo)
+                ET.fromstring(texto)
+                self.assertIn("<title", texto)
+                self.assertIn("<desc", texto)
+                self.assertNotRegex(texto, r'(?:href|src)="https?://(?!www\.w3\.org)')

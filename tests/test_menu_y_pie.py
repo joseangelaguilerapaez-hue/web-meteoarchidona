@@ -59,7 +59,8 @@ class TestMenu(unittest.TestCase):
         # Costas (José, 18-11-2026), detrás de El Olivar. 19 con la Sala de
         # cámaras (José, 20-11-2026), detrás de En vivo. 20 con Orquídeas
         # (José, 25-11-2026), detrás de Costas: privada, solo se ve con permiso.
-        self.assertEqual(len(secciones), 20, secciones)
+        # 21 con Didáctica (José, 29-11-2026), delante de Información.
+        self.assertEqual(len(secciones), 21, secciones)
 
 
 class TestPie(unittest.TestCase):

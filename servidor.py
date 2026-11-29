@@ -61,6 +61,7 @@ SECCIONES = (
     "costas",
     "orquideas",
     "fauna-flora",
+    "didactica",
     "mi-cuenta",
     "mi-web",
     "novedades",
