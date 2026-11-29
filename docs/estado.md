@@ -1,6 +1,6 @@
 # Estado del proyecto — web-meteoarchidona
 
-Última actualización: 2026-11-29.
+Última actualización: 2026-11-20.
 Origen: reconstruido a partir del historial de Git, ramas y pull requests. Lo marcado
 **(por confirmar)** necesita que José lo ratifique o corrija.
 
@@ -24,8 +24,6 @@ No se marca nada como hecho que no esté en `main`, ni como publicado lo que no 
 comprobado en meteoarchidona.com.
 
 ## Hecho (en `main`)
-
-- Lectura en voz del texto del presentador (José, 29-11-2026; PR #227, `394a565`, **en el VPS** el 29-11-2026; API PR #244). Altavoz junto al título del presentador cuando la API trae `audio`: suena y se para al pulsarlo. Componente reutilizable `js/componentes/lectura-voz.js` (`crearBotonVoz`) con `css/lectura-voz.css`; versiones `20261129-voz1` en toda la cadena. Pendiente de verlo en meteoarchidona.com con el primer texto del 29 (por confirmar): el del 28 ya no se sirve.
 
 - Emisión destacada ahora (PR #215, `051e47f`, en el VPS desde el 21-11-2026 a las 00:13). Componente `emision-destacada` (`js/componentes/emision-destacada.js`) en Actualidad debajo del Vistazo general y en el pintor de dashboards; Administración → Emisión destacada; claves fijas en el catálogo de cámaras. Necesita la API 0076. Comprobado en meteoarchidona.com: sale la panorámica de Los Llanos en directo.
 - Directos de YouTube de En vivo con arranque automático (José, 20-11-2026; PR #209, #210 y #211, **en el VPS** el 20 nov, `1bb0cd1`): sin la portada «Reproducir», el reproductor (youtube-nocookie) arranca solo y en silencio (`autoplay=1&mute=1&playsinline=1`); el sonido se activa con el altavoz de YouTube. Arranque limpio: invisible sobre negro con «Conectando con el directo…» y fundido cuando han pasado 7 s desde que se abre el visor y 4,5 s desde que YouTube avisa por postMessage de que reproduce (tope 12 s), para no enseñar su capa de controles. Textos de privacidad actualizados (ya no prometen que YouTube no se carga hasta pulsar) y deja de llegar VISOR_YOUTUBE / ACTIVACION_VISOR a la auditoría. Versión `?v=20261120-arranque3`. Comprobado por José en el móvil («queda bastante bien»).
@@ -251,4 +249,3 @@ comprobado en meteoarchidona.com.
 - 2026-11-20 · Pestaña «Zonas de rayos» de Configuración en el VPS: de 3 × 3 a 7 × 7 en el día (PR #205 a #208); los nombres, de cero.
 - 2026-11-20 · Directos de YouTube que arrancan solos y en silencio, con arranque limpio a los 7 s, en el VPS (`1bb0cd1`, PR #209 a #211); comprobado por José.
 - 2026-11-21 · Emisión destacada ahora en el VPS (`051e47f`, PR #215), con su novedad hasta el 22-11.
-- 2026-11-29 · Altavoz del presentador en el VPS (`394a565`, PR #227); el MP3 lo graba la API con Piper.
