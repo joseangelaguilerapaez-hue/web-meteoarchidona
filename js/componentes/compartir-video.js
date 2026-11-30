@@ -15,7 +15,7 @@
  *   unos segundos.
  */
 
-import {urlApi} from "./video-presentador.js?v=20261201-completa1";
+import {urlApi} from "./video-presentador.js?v=20261201-horizontal1";
 
 
 function crear(etiqueta, clase, texto) {

@@ -3,8 +3,8 @@
  * Vídeo del presentador (js/componentes/video-presentador.js) y su botón
  * de compartir (js/componentes/compartir-video.js).
  *
- * El vídeo es vertical (9:16): en el móvil ocupa el ancho; en el ordenador
- * se limita la altura para que no obligue a desplazarse.
+ * El vídeo es horizontal 16:9 desde el 01-12-2026 (antes, vertical 9:16):
+ * ocupa el ancho de su tarjeta.
  */
 
 .video-presentador {
@@ -19,14 +19,13 @@
 .video-presentador-marco {
     position: relative;
     width: 100%;
-    max-width: min(100%, calc(78vh * 9 / 16));
 }
 
 
 .video-presentador-video {
     display: block;
     width: 100%;
-    aspect-ratio: 9 / 16;
+    aspect-ratio: 16 / 9;
     border-radius: 18px;
     background: var(--bg-deep);
     border: 1px solid var(--border);
@@ -39,8 +38,8 @@
     top: 10px;
     right: 10px;
     z-index: 2;
-    width: 44px;
-    height: 44px;
+    width: 40px;
+    height: 40px;
     display: grid;
     place-items: center;
     padding: 0;
@@ -49,9 +48,42 @@
     background: rgba(0, 0, 0, 0.55);
     color: #fff;
     font: inherit;
-    font-size: 20px;
+    font-size: 18px;
     line-height: 1;
     cursor: pointer;
+    transition: opacity 0.3s ease;
+}
+
+
+/* Antes de empezar, la portada entera es el botón de reproducir (lleva
+   dibujado «Mira el vídeo»). */
+.video-presentador-iniciar {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    border-radius: 18px;
+    background: transparent;
+    cursor: pointer;
+}
+
+
+.video-presentador-iniciar:focus-visible {
+    outline: 3px solid var(--cyan);
+    outline-offset: 2px;
+}
+
+
+/* Mientras suena se esconde, como los controles del reproductor: en 16:9
+   la esquina de arriba a la derecha es la del panel de datos. Antes de
+   empezar, tampoco: taparía el panel de la portada. */
+.video-presentador-marco.sin-empezar .video-presentador-completa,
+.video-presentador-marco.boton-oculto .video-presentador-completa {
+    opacity: 0;
+    pointer-events: none;
 }
 
 
@@ -98,10 +130,10 @@
 
 .video-presentador-marco:fullscreen .video-presentador-video,
 .video-presentador-simulada .video-presentador-video {
-    width: auto;
+    width: 100%;
     height: 100%;
-    max-width: 100%;
-    max-height: 100%;
+    max-width: none;
+    aspect-ratio: auto;
     border: 0;
     border-radius: 0;
     background: #000;
@@ -110,10 +142,10 @@
 
 /* Aparte: un selector -webkit- desconocido anularía la regla entera. */
 .video-presentador-marco:-webkit-full-screen .video-presentador-video {
-    width: auto;
+    width: 100%;
     height: 100%;
-    max-width: 100%;
-    max-height: 100%;
+    max-width: none;
+    aspect-ratio: auto;
     border: 0;
     border-radius: 0;
     background: #000;
@@ -201,7 +233,6 @@ html.con-video-presentador-simulada body {
     display: grid;
     gap: 8px;
     width: 100%;
-    max-width: min(100%, calc(78vh * 9 / 16));
 }
 
 
