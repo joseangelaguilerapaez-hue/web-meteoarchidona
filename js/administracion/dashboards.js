@@ -28,7 +28,7 @@ import {
     peticionJson
 } from "./api.js?v=20261026-cache1";
 
-import {abrirEditor} from "../dashboards/editor.js?v=20261129-video1";
+import {abrirEditor} from "../dashboards/editor.js?v=20261130-quincena1";
 
 
 const RUTA = "/admin/dashboards";
