@@ -18,10 +18,10 @@
  *   lectura se pausa el vídeo: nunca suenan los dos a la vez.
  * - La dirección lleva la versión del vídeo: el navegador puede guardarlo.
  * - Botón de pantalla completa (José, 01-12-2026), como el resto de vídeos.
- *   Safari del iPhone no deja poner en pantalla completa un elemento
- *   (Fullscreen API), igual que en los visores (js/pantalla-simulada.js):
- *   ahí, y si la API dice existir pero no hace nada, el vídeo se saca a una
- *   capa propia que ocupa toda la ventana, con ✕ para volver. Se saca a
+ *   Va a pantalla completa el propio vídeo (01-12-2026; poner el marco se
+ *   deshacía en Android): la del navegador, o el reproductor de Safari en el
+ *   iPhone. Si no hay ninguna, el vídeo se saca a una capa propia que ocupa
+ *   toda la ventana, con ✕ para volver, como en los visores. Se saca a
  *   <body> porque un antepasado con transform o backdrop-filter (las
  *   tarjetas de los dashboards) rompe position: fixed. En Android se gira a
  *   horizontal, como el resto de vídeos.
@@ -33,10 +33,10 @@
  */
 
 import {asegurarHoja} from "./comun.js?v=20261104-componentes1";
-import {alEmpezarLectura, pararLectura} from "./lectura-voz.js?v=20261201-horizontal1";
+import {alEmpezarLectura, pararLectura} from "./lectura-voz.js?v=20261201-horizontal2";
 
 
-const HOJA = "/css/video-presentador.css?v=20261201-horizontal1";
+const HOJA = "/css/video-presentador.css?v=20261201-horizontal2";
 
 const CADA_MS = 15 * 60 * 1000;
 
@@ -105,13 +105,8 @@ function liberarGiro() {
 
 
 function enPantallaNativa(marco) {
-    return document.fullscreenElement === marco || document.webkitFullscreenElement === marco;
-}
-
-
-function nativaDisponible(marco) {
-    const permitida = Boolean(document.fullscreenEnabled || document.webkitFullscreenEnabled);
-    return permitida && Boolean(marco.requestFullscreen || marco.webkitRequestFullscreen);
+    const elemento = document.fullscreenElement || document.webkitFullscreenElement;
+    return Boolean(elemento) && (elemento === marco || marco.contains(elemento));
 }
 
 
@@ -169,14 +164,32 @@ function salirSimulada(marco) {
 }
 
 
+function videoEnPantallaNativa(video) {
+    return document.fullscreenElement === video
+        || document.webkitFullscreenElement === video
+        || Boolean(video.webkitDisplayingFullscreen);
+}
+
+
+/*
+ * José, 01-12-2026: en Android, poner en pantalla completa el marco (vídeo
+ * con sus controles nativos y el botón) se deshacía en una fracción de
+ * segundo. Ahora va a pantalla completa el propio vídeo, como el botón de
+ * sus controles: en Android, la del navegador (y gira a horizontal); en el
+ * iPhone, el reproductor nativo de Safari, que aquí sirve porque los
+ * subtítulos van dentro del vídeo. La simulada queda para quien no tenga
+ * ninguna de las dos.
+ */
 async function alternarPantallaCompleta(marco) {
+
+    const video = marco.querySelector("video");
 
     if (marco.classList.contains(CLASE_SIMULADA)) {
         salirSimulada(marco);
         return;
     }
 
-    if (enPantallaNativa(marco)) {
+    if (document.fullscreenElement || document.webkitFullscreenElement) {
         try {
             if (document.exitFullscreen) await document.exitFullscreen();
             else document.webkitExitFullscreen?.();
@@ -186,31 +199,41 @@ async function alternarPantallaCompleta(marco) {
         return;
     }
 
-    if (!nativaDisponible(marco)) {
+    if (!video) {
         entrarSimulada(marco);
         return;
     }
 
-    try {
-        if (marco.requestFullscreen) {
-            await Promise.race([
-                marco.requestFullscreen(),
-                new Promise((resolver) => window.setTimeout(resolver, ESPERA_NATIVA_MS)),
-            ]);
-        } else {
-            marco.webkitRequestFullscreen();
+    const permitida = Boolean(document.fullscreenEnabled || document.webkitFullscreenEnabled);
+
+    if (permitida && (video.requestFullscreen || video.webkitRequestFullscreen)) {
+        try {
+            if (video.requestFullscreen) {
+                await Promise.race([
+                    video.requestFullscreen({navigationUI: "hide"}),
+                    new Promise((resolver) => window.setTimeout(resolver, ESPERA_NATIVA_MS)),
+                ]);
+            } else {
+                video.webkitRequestFullscreen();
+            }
+        } catch (error) {
+            console.debug("No se pudo entrar en pantalla completa.", error);
         }
-    } catch (error) {
-        console.debug("No se pudo entrar en pantalla completa.", error);
+        if (videoEnPantallaNativa(video)) {
+            girarHorizontal();
+            return;
+        }
+    } else if (typeof video.webkitEnterFullscreen === "function") {
+        // iPhone: el reproductor de Safari (necesita el gesto, sin esperas).
+        try {
+            video.webkitEnterFullscreen();
+            return;
+        } catch (error) {
+            console.debug("Safari no dejó la pantalla completa.", error);
+        }
     }
 
-    if (!enPantallaNativa(marco)) {
-        await new Promise((resolver) => window.setTimeout(resolver, 400));
-    }
-
-    // Algunos iPhone dicen tener la API y luego no hacen nada.
-    if (enPantallaNativa(marco)) girarHorizontal();
-    else entrarSimulada(marco);
+    entrarSimulada(marco);
 }
 
 
@@ -222,8 +245,9 @@ function crearBotonPantallaCompleta(marco) {
         evento.stopPropagation();
         alternarPantallaCompleta(marco);
     });
+    // El evento sale del vídeo (el que va a pantalla completa) y sube al marco.
     const alCambiar = () => {
-        if (!enPantallaNativa(marco)) liberarGiro();
+        if (!document.fullscreenElement && !document.webkitFullscreenElement) liberarGiro();
         ponerEstadoBoton(marco);
     };
     marco.addEventListener("fullscreenchange", alCambiar);
@@ -312,7 +336,7 @@ export function crearVideoPresentador(datos, opciones = {}) {
     figura.append(marco);
 
     if (esAdministrador()) {
-        import("./compartir-video.js?v=20261201-horizontal1")
+        import("./compartir-video.js?v=20261201-horizontal2")
             .then((modulo) => modulo.ponerBotonCompartirVideo(figura, datos, opciones))
             .catch((error) => console.warn("No se pudo cargar «Compartir en Facebook»:", error));
     }
