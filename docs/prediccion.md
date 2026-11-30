@@ -88,6 +88,8 @@ Decidido por José el 29-11-2026: junto al título del texto sale un **altavoz**
 
 Decidido por José el 29-11-2026: la API monta un vídeo vertical en el que su retrato dibujado lee el texto, con los datos del día, la cámara (directo o timelapse, a elegir en Configuración) de fondo y subtítulos (`docs/presentador-video.md` de la API). Con vídeo, el bloque del presentador enseña la cabecera con el altavoz (para oírlo sin verlo), el vídeo y el texto plegado bajo «Leer el texto»; sin vídeo, el texto como siempre. El vídeo es también un componente propio, `prediccion-video` (`js/componentes/video-presentador.js`), y los administradores tienen el botón «Compartir en Facebook» (`js/componentes/compartir-video.js`). La voz y el vídeo nunca suenan a la vez.
 
+La tendencia de los próximos 15 días (Modelos numéricos) tiene también su vídeo, «La quincena con Yoseba» (30-11-2026), con una gráfica de la quincena y su titular: en su tarjeta, el altavoz, el vídeo y el texto plegado bajo «Leer el texto».
+
 ### Correo
 
 El mismo texto se enviará por correo a los usuarios suscritos. Cada usuario elige cuántas veces al día (una, dos o tres) y a qué horas (por ejemplo 8:00, 14:00 y 20:00, después de cada pasada); a cada hora se le envía el último texto disponible. Depende del sistema de usuarios (`docs/Usuarios.md`).

@@ -20,10 +20,10 @@
  */
 
 import {asegurarHoja} from "./comun.js?v=20261104-componentes1";
-import {alEmpezarLectura, pararLectura} from "./lectura-voz.js?v=20261129-video1";
+import {alEmpezarLectura, pararLectura} from "./lectura-voz.js?v=20261130-quincena1";
 
 
-const HOJA = "/css/video-presentador.css?v=20261129-video1";
+const HOJA = "/css/video-presentador.css?v=20261130-quincena1";
 
 const CADA_MS = 15 * 60 * 1000;
 
@@ -62,10 +62,13 @@ function esAdministrador() {
 
 /*
  * El reproductor vertical con su portada. datos: la respuesta de
- * /prediccion/{municipio}/texto (video, portada, texto, generado). Devuelve
- * null si no hay vídeo.
+ * /prediccion/{municipio}/texto o de /prediccion-conjuntos/resumen (video,
+ * portada, texto, generado). Devuelve null si no hay vídeo.
+ *
+ * opciones (30-11-2026, para la tendencia de 15 días): etiqueta (para el
+ * lector de pantalla), atribucion y enlace (para el texto de Facebook).
  */
-export function crearVideoPresentador(datos) {
+export function crearVideoPresentador(datos, opciones = {}) {
     if (!datos || typeof datos.video !== "string" || !datos.video) return null;
 
     asegurarHoja(HOJA);
@@ -82,14 +85,14 @@ export function crearVideoPresentador(datos) {
     video.setAttribute("playsinline", "");
     video.src = urlApi(datos.video);
     if (datos.portada) video.poster = urlApi(datos.portada);
-    video.setAttribute("aria-label", "Vídeo: el tiempo de hoy contado por el presentador de MeteoArchidona");
+    video.setAttribute("aria-label", opciones.etiqueta || "Vídeo: el tiempo de hoy contado por el presentador de MeteoArchidona");
     video.addEventListener("play", () => pararLectura());
 
     figura.append(video);
 
     if (esAdministrador()) {
-        import("./compartir-video.js?v=20261129-video1")
-            .then((modulo) => modulo.ponerBotonCompartirVideo(figura, datos))
+        import("./compartir-video.js?v=20261130-quincena1")
+            .then((modulo) => modulo.ponerBotonCompartirVideo(figura, datos, opciones))
             .catch((error) => console.warn("No se pudo cargar «Compartir en Facebook»:", error));
     }
 

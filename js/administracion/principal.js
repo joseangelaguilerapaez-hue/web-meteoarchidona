@@ -973,7 +973,7 @@ async function cargarModuloDashboards(){
 
     if(promesaModuloDashboards === null){
         promesaModuloDashboards = import(
-            "./dashboards.js?v=20261129-video1"
+            "./dashboards.js?v=20261130-quincena1"
         );
     }
 

@@ -15,7 +15,7 @@
  *   unos segundos.
  */
 
-import {urlApi} from "./video-presentador.js?v=20261129-video1";
+import {urlApi} from "./video-presentador.js?v=20261130-quincena1";
 
 
 function crear(etiqueta, clase, texto) {
@@ -26,9 +26,12 @@ function crear(etiqueta, clase, texto) {
 }
 
 
-function textoPublicacion(datos) {
+function textoPublicacion(datos, opciones = {}) {
     const texto = (datos.texto || "").trim();
-    return `${texto}\n\nPredicción de AEMET. Texto, voz y vídeo automáticos de MeteoArchidona.\nhttps://meteoarchidona.com/prediccion`;
+    const titular = (datos.titular || "").trim();
+    const atribucion = opciones.atribucion || "Predicción de AEMET. Texto, voz y vídeo automáticos de MeteoArchidona.";
+    const enlace = opciones.enlace || "https://meteoarchidona.com/prediccion";
+    return `${titular ? titular + "\n\n" : ""}${texto}\n\n${atribucion}\n${enlace}`;
 }
 
 
@@ -74,7 +77,7 @@ function descargar(fichero) {
 }
 
 
-export function ponerBotonCompartirVideo(contenedor, datos) {
+export function ponerBotonCompartirVideo(contenedor, datos, opciones = {}) {
     contenedor.querySelector(".video-compartir")?.remove();
 
     const panel = crear("div", "video-compartir");
@@ -86,7 +89,7 @@ export function ponerBotonCompartirVideo(contenedor, datos) {
     panel.append(preparar, estado);
     contenedor.append(panel);
 
-    const texto = textoPublicacion(datos);
+    const texto = textoPublicacion(datos, opciones);
 
     preparar.addEventListener("click", async () => {
         preparar.disabled = true;

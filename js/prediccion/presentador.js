@@ -7,7 +7,7 @@
  *
  *     <div data-componente="prediccion-presentador"></div>
  *
- *     import {montarPresentador} from "/js/prediccion/presentador.js?v=20261129-video1";
+ *     import {montarPresentador} from "/js/prediccion/presentador.js?v=20261130-quincena1";
  *     montarPresentador(hueco);
  *
  * Lee GET /prediccion/{municipio}/texto (hoy solo existe el de Archidona).
@@ -27,8 +27,8 @@ import {
     PREDICCION_CADA_MS,
     crear, prepararRaiz, municipioDe, pedir, horaDe, cadaRato
 } from "./comun.js?v=20261104-componentes1";
-import {crearBotonVoz, urlAudioApi} from "../componentes/lectura-voz.js?v=20261129-video1";
-import {crearVideoPresentador} from "../componentes/video-presentador.js?v=20261129-video1";
+import {crearBotonVoz, urlAudioApi} from "../componentes/lectura-voz.js?v=20261130-quincena1";
+import {crearVideoPresentador} from "../componentes/video-presentador.js?v=20261130-quincena1";
 
 
 export function montarPresentador(raiz) {
