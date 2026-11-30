@@ -1,6 +1,6 @@
 # Estado del proyecto — web-meteoarchidona
 
-Última actualización: 2026-11-29.
+Última actualización: 2026-11-30.
 Origen: reconstruido a partir del historial de Git, ramas y pull requests. Lo marcado
 **(por confirmar)** necesita que José lo ratifique o corrija.
 
@@ -25,7 +25,7 @@ comprobado en meteoarchidona.com.
 
 ## Hecho (en `main`)
 
-- Vídeo del presentador (José, 29-11-2026; `docs/presentador-video.md` de la API; PR #231, `75c7dcc`, **en el VPS** el 29-11 y **visto por José**). En Predicción, con vídeo: cabecera con el altavoz, el vídeo vertical con su portada «El tiempo con Yoseba» y el texto plegado bajo «Leer el texto»; sin vídeo, el texto como siempre. Componente `prediccion-video` (`js/componentes/video-presentador.js`) para Actualidad, dashboards y Mi web; «Compartir en Facebook» para administradores (`js/componentes/compartir-video.js`); la voz y el vídeo no suenan a la vez. Versiones `20261129-video1` en toda la cadena. Por confirmar: el componente en un dashboard.
+- Vídeo del presentador (José, 29-11-2026; `docs/presentador-video.md` de la API; PR #231, `75c7dcc`, **en el VPS** el 29-11 y **visto por José**). En Predicción, con vídeo: cabecera con el altavoz, el vídeo vertical con su portada «El tiempo con Yoseba» y el texto plegado bajo «Leer el texto»; sin vídeo, el texto como siempre. Componente `prediccion-video` (`js/componentes/video-presentador.js`) para Actualidad, dashboards y Mi web; «Compartir en Facebook» para administradores (`js/componentes/compartir-video.js`); la voz y el vídeo no suenan a la vez. Versiones `20261129-video1` en toda la cadena. Ampliación del 30-11-2026 (PR #233, `cf019f2`, **en el VPS** el 30-11): el mismo vídeo para la tendencia de 15 días en Modelos numéricos, «La quincena con Yoseba», con el altavoz en la cabecera, el vídeo con su portada y el texto plegado; versiones `20261130-quincena1` en toda la cadena; primer vídeo `tendencia-20261130002704-m-d7`. Por confirmar: el componente en un dashboard y que José lo vea en la web.
 - Lectura en voz alta (José, 29-11-2026; `docs/lectura-voz.md` de la API). Componente reutilizable `js/componentes/lectura-voz.js` (`crearBotonVoz`) con `css/lectura-voz.css`: altavoz que suena y se para al pulsarlo, una sola lectura a la vez en la página. El MP3 lo graba la API con Piper en el VPS, con la voz de Configuración. Está en:
   - la **tendencia de los próximos 15 días** (Modelos numéricos; PR #228, en el VPS en `9d3d3a7`; **comprobado por José** el 29-11);
   - el **texto del presentador** (PR #227, en el VPS desde `394a565`): **visto por José** en meteoarchidona.com el 29-11 a las 19:20.
@@ -256,3 +256,4 @@ comprobado en meteoarchidona.com.
 - 2026-11-21 · Emisión destacada ahora en el VPS (`051e47f`, PR #215), con su novedad hasta el 22-11.
 - 2026-11-29 · Lectura en voz: altavoz del presentador (PR #227) y de la tendencia de 15 días (PR #228) en el VPS (`9d3d3a7`); el de la tendencia, comprobado por José.
 - 2026-11-30 · Vídeo del presentador en Predicción (`75c7dcc`, PR #231) con el altavoz y el texto plegado, componente `prediccion-video` y compartir en Facebook; visto por José.
+- 2026-11-30 · Vídeo «La quincena con Yoseba» de la tendencia de 15 días en Modelos numéricos (`cf019f2`, PR #233) en el VPS, con la migración 0083 de la API aplicada.
