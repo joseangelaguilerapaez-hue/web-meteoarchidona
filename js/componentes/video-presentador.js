@@ -1,8 +1,8 @@
 /*
  * MeteoArchidona · Vídeo del presentador
  *
- * El retrato de José leyendo el texto de la predicción, en vídeo vertical
- * (docs/presentador-video.md de la API). Decisiones de José del 29-11-2026:
+ * El retrato de José leyendo el texto de la predicción, en vídeo 16:9 (vertical
+ * hasta el 01-12-2026; docs/presentador-video.md de la API). Decisiones de José del 29-11-2026:
  * sale junto al texto del presentador en Predicción y como componente
  * propio para Actualidad, los dashboards y Mi web; los administradores
  * tienen un botón para compartirlo en Facebook.
@@ -23,15 +23,20 @@
  *   ahí, y si la API dice existir pero no hace nada, el vídeo se saca a una
  *   capa propia que ocupa toda la ventana, con ✕ para volver. Se saca a
  *   <body> porque un antepasado con transform o backdrop-filter (las
- *   tarjetas de los dashboards) rompe position: fixed. Vertical: no se gira
- *   a horizontal.
+ *   tarjetas de los dashboards) rompe position: fixed. En Android se gira a
+ *   horizontal, como el resto de vídeos.
+ * - El botón se esconde mientras suena, como los controles del reproductor
+ *   (en 16:9 su esquina es la del panel de datos), y vuelve al tocar.
+ * - Antes de empezar, la portada entera es el botón de reproducir, sin los
+ *   controles encima: en 16:9 y en el móvil tapaban el avatar y el botón
+ *   «Mira el vídeo» dibujados en ella. Al pulsar, salen los controles.
  */
 
 import {asegurarHoja} from "./comun.js?v=20261104-componentes1";
-import {alEmpezarLectura, pararLectura} from "./lectura-voz.js?v=20261201-completa1";
+import {alEmpezarLectura, pararLectura} from "./lectura-voz.js?v=20261201-horizontal1";
 
 
-const HOJA = "/css/video-presentador.css?v=20261201-completa1";
+const HOJA = "/css/video-presentador.css?v=20261201-horizontal1";
 
 const CADA_MS = 15 * 60 * 1000;
 
@@ -42,6 +47,8 @@ const CLASE_SIMULADA = "video-presentador-simulada";
 const CLASE_DOCUMENTO = "con-video-presentador-simulada";
 
 const ESPERA_NATIVA_MS = 800;
+
+const OCULTAR_BOTON_MS = 2500;
 
 
 /* Dirección completa de una ruta de la API («/prediccion/…/video/….mp4»). */
@@ -77,6 +84,25 @@ function esAdministrador() {
 /* ==========================================================
    PANTALLA COMPLETA
    ========================================================== */
+
+/* Solo Android lo permite; en el resto no hace nada. */
+function girarHorizontal() {
+    try {
+        screen.orientation?.lock?.("landscape")?.catch(() => {});
+    } catch (error) {
+        // Sin Screen Orientation API.
+    }
+}
+
+
+function liberarGiro() {
+    try {
+        screen.orientation?.unlock?.();
+    } catch (error) {
+        // Nada que liberar.
+    }
+}
+
 
 function enPantallaNativa(marco) {
     return document.fullscreenElement === marco || document.webkitFullscreenElement === marco;
@@ -183,7 +209,8 @@ async function alternarPantallaCompleta(marco) {
     }
 
     // Algunos iPhone dicen tener la API y luego no hacen nada.
-    if (!enPantallaNativa(marco)) entrarSimulada(marco);
+    if (enPantallaNativa(marco)) girarHorizontal();
+    else entrarSimulada(marco);
 }
 
 
@@ -195,14 +222,60 @@ function crearBotonPantallaCompleta(marco) {
         evento.stopPropagation();
         alternarPantallaCompleta(marco);
     });
-    marco.addEventListener("fullscreenchange", () => ponerEstadoBoton(marco));
-    marco.addEventListener("webkitfullscreenchange", () => ponerEstadoBoton(marco));
+    const alCambiar = () => {
+        if (!enPantallaNativa(marco)) liberarGiro();
+        ponerEstadoBoton(marco);
+    };
+    marco.addEventListener("fullscreenchange", alCambiar);
+    marco.addEventListener("webkitfullscreenchange", alCambiar);
     return boton;
 }
 
 
+/* La portada como botón de reproducir; al pulsarla, los controles de siempre. */
+function crearInicio(marco, video) {
+    const inicio = document.createElement("button");
+    inicio.type = "button";
+    inicio.className = "video-presentador-iniciar";
+    inicio.setAttribute("aria-label", "Reproducir el vídeo");
+    const empezar = () => {
+        marco.classList.remove("sin-empezar");
+        inicio.remove();
+        video.controls = true;
+    };
+    inicio.addEventListener("click", () => {
+        empezar();
+        video.play().catch((error) => console.debug("No se pudo reproducir.", error));
+    });
+    // Si empieza por otro camino (teclado, el sistema), lo mismo.
+    video.addEventListener("play", empezar, {once: true});
+    marco.classList.add("sin-empezar");
+    video.controls = false;
+    return inicio;
+}
+
+
+/* Mientras suena, el botón se esconde a los pocos segundos y vuelve al tocar o mover. */
+function esconderBotonAlReproducir(marco, video) {
+    let espera = 0;
+    const mostrar = () => {
+        marco.classList.remove("boton-oculto");
+        window.clearTimeout(espera);
+        if (!video.paused && !video.ended) {
+            espera = window.setTimeout(() => marco.classList.add("boton-oculto"), OCULTAR_BOTON_MS);
+        }
+    };
+    video.addEventListener("play", mostrar);
+    video.addEventListener("pause", mostrar);
+    video.addEventListener("ended", mostrar);
+    for (const evento of ["pointermove", "pointerdown", "touchstart", "focusin"]) {
+        marco.addEventListener(evento, mostrar, {passive: true});
+    }
+}
+
+
 /*
- * El reproductor vertical con su portada. datos: la respuesta de
+ * El reproductor 16:9 con su portada. datos: la respuesta de
  * /prediccion/{municipio}/texto o de /prediccion-conjuntos/resumen (video,
  * portada, texto, generado). Devuelve null si no hay vídeo.
  *
@@ -232,13 +305,14 @@ export function crearVideoPresentador(datos, opciones = {}) {
     // El marco es lo que va a pantalla completa: el vídeo y su botón.
     const marco = document.createElement("div");
     marco.className = "video-presentador-marco";
-    marco.append(video, crearBotonPantallaCompleta(marco));
+    marco.append(video, crearInicio(marco, video), crearBotonPantallaCompleta(marco));
+    esconderBotonAlReproducir(marco, video);
     ponerEstadoBoton(marco);
 
     figura.append(marco);
 
     if (esAdministrador()) {
-        import("./compartir-video.js?v=20261201-completa1")
+        import("./compartir-video.js?v=20261201-horizontal1")
             .then((modulo) => modulo.ponerBotonCompartirVideo(figura, datos, opciones))
             .catch((error) => console.warn("No se pudo cargar «Compartir en Facebook»:", error));
     }

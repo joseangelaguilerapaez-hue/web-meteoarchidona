@@ -20,8 +20,8 @@
  * dirección (/prediccion#modelos) para poder enlazarla.
  */
 
-import {montarPrediccionAemet, COMPONENTES_PREDICCION} from "./prediccion-aemet.js?v=20261201-completa1";
-import {montarModelosNumericos} from "./modelos-numericos.js?v=20261201-completa1";
+import {montarPrediccionAemet, COMPONENTES_PREDICCION} from "./prediccion-aemet.js?v=20261201-horizontal1";
+import {montarModelosNumericos} from "./modelos-numericos.js?v=20261201-horizontal1";
 import {montarMapasModelos} from "./mapas-modelos.js?v=20261110-t2m1";
 import {montarPrediccionEstacional} from "./estacional/pestana.js?v=20261115-estacional1";
 
