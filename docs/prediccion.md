@@ -90,6 +90,8 @@ Decidido por José el 29-11-2026: la API monta un vídeo vertical en el que su r
 
 La tendencia de los próximos 15 días (Modelos numéricos) tiene también su vídeo, «La quincena con Yoseba» (30-11-2026), con una gráfica de la quincena y su titular: en su tarjeta, el altavoz, el vídeo y el texto plegado bajo «Leer el texto».
 
+Los dos vídeos llevan un botón de pantalla completa (⛶, arriba a la derecha; José, 01-12-2026), como el resto de vídeos de la web. Donde el navegador no deja poner en pantalla completa un elemento (Safari del iPhone, o cuando la API dice existir y no hace nada), el vídeo se saca a una capa que ocupa toda la ventana, con ✕ o Esc para volver, sin cortar la reproducción. El vídeo es vertical: no se gira a horizontal.
+
 ### Correo
 
 El mismo texto se enviará por correo a los usuarios suscritos. Cada usuario elige cuántas veces al día (una, dos o tres) y a qué horas (por ejemplo 8:00, 14:00 y 20:00, después de cada pasada); a cada hora se le envía el último texto disponible. Depende del sistema de usuarios (`docs/Usuarios.md`).

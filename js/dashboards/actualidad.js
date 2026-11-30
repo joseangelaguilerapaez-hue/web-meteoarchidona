@@ -17,7 +17,7 @@
  * propios refrescos periódicos y así no se quedan funcionando detrás.
  */
 
-import {pintarDashboard} from "./pintor.js?v=20261130-quincena1";
+import {pintarDashboard} from "./pintor.js?v=20261201-completa1";
 
 
 const CORTE_MOVIL = "(max-width: 850px)";
