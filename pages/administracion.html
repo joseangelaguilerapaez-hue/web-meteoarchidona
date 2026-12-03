@@ -34,6 +34,7 @@
 <link rel="stylesheet" href="../css/alertas-admin.css?v=20261112-alertas3">
 <link rel="stylesheet" href="../css/visor-estadisticas.css?v=20261027-visor1">
 <link rel="stylesheet" href="../css/zonas-rayos-admin.css?v=20261120-zonas4">
+<link rel="stylesheet" href="../css/didactica-admin.css?v=20261129-glosario1">
 
 <script src="../js/cabecera.js?v=20261126-jornadas1" defer></script>
 <script src="../js/pantalla-simulada-anfitrion.js?v=20261113-iphone2" defer></script>
@@ -41,7 +42,7 @@
 <script src="../js/api.js?v=20261003-vps1" defer></script>
 <script
     type="module"
-    src="../js/administracion/principal.js?v=20261201-horizontal2"
+    src="../js/administracion/principal.js?v=20261203-glosario2"
 ></script>
 
 <script
@@ -446,6 +447,14 @@
     data-modulo="emision-destacada"
 >
     Emisión destacada
+</a>
+
+<a
+    href="#didactica"
+    class="modulo-boton"
+    data-modulo="didactica"
+>
+    Didáctica
 </a>
 
 <a
@@ -5224,6 +5233,69 @@
 </section>
 
 </div>
+</section>
+
+
+<!-- =========================================================
+     DIDÁCTICA
+     Mantenimiento del Glosario (js/administracion/didactica.js):
+     términos, revisión, categorías e imágenes. Decisiones de José
+     del 29-11-2026: docs/didactica.md de api-meteoarchidona.
+     La pantalla la monta el módulo; aquí solo va el hueco.
+     ========================================================= -->
+
+<section
+    id="modulo-didactica"
+    class="modulo"
+>
+
+<section class="panel">
+
+<div class="panel-cabecera">
+
+<h2 class="panel-titulo">
+    Didáctica · Glosario
+</h2>
+
+<div class="acciones">
+
+<button
+    id="botonRecargarDidactica"
+    type="button"
+    class="boton boton-secundario"
+>
+    Actualizar
+</button>
+
+</div>
+</div>
+
+<div class="panel-cuerpo">
+
+<div
+    id="estadoDidactica"
+    class="estado"
+    role="status"
+    aria-live="polite"
+></div>
+
+<p class="modulo-intro">
+    Claude carga los términos por tandas de letras como
+    <strong>borradores</strong>; al público solo llega lo
+    <strong>publicado</strong>. Se marcan varios y se publican de una
+    vez. Los enlaces dentro de una definición se escriben
+    <code>[[presión atmosférica]]</code> o
+    <code>[[isobaras|isobara]]</code> (texto que se ve | clave del término).
+</p>
+
+<div
+    id="didacticaAdmin"
+    class="did-admin"
+></div>
+
+</div>
+</section>
+
 </section>
 
 

@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-labelledby="t d">
+  <title id="t">Anticiclón y borrasca con sus isobaras</title>
+  <desc id="d">Mapa esquemático con un anticiclón (A) a la izquierda y una borrasca (B) a la derecha, rodeados de isobaras cerradas rotuladas en hectopascales. Las flechas muestran el giro del viento en el hemisferio norte: horario en el anticiclón y antihorario en la borrasca.</desc>
+  <!-- MeteoArchidona · Didáctica · gama «Pizarra y tiza» · dibujo propio -->
+  <defs>
+    <filter id="tiza" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="3" result="ruido"/>
+      <feDisplacementMap in="SourceGraphic" in2="ruido" scale="2.2"/>
+    </filter>
+    <radialGradient id="pizarra" cx="50%" cy="45%" r="75%">
+      <stop offset="0" stop-color="#2a4a40"/>
+      <stop offset="1" stop-color="#1b3029"/>
+    </radialGradient>
+    <marker id="flecha" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#f3d86b"/>
+    </marker>
+  </defs>
+  <rect width="800" height="450" rx="18" fill="url(#pizarra)"/>
+  <rect x="8" y="8" width="784" height="434" rx="12" fill="none" stroke="#8a6b43" stroke-width="6" opacity=".55"/>
+
+  <g filter="url(#tiza)" fill="none" stroke="#f1f1e6" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" opacity=".92">
+    <!-- Anticiclón: isobaras abiertas y separadas -->
+    <ellipse cx="230" cy="230" rx="62" ry="48"/>
+    <ellipse cx="230" cy="232" rx="118" ry="92"/>
+    <ellipse cx="226" cy="236" rx="178" ry="140"/>
+    <!-- Borrasca: isobaras juntas -->
+    <ellipse cx="590" cy="215" rx="34" ry="28"/>
+    <ellipse cx="590" cy="217" rx="66" ry="54"/>
+    <ellipse cx="592" cy="220" rx="100" ry="82"/>
+    <ellipse cx="595" cy="224" rx="136" ry="112"/>
+  </g>
+
+  <g font-family="'Segoe Print','Bradley Hand','Comic Sans MS',sans-serif" fill="#f1f1e6" text-anchor="middle">
+    <text x="230" y="246" font-size="54" font-weight="700" fill="#8fd3e8">A</text>
+    <text x="590" y="232" font-size="46" font-weight="700" fill="#f2a0a0">B</text>
+    <g font-size="15" stroke="#23413a" stroke-width="6" paint-order="stroke">
+      <text x="230" y="176">1030</text>
+      <text x="230" y="134">1025</text>
+      <text x="226" y="90">1020</text>
+      <text x="590" y="182">990</text>
+      <text x="590" y="158">995</text>
+      <text x="592" y="132">1000</text>
+      <text x="595" y="106">1005</text>
+    </g>
+    <text x="230" y="420" font-size="18">Anticiclón · alta presión</text>
+    <text x="595" y="420" font-size="18">Borrasca · baja presión</text>
+    <text x="400" y="40" font-size="17" opacity=".85">Isobaras en hectopascales (hPa)</text>
+  </g>
+
+  <!-- Giro del viento en el hemisferio norte -->
+  <g fill="none" stroke="#f3d86b" stroke-width="3" stroke-linecap="round" marker-end="url(#flecha)" filter="url(#tiza)">
+    <path d="M150 120 Q230 70 310 120"/>
+    <path d="M330 300 Q260 365 160 330"/>
+    <path d="M660 135 Q590 95 520 140"/>
+    <path d="M510 290 Q585 345 670 300"/>
+  </g>
+</svg>

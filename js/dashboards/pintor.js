@@ -132,6 +132,10 @@ const COMPONENTES = {
     "costas-playa": ["/js/costas/playa.js?v=20261118-costas1", "montarPlayaCostas"],
     "costas-mareas": ["/js/costas/mareas.js?v=20261118-costas1", "montarMareasCostas"],
     "costas-boya": ["/js/costas/boya.js?v=20261118-costas1", "montarBoyaCostas"],
+    // Didáctica (29-11-2026)
+    "glosario": ["/js/didactica/glosario.js?v=20261129-glosario1", "montarGlosario"],
+    "glosario-termino": ["/js/didactica/termino.js?v=20261129-glosario1", "montarTerminoGlosario"],
+    "glosario-del-dia": ["/js/didactica/del-dia.js?v=20261129-glosario1", "montarTerminoDelDia"],
     // Alertas meteorológicas
     "alertas-semaforos": ["/js/alertas/semaforos.js?v=20261116-polen1", "montarSemaforosAlertas"],
     // Avisos de la web (17-11-2026)

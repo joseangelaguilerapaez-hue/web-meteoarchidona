@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta
+    name="viewport"
+    content="width=device-width,initial-scale=1.0"
+>
+
+<meta
+    name="description"
+    content="Didáctica meteorológica de MeteoArchidona: glosario del tiempo de la A a la Z con definiciones cortas de fenómenos, nubes, instrumentos, unidades y conceptos de los mapas, con su término en inglés y dibujos propios."
+>
+
+<title>
+    Didáctica · MeteoArchidona
+</title>
+
+<link rel="icon" href="/assets/icono-192.png?v=20261101-nieve" type="image/png" sizes="192x192">
+<link rel="icon" href="/favicon.ico?v=20261101-nieve" sizes="48x48">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=20261101-nieve">
+<link rel="manifest" href="/manifest.webmanifest?v=20261101-pwa1">
+<meta name="theme-color" content="#080d14">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="MeteoArchidona">
+<link rel="canonical" href="https://meteoarchidona.com/didactica">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MeteoArchidona">
+<meta property="og:locale" content="es_ES">
+<meta property="og:title" content="Didáctica · MeteoArchidona">
+<meta property="og:description" content="Glosario del tiempo de la A a la Z: fenómenos, nubes, instrumentos, unidades y lo que se ve en los mapas, explicado en corto.">
+<meta property="og:url" content="https://meteoarchidona.com/didactica">
+<meta property="og:image" content="https://meteoarchidona.com/assets/compartir.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+
+
+<link
+    rel="stylesheet"
+    href="../css/fuentes.css?v=20260913-lluvia2"
+>
+
+<link
+    rel="stylesheet"
+    href="../css/paleta.css?v=20260913-lluvia2"
+>
+
+<link
+    rel="stylesheet"
+    href="../css/cabecera.css?v=20261125-orquideas1"
+>
+<link rel="stylesheet" href="../css/auditoria.css?v=20261025-aviso1">
+
+<link
+    rel="stylesheet"
+    href="../css/pie.css?v=20261113-menu5"
+>
+
+<link
+    rel="stylesheet"
+    href="../css/lluvia.css?v=20260913-lluvia2"
+>
+
+<link
+    rel="stylesheet"
+    href="../css/didactica-componentes.css?v=20261129-glosario1"
+>
+
+<link
+    rel="stylesheet"
+    href="../css/didactica.css?v=20261129-glosario1"
+>
+
+
+<script
+    src="../js/api.js?v=20261003-vps1"
+    defer
+></script>
+
+<script
+    src="../js/cabecera.js?v=20261126-jornadas1"
+    defer
+></script>
+<script src="../js/pantalla-simulada-anfitrion.js?v=20261113-iphone2" defer></script>
+<script src="../js/auditoria.js?v=20261025-auditoria2" defer></script>
+
+<script
+    src="../js/lluvia.js?v=20261117-lluvia1"
+    defer
+></script>
+
+<script
+    type="module"
+    src="../js/didactica.js?v=20261129-glosario1"
+></script>
+
+<script
+    src="../js/pwa.js?v=20261101-pwa1"
+    defer
+></script>
+
+<script
+    src="../js/instalar.js?v=20261102-manual1"
+    defer
+></script>
+
+</head>
+
+
+<body data-seccion="didactica">
+
+
+<div class="pagina">
+
+
+<div id="cabecera"></div>
+
+
+<main class="didactica">
+
+
+<header class="didactica-cabecera">
+
+    <div class="did-etiqueta-pagina">
+        METEOARCHIDONA · DIDÁCTICA
+    </div>
+
+    <h1>
+        Aprende a <span>entender el tiempo</span>
+    </h1>
+
+    <p class="didactica-entradilla">
+        Las palabras del tiempo explicadas en corto, de la A a la Z: los
+        fenómenos, las nubes, los instrumentos, las unidades y lo que se ve
+        en los mapas. Para quien empieza y para quien ya sigue los modelos.
+    </p>
+
+</header>
+
+
+<!--
+    Pestañas (José, 29-11-2026). De momento solo el Glosario; luego
+    vendrán «Fenómenos explicados» y «Leer mapas». Para añadir una: un
+    botón con data-pestana y su panel; js/didactica.js hace el resto.
+-->
+<nav
+    class="did-pestanas"
+    role="tablist"
+    aria-label="Apartados de Didáctica"
+>
+
+    <button
+        type="button"
+        class="did-pestana activa"
+        role="tab"
+        id="pestana-glosario"
+        data-pestana="glosario"
+        aria-controls="panel-glosario"
+        aria-selected="true"
+    >Glosario</button>
+
+</nav>
+
+
+<!-- ========================================================
+     GLOSARIO
+     Componente js/didactica/glosario.js.
+     ======================================================== -->
+
+<section
+    class="did-panel"
+    role="tabpanel"
+    id="panel-glosario"
+    aria-labelledby="pestana-glosario"
+>
+
+    <div
+        data-componente="glosario"
+    ></div>
+
+</section>
+
+
+</main>
+
+
+</div>
+
+
+
+<div id="pie"></div>
+
+
+</body>
+
+</html>
+
+<!-- Fin de fichero: pages/didactica.html -->

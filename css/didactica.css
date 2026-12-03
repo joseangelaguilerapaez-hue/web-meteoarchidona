@@ -1,0 +1,135 @@
+/*
+ * MeteoArchidona
+ * Página Didáctica
+ *
+ * Estilos exclusivos de:
+ *
+ *     pages/didactica.html
+ *
+ * Decisión de José del 29-11-2026: gama «Pizarra y tiza». La página es
+ * un aula: fondo verde pizarra con polvo de tiza, letra blanca y acentos
+ * amarillos y celestes; la cabecera y el pie siguen siendo los de siempre.
+ *
+ * La paleta (--did-*) está en css/didactica-componentes.css, que se carga
+ * antes; aquí solo va lo de la página.
+ */
+
+
+/* ==========================================================
+   FONDO DE LA PÁGINA
+   ========================================================== */
+
+body[data-seccion="didactica"] {
+    background:
+        radial-gradient(ellipse at 18% 12%, rgba(241, 241, 230, 0.06), transparent 45%),
+        radial-gradient(ellipse at 82% 70%, rgba(241, 241, 230, 0.04), transparent 50%),
+        linear-gradient(180deg, #1d362f 0%, #172c26 55%, #11221c 100%);
+    background-attachment: fixed;
+}
+
+
+/* ==========================================================
+   CONTENEDOR
+   ========================================================== */
+
+.didactica {
+    width: min(1040px, calc(100% - 32px));
+    margin: 34px auto 56px;
+    display: grid;
+    gap: 18px;
+    color: var(--did-tiza);
+}
+
+
+.didactica-cabecera {
+    display: grid;
+    gap: 10px;
+    padding: 4px 4px 8px;
+}
+
+
+.did-etiqueta-pagina {
+    color: var(--did-amarillo);
+    font-family: "JetBrains Mono", monospace;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+
+.didactica-cabecera h1 {
+    margin: 0;
+    color: var(--did-tiza);
+    font-size: clamp(24px, 4vw, 34px);
+    font-weight: 700;
+    line-height: 1.2;
+    text-shadow: 0 0 2px rgba(241, 241, 230, 0.35);
+}
+
+
+.didactica-cabecera h1 span {
+    color: var(--did-amarillo);
+}
+
+
+.didactica-entradilla {
+    max-width: 760px;
+    margin: 0;
+    color: var(--did-tiza-suave);
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+
+/* ==========================================================
+   PESTAÑAS
+   ========================================================== */
+
+.did-pestanas {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    border-bottom: 1px solid var(--did-borde);
+}
+
+
+.did-pestana {
+    flex: none;
+    padding: 10px 16px;
+    border: 1px solid transparent;
+    border-bottom: 0;
+    border-radius: 12px 12px 0 0;
+    background: transparent;
+    color: var(--did-tiza-suave);
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+
+.did-pestana:hover {
+    color: var(--did-tiza);
+}
+
+
+.did-pestana.activa {
+    border-color: var(--did-borde);
+    background: var(--did-pizarra);
+    color: var(--did-amarillo);
+}
+
+
+.did-pestana:focus-visible {
+    outline: 2px solid var(--did-amarillo);
+    outline-offset: -2px;
+}
+
+
+.did-panel[hidden] {
+    display: none;
+}
+
+
+/* Fin de fichero: css/didactica.css */

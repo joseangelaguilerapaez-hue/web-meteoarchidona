@@ -957,6 +957,49 @@ async function cargarModuloEmisionDestacada(){
 
 
 /* ==========================================================
+   DIDÁCTICA
+   Mantenimiento del Glosario (José, 29-11-2026; docs/didactica.md
+   de la API). didactica.js solo se importa si existe
+   modulo-didactica.
+   ========================================================== */
+
+let promesaModuloDidactica = null;
+
+async function cargarModuloDidactica(){
+
+    if(!$("modulo-didactica")){
+        return;
+    }
+
+    if(promesaModuloDidactica === null){
+        promesaModuloDidactica = import(
+            "./didactica.js?v=20261129-glosario1"
+        );
+    }
+
+    try{
+        const modulo = await promesaModuloDidactica;
+        modulo.configurarEventosDidactica();
+        await modulo.cargarDidactica();
+    }catch(error){
+        promesaModuloDidactica = null;
+        console.error(
+            "No se ha podido cargar Didáctica.",
+            error
+        );
+        mostrarEstado(
+            $("estadoDidactica"),
+            error.message
+            ||
+            "No se ha podido cargar el glosario.",
+            "error"
+        );
+    }
+
+}
+
+
+/* ==========================================================
    DASHBOARDS
    Los de MeteoArchidona con el editor común (José, 17-11-2026;
    docs/dashboards.md de la API). dashboards.js solo se importa si
@@ -1367,6 +1410,8 @@ export async function cargarDatosAdministracion(){
         await cargarModuloSequia();
 
         await cargarModuloEmisionDestacada();
+
+        await cargarModuloDidactica();
 
         mostrarEstado(
             $("estadoPanel"),
