@@ -1016,7 +1016,7 @@ async function cargarModuloDashboards(){
 
     if(promesaModuloDashboards === null){
         promesaModuloDashboards = import(
-            "./dashboards.js?v=20261121-llenar1"
+            "./dashboards.js?v=20261201-horizontal2"
         );
     }
 

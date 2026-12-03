@@ -80,6 +80,20 @@ La procedencia de AEMET se muestra siempre. El texto de la IA lleva una nota del
 - Instrucciones estrictas: usar solo los datos recibidos, no inventar, citar AEMET como fuente.
 - Alcance inicial: hoy y mañana. Más adelante, ya se verá.
 
+### Lectura en voz (29-11-2026)
+
+Decidido por José el 29-11-2026: junto al título del texto sale un **altavoz**; al pulsarlo se oye el texto y al pulsarlo otra vez se para. El MP3 lo graba la API con Piper en el VPS en cuanto la IA redacta el texto (no al pulsar), con la voz elegida en Administración → Configuración («Voz de lectura»: masculina o femenina). La API lo anuncia en el campo `audio` de `GET /prediccion/{municipio}/texto`; sin él, no sale el altavoz. El botón es el componente reutilizable `js/componentes/lectura-voz.js`, pensado para cualquier otro texto que se quiera leer. Detalles en `docs/lectura-voz.md` de la API.
+
+### Vídeo del presentador (29-11-2026)
+
+Decidido por José el 29-11-2026: la API monta un vídeo vertical en el que su retrato dibujado lee el texto, con los datos del día, la cámara (directo o timelapse, a elegir en Configuración) de fondo y subtítulos (`docs/presentador-video.md` de la API). Con vídeo, el bloque del presentador enseña la cabecera con el altavoz (para oírlo sin verlo), el vídeo y el texto plegado bajo «Leer el texto»; sin vídeo, el texto como siempre. El vídeo es también un componente propio, `prediccion-video` (`js/componentes/video-presentador.js`), y los administradores tienen el botón «Compartir en Facebook» (`js/componentes/compartir-video.js`). La voz y el vídeo nunca suenan a la vez.
+
+La tendencia de los próximos 15 días (Modelos numéricos) tiene también su vídeo, «La quincena con Yoseba» (30-11-2026), con una gráfica de la quincena y su titular: en su tarjeta, el altavoz, el vídeo y el texto plegado bajo «Leer el texto».
+
+Los dos vídeos llevan un botón de pantalla completa (⛶, arriba a la derecha; José, 01-12-2026), como el resto de vídeos de la web. Donde el navegador no deja poner en pantalla completa un elemento (Safari del iPhone, o cuando la API dice existir y no hace nada), el vídeo se saca a una capa que ocupa toda la ventana, con ✕ o Esc para volver, sin cortar la reproducción. Desde el 01-12-2026 va a pantalla completa el propio vídeo, como el botón de sus controles (poner el marco entero se deshacía en Android en una fracción de segundo): en Android, la del navegador, que gira a horizontal; en el iPhone, el reproductor de Safari; la simulada, solo donde no hay ninguna. El botón se esconde mientras suena, como los controles del reproductor, y vuelve al tocar el vídeo.
+
+Desde el 01-12-2026 los dos vídeos son **horizontales 16:9** (José: para su canal de YouTube; `docs/presentador-video.md` de la API, 2.9): el reproductor ocupa el ancho de su tarjeta. Antes de empezar, la portada entera es el botón de reproducir, sin los controles encima (en el móvil tapaban el avatar y el «Mira el vídeo» dibujados en ella); al pulsarla salen los controles. Versiones `20261201-horizontal2`.
+
 ### Correo
 
 El mismo texto se enviará por correo a los usuarios suscritos. Cada usuario elige cuántas veces al día (una, dos o tres) y a qué horas (por ejemplo 8:00, 14:00 y 20:00, después de cada pasada); a cada hora se le envía el último texto disponible. Depende del sistema de usuarios (`docs/Usuarios.md`).

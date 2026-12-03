@@ -1,0 +1,286 @@
+/*
+ * MeteoArchidona
+ * Vídeo del presentador (js/componentes/video-presentador.js) y su botón
+ * de compartir (js/componentes/compartir-video.js).
+ *
+ * El vídeo es horizontal 16:9 desde el 01-12-2026 (antes, vertical 9:16):
+ * ocupa el ancho de su tarjeta.
+ */
+
+.video-presentador {
+    margin: 14px 0 0;
+    display: grid;
+    justify-items: center;
+    gap: 10px;
+}
+
+
+/* El vídeo y el botón de pantalla completa (José, 01-12-2026). */
+.video-presentador-marco {
+    position: relative;
+    width: 100%;
+}
+
+
+.video-presentador-video {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: 18px;
+    background: var(--bg-deep);
+    border: 1px solid var(--border);
+    object-fit: contain;
+}
+
+
+.video-presentador-completa {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    z-index: 2;
+    width: 40px;
+    height: 40px;
+    display: grid;
+    place-items: center;
+    padding: 0;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.55);
+    color: #fff;
+    font: inherit;
+    font-size: 18px;
+    line-height: 1;
+    cursor: pointer;
+    transition: opacity 0.3s ease;
+}
+
+
+/* Antes de empezar, la portada entera es el botón de reproducir (lleva
+   dibujado «Mira el vídeo»). */
+.video-presentador-iniciar {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    border-radius: 18px;
+    background: transparent;
+    cursor: pointer;
+}
+
+
+.video-presentador-iniciar:focus-visible {
+    outline: 3px solid var(--cyan);
+    outline-offset: 2px;
+}
+
+
+/* Mientras suena se esconde, como los controles del reproductor: en 16:9
+   la esquina de arriba a la derecha es la del panel de datos. Antes de
+   empezar, tampoco: taparía el panel de la portada. */
+.video-presentador-marco.sin-empezar .video-presentador-completa,
+.video-presentador-marco.boton-oculto .video-presentador-completa {
+    opacity: 0;
+    pointer-events: none;
+}
+
+
+.video-presentador-completa:hover {
+    background: rgba(0, 0, 0, 0.75);
+}
+
+
+.video-presentador-completa:focus-visible {
+    outline: 2px solid var(--cyan);
+    outline-offset: 2px;
+}
+
+
+/* Pantalla completa: la del navegador y la simulada (iPhone). */
+.video-presentador-marco:fullscreen,
+.video-presentador-marco.video-presentador-simulada {
+    max-width: none;
+    background: #000;
+    display: grid;
+    place-items: center;
+}
+
+
+.video-presentador-marco:-webkit-full-screen {
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    background: #000;
+    display: grid;
+    place-items: center;
+}
+
+
+.video-presentador-marco.video-presentador-simulada {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    z-index: 2147483000;
+}
+
+
+.video-presentador-marco:fullscreen .video-presentador-video,
+.video-presentador-simulada .video-presentador-video {
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    aspect-ratio: auto;
+    border: 0;
+    border-radius: 0;
+    background: #000;
+}
+
+
+/* Aparte: un selector -webkit- desconocido anularía la regla entera. */
+.video-presentador-marco:-webkit-full-screen .video-presentador-video {
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    aspect-ratio: auto;
+    border: 0;
+    border-radius: 0;
+    background: #000;
+}
+
+
+.video-presentador-marco:fullscreen .video-presentador-completa,
+.video-presentador-simulada .video-presentador-completa {
+    top: calc(12px + env(safe-area-inset-top, 0px));
+    right: calc(12px + env(safe-area-inset-right, 0px));
+}
+
+
+.video-presentador-marco:-webkit-full-screen .video-presentador-completa {
+    top: calc(12px + env(safe-area-inset-top, 0px));
+    right: calc(12px + env(safe-area-inset-right, 0px));
+}
+
+
+html.con-video-presentador-simulada,
+html.con-video-presentador-simulada body {
+    overflow: hidden;
+    overscroll-behavior: none;
+}
+
+
+.video-presentador-componente[hidden] {
+    display: none;
+}
+
+
+.video-presentador-titulo {
+    margin: 0;
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+
+/* «Leer el texto»: el texto del presentador plegado cuando hay vídeo. */
+.presentador-leer {
+    margin-top: 12px;
+}
+
+
+.presentador-leer > summary {
+    cursor: pointer;
+    color: var(--cyan);
+    font-size: 14px;
+    font-weight: 600;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    list-style: none;
+}
+
+
+.presentador-leer > summary::-webkit-details-marker {
+    display: none;
+}
+
+
+.presentador-leer > summary::before {
+    content: "▸";
+    margin-right: 8px;
+    transition: transform 0.15s ease;
+}
+
+
+.presentador-leer[open] > summary::before {
+    transform: rotate(90deg);
+}
+
+
+.presentador-leer > summary:focus-visible {
+    outline: 2px solid var(--cyan);
+    outline-offset: 2px;
+    border-radius: 6px;
+}
+
+
+/* Compartir (solo administradores). */
+.video-compartir {
+    display: grid;
+    gap: 8px;
+    width: 100%;
+}
+
+
+.video-compartir-listo {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+
+.video-compartir-boton {
+    min-height: 44px;
+    padding: 0 16px;
+    border: 1px solid var(--border-strong);
+    border-radius: 10px;
+    background: var(--card-soft);
+    color: var(--text);
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+
+.video-compartir-principal {
+    border-color: var(--cyan);
+    color: var(--cyan);
+}
+
+
+.video-compartir-boton:disabled {
+    opacity: 0.6;
+    cursor: progress;
+}
+
+
+.video-compartir-estado {
+    margin: 0;
+    color: var(--text-faint);
+    font-size: 13px;
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+    .presentador-leer > summary::before {
+        transition: none;
+    }
+}
+
+
+/* Fin de fichero: css/video-presentador.css */

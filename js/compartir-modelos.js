@@ -22,7 +22,7 @@
  * las cinco gráficas lleva unos segundos.
  */
 
-import {montarModelosNumericos} from "./modelos-numericos.js?v=20261103-compartir2";
+import {montarModelosNumericos} from "./modelos-numericos.js?v=20261201-horizontal2";
 
 
 const CLAVE_TOKEN = "meteoarchidona_admin_token";

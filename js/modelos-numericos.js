@@ -21,6 +21,10 @@
  *
  * - El resumen automático (GET /prediccion-conjuntos/resumen): texto
  *   redactado por IA a partir de las cifras del consenso de los modelos.
+ *   Si la API trae «audio» (el MP3 grabado con Piper en el VPS), junto al
+ *   título sale el altavoz de js/componentes/lectura-voz.js (José,
+ *   29-11-2026). Si trae «video» («La quincena con Yoseba», José,
+ *   30-11-2026), sale el vídeo y el texto se pliega bajo «Leer el texto».
  * - «Por modelo»: el penacho de un modelo, una línea por escenario
  *   (miembro), la media, la franja 10-90 y la salida operativa del
  *   mismo centro (la determinista de alta resolución; Google no tiene)
@@ -38,6 +42,9 @@
  * altura, no la de Archidona); la nota de la gráfica lo dice. Gráficas en SVG propio, sin
  * librerías. Horas siempre en hora de Madrid.
  */
+
+import {crearBotonVoz, urlAudioApi} from "./componentes/lectura-voz.js?v=20261201-horizontal2";
+import {crearVideoPresentador} from "./componentes/video-presentador.js?v=20261201-horizontal2";
 
 const ZONA = "Europe/Madrid";
 const REFRESCO_MS = 30 * 60 * 1000;
@@ -443,7 +450,7 @@ function hayAdministrador() {
 
 function ponerCompartir(tarjeta, texto) {
     if (!hayAdministrador()) return;
-    import("./compartir-modelos.js?v=20261103-compartir2")
+    import("./compartir-modelos.js?v=20261201-horizontal2")
         .then((modulo) => modulo.ponerBotonCompartir(tarjeta, texto))
         .catch((error) => console.warn("No se pudo cargar «Compartir en Facebook»:", error));
 }
@@ -813,21 +820,52 @@ export function montarModelosNumericos(raiz) {
             const datos = await pedir("/prediccion-conjuntos/resumen");
             if (!datos.texto) throw new Error("sin texto");
 
+            // Mismo resumen, audio y vídeo: no se repinta (no se corta el
+            // vídeo ni la lectura a quien los está viendo u oyendo).
+            const firma = [datos.generado, datos.audio || "", datos.video || ""].join("|");
+            if (firma === resumen.dataset.firma) return;
+            resumen.dataset.firma = firma;
+
             resumen.textContent = "";
-            resumen.append(crear("h2", "pred-hoy-titulo", "Tendencia de los próximos 15 días"));
+            const titulo = crear("h2", "pred-hoy-titulo", "Tendencia de los próximos 15 días");
+            if (typeof datos.audio === "string" && datos.audio) {
+                const fila = crear("div", "lectura-voz-titulo");
+                fila.append(titulo, crearBotonVoz(urlAudioApi(datos.audio), "Escuchar la tendencia de los próximos 15 días"));
+                resumen.append(fila);
+            } else {
+                resumen.append(titulo);
+            }
+
+            // Vídeo «La quincena con Yoseba» (José, 30-11-2026): con vídeo,
+            // el texto se pliega bajo «Leer el texto», como el presentador.
+            const video = crearVideoPresentador(datos, {
+                etiqueta: "Vídeo: la tendencia de los próximos 15 días contada por el presentador de MeteoArchidona",
+                atribucion: "Tendencia a partir de los modelos por conjuntos (Open-Meteo). Texto, voz y vídeo automáticos de MeteoArchidona.",
+                enlace: "https://meteoarchidona.com/prediccion"
+            });
+            let destinoTexto = resumen;
+            if (video) {
+                resumen.append(video);
+                const plegado = crear("details", "presentador-leer");
+                plegado.append(crear("summary", null, "Leer el texto"));
+                resumen.append(plegado);
+                destinoTexto = plegado;
+            }
             for (const parrafo of datos.texto.split(/\n\s*\n/)) {
-                if (parrafo.trim()) resumen.append(crear("p", "pred-presentador-texto", parrafo.trim()));
+                if (parrafo.trim()) destinoTexto.append(crear("p", "pred-presentador-texto", parrafo.trim()));
             }
             const generado = new Date(datos.generado);
             const pasada = new Date(datos.pasada_referencia);
             resumen.append(crear("p", "pred-presentador-nota",
                 `Texto redactado automáticamente el ${formatoDiaLargo.format(generado)} a las ${formatoHora.format(generado)}, ` +
-                `a partir del consenso de los modelos por conjuntos (pasada del Europeo de las ${formatoHora.format(pasada)}).`));
+                `a partir del consenso de los modelos por conjuntos (pasada del Europeo de las ${formatoHora.format(pasada)})` +
+                (video ? "; voz y vídeo también automáticos." : ".")));
             resumen.hidden = false;
             ponerCompartir(resumen, datos.texto);
         } catch (error) {
             // Sin resumen, el bloque no aparece.
             resumen.hidden = true;
+            resumen.dataset.firma = "";
         }
     }
 

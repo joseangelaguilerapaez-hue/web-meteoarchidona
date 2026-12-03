@@ -1,0 +1,122 @@
+/*
+ * MeteoArchidona
+ * Componente «Lectura en voz» (js/componentes/lectura-voz.js)
+ *
+ * Botón redondo de altavoz. Parado: altavoz con las ondas apagadas.
+ * Sonando: ondas encendidas que laten. Cargando: el botón respira.
+ *
+ * .lectura-voz-titulo pone un título y el botón en la misma fila, con el
+ * botón al final; cualquier componente puede usarla.
+ */
+
+.lectura-voz-titulo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+
+.lectura-voz {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 1px solid var(--border-strong);
+    border-radius: 50%;
+    background: var(--card-soft);
+    color: var(--muted);
+    cursor: pointer;
+    transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+}
+
+
+.lectura-voz svg {
+    width: 22px;
+    height: 22px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+
+.lectura-voz-altavoz {
+    fill: currentColor;
+}
+
+
+.lectura-voz-onda {
+    opacity: 0.45;
+}
+
+
+.lectura-voz:focus-visible {
+    outline: 2px solid var(--cyan);
+    outline-offset: 2px;
+}
+
+
+@media (hover: hover) {
+    .lectura-voz:hover {
+        border-color: var(--border-cyan);
+        color: var(--text);
+    }
+}
+
+
+.lectura-voz[data-estado="sonando"],
+.lectura-voz[data-estado="cargando"] {
+    border-color: var(--cyan);
+    background: rgba(54, 213, 255, 0.12);
+    color: var(--cyan);
+}
+
+
+.lectura-voz[data-estado="sonando"] .lectura-voz-onda {
+    opacity: 1;
+    animation: lectura-voz-latido 1.2s ease-in-out infinite;
+}
+
+
+.lectura-voz[data-estado="sonando"] .lectura-voz-onda-2 {
+    animation-delay: 0.3s;
+}
+
+
+.lectura-voz[data-estado="cargando"] {
+    animation: lectura-voz-respira 1s ease-in-out infinite;
+}
+
+
+.lectura-voz[data-estado="error"] {
+    border-color: var(--border-amber);
+    color: var(--amber);
+}
+
+
+@keyframes lectura-voz-latido {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+}
+
+
+@keyframes lectura-voz-respira {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.55; }
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+    .lectura-voz[data-estado="sonando"] .lectura-voz-onda,
+    .lectura-voz[data-estado="cargando"] {
+        animation: none;
+    }
+}
+
+
+/* Fin de fichero: css/lectura-voz.css */
