@@ -973,7 +973,7 @@ async function cargarModuloDidactica(){
 
     if(promesaModuloDidactica === null){
         promesaModuloDidactica = import(
-            "./didactica.js?v=20261129-glosario1"
+            "./didactica.js?v=20261204-marcar1"
         );
     }
 
