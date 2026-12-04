@@ -356,8 +356,25 @@ function pintarTerminos() {
     acciones.appendChild(boton("Exportar JSON", "boton-secundario", exportar));
     caja.appendChild(acciones);
 
+    // Marcar de una vez todos los de la lista, sin ir de uno en uno
+    // (José, 04-12-2026): con el filtro «Borrador» puesto, se marcan todos los
+    // pendientes y se publican con «Publicar marcados».
+    const barraMarcas = crear("div", "acciones did-admin-marcas");
     const cuenta = crear("p", "did-admin-cuenta");
-    caja.appendChild(cuenta);
+    const marcarTodos = boton("Marcar todos los de la lista", "boton-mini", () => {
+        for (const termino of filtrados()) estadoVista.marcados.add(termino.id);
+        pintarLista(lista, cuenta, acciones);
+    });
+    marcarTodos.dataset.marcarTodos = "si";
+    const quitarMarcas = boton("Quitar marcas", "boton-secundario boton-mini", () => {
+        estadoVista.marcados.clear();
+        pintarLista(lista, cuenta, acciones);
+    });
+    quitarMarcas.dataset.quitarMarcas = "si";
+    barraMarcas.appendChild(cuenta);
+    barraMarcas.appendChild(marcarTodos);
+    barraMarcas.appendChild(quitarMarcas);
+    caja.appendChild(barraMarcas);
 
     const cuerpo = crear("div", "did-admin-cuerpo");
     const lista = crear("div", "did-admin-lista tabla-contenedor");
@@ -372,15 +389,29 @@ function pintarTerminos() {
 }
 
 
-function pintarLista(lista, cuenta, acciones) {
-    const filas = filtrados();
-    vaciar(lista);
-
+function actualizarMarcas(filas, cuenta, acciones) {
     const marcados = estadoVista.marcados;
     cuenta.textContent = `${filas.length} en la lista · ${marcados.size} marcados`;
     for (const accion of acciones.querySelectorAll("button")) {
         if (/marcados|borrador/i.test(accion.textContent)) accion.disabled = !marcados.size;
     }
+    const barra = cuenta.parentElement;
+    const marcarTodos = barra?.querySelector("[data-marcar-todos]");
+    const quitarMarcas = barra?.querySelector("[data-quitar-marcas]");
+    if (marcarTodos) {
+        marcarTodos.textContent = `Marcar los ${filas.length} de la lista`;
+        marcarTodos.disabled = !filas.length || filas.every((termino) => marcados.has(termino.id));
+    }
+    if (quitarMarcas) quitarMarcas.disabled = !marcados.size;
+}
+
+
+function pintarLista(lista, cuenta, acciones) {
+    const filas = filtrados();
+    vaciar(lista);
+
+    const marcados = estadoVista.marcados;
+    actualizarMarcas(filas, cuenta, acciones);
 
     if (!filas.length) {
         lista.appendChild(crear("div", "lista-vacia", "No hay términos con estos filtros."));
@@ -420,10 +451,8 @@ function pintarLista(lista, cuenta, acciones) {
         marca.addEventListener("change", () => {
             if (marca.checked) marcados.add(termino.id);
             else marcados.delete(termino.id);
-            cuenta.textContent = `${filas.length} en la lista · ${marcados.size} marcados`;
-            for (const accion of acciones.querySelectorAll("button")) {
-                if (/marcados|borrador/i.test(accion.textContent)) accion.disabled = !marcados.size;
-            }
+            actualizarMarcas(filas, cuenta, acciones);
+            todas.checked = filas.every((elegido) => marcados.has(elegido.id));
         });
         const celdaMarca = crear("td");
         celdaMarca.appendChild(marca);
@@ -456,7 +485,12 @@ function pintarLista(lista, cuenta, acciones) {
 async function cambiarEstadoMarcados(nuevo) {
     const ids = [...estadoVista.marcados];
     if (!ids.length) return;
-    if (nuevo === "RETIRADO" && !window.confirm(`¿Retirar ${ids.length} términos? Dejarán de verse en la web.`)) return;
+    const preguntas = {
+        PUBLICADO: `¿Publicar ${ids.length} términos? Se verán en el glosario de la web.`,
+        BORRADOR: `¿Pasar ${ids.length} términos a borrador? Dejarán de verse en la web.`,
+        RETIRADO: `¿Retirar ${ids.length} términos? Dejarán de verse en la web.`
+    };
+    if (!window.confirm(preguntas[nuevo])) return;
     try {
         const resultado = await peticionJson(`${RUTA}/glosario/estado`, {
             method: "POST",

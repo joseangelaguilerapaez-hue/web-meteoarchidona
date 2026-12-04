@@ -322,7 +322,7 @@ class TestFechaEnNombreTimelapse(unittest.TestCase):
         """El navegador guarda /js un año: si cambia principal.js, cambia su ?v= en la página."""
         for pagina, patron in (
             ("actualidad", r"actualidad/principal\.js\?v=20261201-horizontal2"),
-            ("administracion", r"administracion/principal\.js\?v=20261203-glosario2"),
+            ("administracion", r"administracion/principal\.js\?v=20261204-marcar1"),
         ):
             self.assertRegex(leer(RAIZ / "pages" / f"{pagina}.html"), patron)
 
@@ -2009,7 +2009,7 @@ class TestDidactica(unittest.TestCase):
         self.assertIn('id="modulo-didactica"', admin)
         self.assertIn('data-modulo="didactica"', admin)
         self.assertIn("css/didactica-admin.css", admin)
-        self.assertIn('"./didactica.js?v=20261129-glosario1"', leer(RAIZ / "js" / "administracion" / "principal.js"))
+        self.assertIn('"./didactica.js?v=20261204-marcar1"', leer(RAIZ / "js" / "administracion" / "principal.js"))
         codigo = leer(RAIZ / "js" / "administracion" / "didactica.js")
         for ruta in ("/glosario/estado", "/glosario/revision", "/glosario/exportar", "/imagenes/foto", "/categorias"):
             self.assertIn(ruta, codigo)

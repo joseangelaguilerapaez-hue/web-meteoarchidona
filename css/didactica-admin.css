@@ -76,6 +76,16 @@
     flex-wrap: wrap;
 }
 
+.did-admin-marcas {
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+.did-admin-marcas .did-admin-cuenta {
+    margin-right: 8px;
+}
+
 .did-admin-cuerpo {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
@@ -83,9 +93,9 @@
     align-items: start;
 }
 
+/* Sin caja con barra propia: la lista entera, con la página (José, 04-12-2026). */
 .did-admin-lista {
-    max-height: 760px;
-    overflow: auto;
+    overflow-x: auto;
     border: 1px solid var(--border);
     border-radius: 12px;
 }
@@ -95,9 +105,6 @@
 }
 
 .did-admin-tabla th {
-    position: sticky;
-    top: 0;
-    z-index: 1;
     background: #0c1b2b;
 }
 
