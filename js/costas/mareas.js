@@ -19,7 +19,7 @@
 import {
     pedir, pedirPlayas, crear, aviso, vaciar, prepararRaiz, titulo, conSelector, apuntarEnDireccion,
     desplegablePlayas, metros, hora, diaDe, hoyClave, fechaLarga, CITA
-} from "./comun.js?v=20261206-contraste2";
+} from "./comun.js?v=20261206-toque1";
 
 
 const SVG = "http://www.w3.org/2000/svg";

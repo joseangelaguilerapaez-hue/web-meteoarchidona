@@ -25,7 +25,7 @@
 import {
     pedir, crear, aviso, prepararRaiz, titulo, pie, metros, segundos, grados, colorOla, cargarLeaflet,
     hora, enlaceFicha, NOMBRES_ESTADO, TRAMOS_OLA, SIN_DATO, CITA
-} from "./comun.js?v=20261206-contraste2";
+} from "./comun.js?v=20261206-toque1";
 
 
 const FONDO = {
@@ -111,9 +111,11 @@ function iconoEstacion(L, estacion) {
     return L.divIcon({
         className: `cos-icono ${forma}${activa ? "" : " apagada"}`,
         html: `<span class="cos-icono-forma" style="background:${color}"></span>${texto ? `<span class="cos-icono-texto">${texto}</span>` : ""}`,
-        iconSize: [18, 18],
-        iconAnchor: [9, 9],
-        popupAnchor: [0, -10]
+        // 24 px de zona de toque (mínimo de WCAG); el dibujo sigue
+        // midiendo 18 y va centrado (auditoría del 6-12-2026).
+        iconSize: [24, 24],
+        iconAnchor: [12, 12],
+        popupAnchor: [0, -13]
     });
 }
 

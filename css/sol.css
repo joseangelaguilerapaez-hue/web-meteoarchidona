@@ -175,3 +175,16 @@
 
 
 /* Fin de fichero: css/sol.css */
+
+
+/*
+ * Desplegables de Alertas solares («Ver el texto original», «Alertas
+ * anteriores»): medían 17 px de alto. Relleno para llegar a la zona de
+ * toque mínima de 24 px (auditoría del 6-12-2026). Va aquí y no en
+ * sol-componentes.css para no mover la cadena de versiones de Sol, que
+ * comparte Astronomía; en los dashboards seguirán como antes.
+ */
+.sol-alerta-original summary,
+.sol-alertas-anteriores > summary {
+    padding-block: 4px;
+}
