@@ -22,7 +22,7 @@
 import {
     pedir, crear, aviso, vaciar, prepararRaiz, titulo, conSelector, metros, segundos, grados, hora,
     pastillaEstado, colorOla, CITA, ESTACION_DEFECTO
-} from "./comun.js?v=20261118-costas1";
+} from "./comun.js?v=20261206-contraste1";
 
 
 const SVG = "http://www.w3.org/2000/svg";

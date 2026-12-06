@@ -17,7 +17,7 @@
 import {
     pedir, crear, aviso, prepararRaiz, titulo, pie,
     leerEstacion, granos, nivelDe, MESES, NOMBRES_NIVEL, FUENTE_UGR
-} from "./comun.js?v=20261106-polen1";
+} from "./comun.js?v=20261206-contraste1";
 
 
 function semanaActual() {

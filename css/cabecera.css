@@ -1251,3 +1251,23 @@ html.lluvia-detenida .capa-gotas-cristal-ficha {
 
 
 /* Fin de fichero: css/cabecera.css */
+
+
+/*
+ * Casilla «Únicos» del contador de visitas: la casilla mide 10 px y en
+ * el móvil no se acertaba. La etiqueta entera ya la activa; aquí se le
+ * da una zona de toque invisible de unos 44 px sin cambiar cómo se ve
+ * (auditoría del 6-12-2026). Va aquí porque cabecera.css lo cargan todas
+ * las páginas.
+ */
+.contador-visitas-opcion {
+    position: relative;
+    cursor: pointer;
+}
+
+.contador-visitas-opcion::after {
+    content: "";
+    position: absolute;
+    inset: -14px -10px;
+}
+
