@@ -244,14 +244,14 @@
     border-radius: 12px;
 }
 
-.oli-estacion h4 {
+.oli-estacion h3 {
     margin: 0;
     color: var(--oli-aceituna);
     font-size: 16px;
     font-weight: 700;
 }
 
-.oli-estacion h4 small {
+.oli-estacion h3 small {
     display: block;
     color: var(--oli-texto-tenue);
     font-family: "JetBrains Mono", monospace;

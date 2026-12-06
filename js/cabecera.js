@@ -565,6 +565,55 @@ function vigilarPrivadas() {
 }
 
 
+/*
+ * Enlace «Saltar al contenido» (auditoría del 6-12-2026): el primero
+ * que se alcanza con el tabulador, para no recorrer los botones del
+ * menú en cada página. Solo se ve al recibir el foco. Va al <main>
+ * visible (Administración tiene dos que se alternan).
+ */
+function ponerSaltoAlContenido() {
+
+    if (document.querySelector(".saltar-contenido")) {
+
+        return;
+
+    }
+
+    const enlace = document.createElement("a");
+
+    enlace.className = "saltar-contenido";
+    enlace.href = "#contenido";
+    enlace.textContent = "Saltar al contenido";
+
+    enlace.addEventListener("click", (evento) => {
+
+        const destino = [...document.querySelectorAll("main")]
+            .find((principal) => principal.getClientRects().length);
+
+        if (!destino) {
+
+            return;
+
+        }
+
+        evento.preventDefault();
+
+        if (!destino.hasAttribute("tabindex")) {
+
+            destino.setAttribute("tabindex", "-1");
+
+        }
+
+        destino.focus({preventScroll: true});
+        destino.scrollIntoView();
+
+    });
+
+    document.body.prepend(enlace);
+
+}
+
+
 async function montarCabecera() {
 
     const hueco = document.getElementById("cabecera");
@@ -575,6 +624,9 @@ async function montarCabecera() {
         return;
 
     }
+
+
+    ponerSaltoAlContenido();
 
 
     try {

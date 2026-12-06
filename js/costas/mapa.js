@@ -166,7 +166,9 @@ export async function montarMapaCostas(raiz) {
     contenedor.style.height = `${leerAltura(raiz)}px`;
     raiz.appendChild(contenedor);
 
-    const mapa = L.map(contenedor, { scrollWheelZoom: false, zoomSnap: 0.5 });
+    const mapa = L.map(contenedor, { scrollWheelZoom: false, zoomSnap: 0.5, zoomControl: false });
+    // Botones de zoom con nombre en español (Leaflet los trae en inglés).
+    L.control.zoom({ zoomInTitle: "Acercar", zoomOutTitle: "Alejar" }).addTo(mapa);
     L.tileLayer(FONDO.url, FONDO.opciones).addTo(mapa);
 
     const puntos = [];
@@ -189,7 +191,12 @@ export async function montarMapaCostas(raiz) {
     for (const estacion of estaciones) {
         const posicion = [estacion.latitud, estacion.longitud];
         puntos.push(posicion);
-        L.marker(posicion, { icon: iconoEstacion(L, estacion), zIndexOffset: 500 })
+        L.marker(posicion, {
+            icon: iconoEstacion(L, estacion),
+            zIndexOffset: 500,
+            // Nombre para lectores de pantalla y teclado (antes no tenía).
+            title: `${estacion.tipo === "BOYA" ? "Boya" : "Mareógrafo"} ${estacion.nombre}`
+        })
             .bindPopup(() => textoEstacion(estacion))
             .addTo(mapa);
     }

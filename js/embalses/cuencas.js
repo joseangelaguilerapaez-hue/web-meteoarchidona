@@ -35,7 +35,7 @@ function tarjeta(cuenca) {
     caja.setAttribute("role", "link");
 
     const cabeza = crear("div", "emb-cuenca-cabeza");
-    cabeza.appendChild(crear("h4", "emb-cuenca-nombre", cuenca.nombre));
+    cabeza.appendChild(crear("h3", "emb-cuenca-nombre", cuenca.nombre));
     cabeza.appendChild(crear("span", "emb-cuenca-porcentaje", porcentaje(resumen.porcentaje)));
     caja.appendChild(cabeza);
 

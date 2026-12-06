@@ -19,7 +19,7 @@ import {
     FUENTE_CALCULO, RUMBOS,
     aviso, cadaRato, crear, dato, decimal, diaHora, dibujarFase, entero, gradosAngulo,
     hora, km, pedir, porcentaje, prepararRaiz, pie, textoError, vaciar
-} from "./comun.js?v=20261111-luna5";
+} from "./comun.js?v=20261206-estructura1";
 
 
 const CADA_MS = 10 * 60 * 1000;
@@ -114,7 +114,7 @@ function pintar(raiz, datos, compacto, girar) {
     raiz.appendChild(cuerpo);
 
     if (!compacto) {
-        raiz.appendChild(crear("h4", "lun-subtitulo", "Próximas fases"));
+        raiz.appendChild(crear("h3", "lun-subtitulo", "Próximas fases"));
         raiz.appendChild(proximas(datos));
 
         const extra = [];

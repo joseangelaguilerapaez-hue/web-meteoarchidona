@@ -20,7 +20,7 @@
 import {
     FUENTE_CALCULO,
     aviso, cadaRato, crear, diaHora, hoyMadrid, pedir, prepararRaiz, pie, textoError, vaciar
-} from "./comun.js?v=20261111-luna5";
+} from "./comun.js?v=20261206-estructura1";
 
 
 const CADA_MS = 60 * 60 * 1000;

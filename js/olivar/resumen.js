@@ -21,7 +21,7 @@
 import {
     pedir, crear, aviso, prepararRaiz, titulo, pie, leerEstaciones, pastillaNivel,
     entero, grados, horas, fechaCorta, cuando, NOMBRES_NIVEL, FUENTE_ESTACIONES
-} from "./comun.js?v=20261109-olivar2";
+} from "./comun.js?v=20261206-estructura1";
 
 
 function cifra(lista, etiqueta, valor, nota, clase) {
@@ -45,7 +45,7 @@ function comparacionFrio(frio) {
 
 function tarjeta(estacion) {
     const caja = crear("article", "oli-estacion");
-    const cabeza = crear("h4", null, estacion.nombre);
+    const cabeza = crear("h3", null, estacion.nombre);
     const dia = estacion.ultimo_dia;
     cabeza.appendChild(crear("small", null, dia ? `DATOS HASTA EL ${fechaCorta(dia.fecha).toUpperCase()}` : "SIN DATOS TODAVÍA"));
     caja.appendChild(cabeza);

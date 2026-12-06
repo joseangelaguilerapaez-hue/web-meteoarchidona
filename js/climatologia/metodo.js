@@ -131,7 +131,7 @@ export async function montarMetodoClima(raiz) {
     }
 
     if (datos.puntos && datos.puntos.length) {
-        raiz.appendChild(crear("h4", "cli-subtitulo", "Pueblo a pueblo"));
+        raiz.appendChild(crear("h3", "cli-subtitulo", "Pueblo a pueblo"));
         const lista = crear("ul", "cli-puntos");
         for (const punto of datos.puntos) {
             lista.appendChild(tarjetaPunto(punto));

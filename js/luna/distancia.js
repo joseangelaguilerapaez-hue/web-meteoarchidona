@@ -15,7 +15,7 @@
 import {
     FUENTE_CALCULO,
     aviso, crear, crearSvg, diaHora, entero, hoyMadrid, km, pedir, prepararRaiz, pie, textoError, vaciar
-} from "./comun.js?v=20261111-luna5";
+} from "./comun.js?v=20261206-estructura1";
 
 
 const ANCHO = 720;
@@ -100,7 +100,7 @@ function pintar(raiz, datos) {
     raiz.appendChild(leyenda);
 
     if (datos.superlunas.length) {
-        raiz.appendChild(crear("h4", "lun-subtitulo", `Superlunas de ${datos.anio}`));
+        raiz.appendChild(crear("h3", "lun-subtitulo", `Superlunas de ${datos.anio}`));
         const lista = crear("ul", "lun-lista");
         for (const s of datos.superlunas) {
             lista.appendChild(crear("li", "lun-cifra", `${diaHora(s.momento)} · ${km(s.valor)}`));

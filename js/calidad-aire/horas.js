@@ -19,7 +19,7 @@ import {
     pedir, crear, prepararRaiz, aviso, avisoError, titulo, pie, leerLocalidad,
     microgramos, hora, horaSola, diaDeHora, claveDia, horaActualizacion,
     NOMBRES_CATEGORIA, CONTAMINANTES_INDICE, SIMBOLOS, CATEGORIAS, FUENTE_MODELO
-} from "./comun.js?v=20261111-aire1";
+} from "./comun.js?v=20261206-estructura1";
 
 
 export async function montarAireHoras(raiz) {

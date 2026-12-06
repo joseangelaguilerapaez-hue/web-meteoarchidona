@@ -137,7 +137,7 @@ function curva(ficha, fecha) {
 function pintar(contenedor, ficha) {
     vaciar(contenedor);
     const fecha = hoyClave();
-    contenedor.appendChild(crear("h4", "cos-ficha-dia",
+    contenedor.appendChild(crear("h3", "cos-ficha-dia",
         `${ficha.playa.nombre}${ficha.playa.municipio ? ` (${ficha.playa.municipio})` : ""} · ${fechaLarga(fecha)}`));
 
     if (!ficha.mareas.length) {

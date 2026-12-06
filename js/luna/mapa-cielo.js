@@ -31,10 +31,10 @@
 import {
     FUENTE_CALCULO, RUMBOS,
     cadaRato, crear, decimal, gradosAngulo, pedir, prepararRaiz, pie, textoError
-} from "./comun.js?v=20261111-luna5";
+} from "./comun.js?v=20261206-estructura1";
 
 
-const VERSION_DATOS = "20261111-luna5";
+const VERSION_DATOS = "20261206-estructura1";
 const LATITUD = 37.0947654;
 const LONGITUD = -4.3773128;
 const GRADO = Math.PI / 180;
