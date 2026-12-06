@@ -24,9 +24,9 @@
  */
 
 import {montarResumenCostas} from "./costas/resumen.js?v=20261206-contraste1";
-import {montarMapaCostas} from "./costas/mapa.js?v=20261206-contraste1";
+import {montarMapaCostas} from "./costas/mapa.js?v=20261206-estructura1";
 import {montarPlayaCostas} from "./costas/playa.js?v=20261206-contraste1";
-import {montarMareasCostas} from "./costas/mareas.js?v=20261206-contraste1";
+import {montarMareasCostas} from "./costas/mareas.js?v=20261206-estructura1";
 import {montarBoyaCostas} from "./costas/boya.js?v=20261206-contraste1";
 
 

@@ -1271,3 +1271,32 @@ html.lluvia-detenida .capa-gotas-cristal-ficha {
     inset: -14px -10px;
 }
 
+
+/*
+ * Enlace «Saltar al contenido» (lo pone js/cabecera.js). Fuera de la
+ * vista hasta que recibe el foco con el teclado.
+ */
+.saltar-contenido {
+    position: fixed;
+    top: 8px;
+    left: 8px;
+    z-index: 10000;
+    padding: 10px 16px;
+    color: #1a1300;
+    background: #f5c518;
+    border-radius: 8px;
+    font-weight: 700;
+    text-decoration: none;
+    transform: translateY(-160%);
+}
+
+.saltar-contenido:focus {
+    transform: none;
+    outline: 3px solid #ffffff;
+    outline-offset: 2px;
+}
+
+main[tabindex="-1"]:focus {
+    outline: none;
+}
+

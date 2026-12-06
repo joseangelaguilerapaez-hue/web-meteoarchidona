@@ -134,7 +134,7 @@ export async function montarTemporadaIncendios(raiz) {
 
     // Todos los veranos con EFFIS, para comparar.
     if (datos.anios.length > 1 && raiz.dataset.veranos !== "no") {
-        raiz.appendChild(crear("h4", "inc-subtitulo", `Veranos desde ${datos.anios[0]} (EFFIS)`));
+        raiz.appendChild(crear("h3", "inc-subtitulo", `Veranos desde ${datos.anios[0]} (EFFIS)`));
         const hueco = crear("div", "inc-veranos");
         raiz.appendChild(hueco);
         try {

@@ -43,7 +43,7 @@
  */
 
 import {montarResumenEmbalses} from "./embalses/resumen.js?v=20261105-embalses1";
-import {montarCuencasEmbalses} from "./embalses/cuencas.js?v=20261105-embalses1";
+import {montarCuencasEmbalses} from "./embalses/cuencas.js?v=20261206-estructura1";
 import {montarAnioHidrologico} from "./embalses/anio-hidrologico.js?v=20261105-embalses1";
 import {montarListaEmbalses} from "./embalses/lista.js?v=20261105-embalses1";
 import {montarFichaEmbalse} from "./embalses/ficha.js?v=20261105-embalses1";

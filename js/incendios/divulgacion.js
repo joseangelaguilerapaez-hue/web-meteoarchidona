@@ -53,7 +53,7 @@ export async function montarDivulgacionIncendios(raiz) {
         return;
     }
 
-    raiz.appendChild(crear("h4", "inc-subtitulo", "Los niveles de peligro"));
+    raiz.appendChild(crear("h3", "inc-subtitulo", "Los niveles de peligro"));
     const lista = crear("ul", "inc-niveles");
     for (const nivel of niveles) {
         const elemento = crear("li");
@@ -67,7 +67,7 @@ export async function montarDivulgacionIncendios(raiz) {
     raiz.appendChild(lista);
     raiz.appendChild(crear("p", "inc-nota", "«Muy extremo» solo lo usa EFFIS; la escala de AEMET llega hasta «extremo»."));
 
-    raiz.appendChild(crear("h4", "inc-subtitulo", "De dónde salen los datos"));
+    raiz.appendChild(crear("h3", "inc-subtitulo", "De dónde salen los datos"));
     for (const [nombre, texto] of FUENTES) {
         const parrafo = crear("p", "inc-texto");
         parrafo.appendChild(crear("strong", null, `${nombre}. `));
@@ -78,10 +78,10 @@ export async function montarDivulgacionIncendios(raiz) {
         "Es un peligro meteorológico: dice lo fácil que sería que un fuego prendiera y se extendiera con el tiempo " +
         "que hace, no que vaya a haber un incendio. MeteoArchidona no calcula un índice propio con sus estaciones."));
 
-    raiz.appendChild(crear("h4", "inc-subtitulo", "Qué es un foco de calor"));
+    raiz.appendChild(crear("h3", "inc-subtitulo", "Qué es un foco de calor"));
     raiz.appendChild(crear("p", "inc-texto", FOCO));
 
-    raiz.appendChild(crear("h4", "inc-subtitulo", "Consejos de prevención"));
+    raiz.appendChild(crear("h3", "inc-subtitulo", "Consejos de prevención"));
     const consejos = crear("ul", "inc-lista");
     for (const consejo of CONSEJOS) consejos.appendChild(crear("li", null, consejo));
     raiz.appendChild(consejos);

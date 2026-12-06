@@ -37,23 +37,23 @@
  * Detalle de datos y cálculo en docs/luna.md de api-meteoarchidona.
  */
 
-import {montarLunaAhora} from "./luna/luna-ahora.js?v=20261111-luna5";
-import {montarHorarioLuna} from "./luna/horario.js?v=20261111-luna5";
-import {montarCalendarioLuna} from "./luna/calendario.js?v=20261111-luna5";
-import {montarDistanciaLuna} from "./luna/distancia.js?v=20261111-luna5";
-import {montarCrepusculos} from "./luna/crepusculos.js?v=20261111-luna5";
-import {montarPlanetasNoche} from "./luna/planetas-noche.js?v=20261111-luna5";
-import {montarPlanetasAhora} from "./luna/planetas-ahora.js?v=20261111-luna5";
-import {montarPasos} from "./luna/pasos.js?v=20261111-luna5";
-import {montarObservacion} from "./luna/observacion.js?v=20261111-luna5";
-import {montarAvisoCielo} from "./luna/aviso.js?v=20261111-luna5";
-import {montarEventos} from "./luna/eventos.js?v=20261111-luna5";
-import {montarEclipse} from "./luna/eclipse.js?v=20261111-luna5";
-import {montarLluvias} from "./luna/lluvias.js?v=20261111-luna5";
-import {montarCampo} from "./luna/campo.js?v=20261111-luna5";
-import {montarMapaCielo} from "./luna/mapa-cielo.js?v=20261111-luna5";
-import {montarCieloOscuro} from "./luna/cielo-oscuro.js?v=20261111-luna5";
-import {montarDirectos} from "./luna/directos.js?v=20261111-luna5";
+import {montarLunaAhora} from "./luna/luna-ahora.js?v=20261206-estructura1";
+import {montarHorarioLuna} from "./luna/horario.js?v=20261206-estructura1";
+import {montarCalendarioLuna} from "./luna/calendario.js?v=20261206-estructura1";
+import {montarDistanciaLuna} from "./luna/distancia.js?v=20261206-estructura1";
+import {montarCrepusculos} from "./luna/crepusculos.js?v=20261206-estructura1";
+import {montarPlanetasNoche} from "./luna/planetas-noche.js?v=20261206-estructura1";
+import {montarPlanetasAhora} from "./luna/planetas-ahora.js?v=20261206-estructura1";
+import {montarPasos} from "./luna/pasos.js?v=20261206-estructura1";
+import {montarObservacion} from "./luna/observacion.js?v=20261206-estructura1";
+import {montarAvisoCielo} from "./luna/aviso.js?v=20261206-estructura1";
+import {montarEventos} from "./luna/eventos.js?v=20261206-estructura1";
+import {montarEclipse} from "./luna/eclipse.js?v=20261206-estructura1";
+import {montarLluvias} from "./luna/lluvias.js?v=20261206-estructura1";
+import {montarCampo} from "./luna/campo.js?v=20261206-estructura1";
+import {montarMapaCielo} from "./luna/mapa-cielo.js?v=20261206-estructura1";
+import {montarCieloOscuro} from "./luna/cielo-oscuro.js?v=20261206-estructura1";
+import {montarDirectos} from "./luna/directos.js?v=20261206-estructura1";
 import {montarAuroras} from "./sol/auroras.js?v=20261111-auroras1";
 
 

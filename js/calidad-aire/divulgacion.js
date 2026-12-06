@@ -17,7 +17,7 @@
  * información orientativa: ante síntomas, lo que diga el médico.
  */
 
-import { crear, prepararRaiz, titulo, pie, pastillaCategoria } from "./comun.js?v=20261111-aire1";
+import { crear, prepararRaiz, titulo, pie, pastillaCategoria } from "./comun.js?v=20261206-estructura1";
 
 
 const CONTAMINANTES = [
@@ -62,17 +62,17 @@ export function montarAireDivulgacion(raiz) {
     const todos = !apartado;
 
     if (todos || apartado === "contaminantes") {
-        raiz.appendChild(crear("h4", "air-subtitulo", "Qué es cada contaminante"));
+        raiz.appendChild(crear("h3", "air-subtitulo", "Qué es cada contaminante"));
         raiz.appendChild(definiciones(CONTAMINANTES));
     }
 
     if (todos || apartado === "calima") {
-        raiz.appendChild(crear("h4", "air-subtitulo", "La calima"));
+        raiz.appendChild(crear("h3", "air-subtitulo", "La calima"));
         raiz.appendChild(definiciones(CALIMA));
     }
 
     if (todos || apartado === "consejos") {
-        raiz.appendChild(crear("h4", "air-subtitulo", "Qué hacer según el índice"));
+        raiz.appendChild(crear("h3", "air-subtitulo", "Qué hacer según el índice"));
         const desliza = crear("div", "air-desliza");
         const tabla = crear("table", "air-consejos");
         const cabeza = crear("thead");

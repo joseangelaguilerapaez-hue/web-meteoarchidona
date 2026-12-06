@@ -24,7 +24,7 @@
 
 import {montarClimograma} from "./climatologia/climograma.js?v=20261113-clima1";
 import {montarNormalesClima} from "./climatologia/normales.js?v=20261113-clima1";
-import {montarMetodoClima} from "./climatologia/metodo.js?v=20261113-clima1";
+import {montarMetodoClima} from "./climatologia/metodo.js?v=20261206-estructura1";
 import {pedirPuntos, PUNTO_POR_DEFECTO} from "./climatologia/comun.js?v=20261113-clima1";
 
 
