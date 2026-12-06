@@ -489,7 +489,7 @@ button {
 /*
  * El aviso de "Prueba llovizna", "Prueba chubasco"... que sale bajo el
  * logotipo mientras la lluvia de prueba está encendida. Lo escribe
- * actualizarIndicadorSimulacion(), en js/actualidad.js.
+ * actualizarIndicadorSimulacion(), en js/actualidad/simulacion.js.
  */
 .simulacion-global {
     position: absolute;
