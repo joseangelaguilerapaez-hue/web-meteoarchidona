@@ -69,19 +69,183 @@
 </button>
 
 
+<!--
+    Menú agrupado (Mario, 6-12-2026): con todas las secciones a la vista
+    eran 21 botones en cinco filas. Ahora son seis: cinco grupos que se
+    abren (js/cabecera.js) y Novedades directo. Cada sección sigue siendo
+    un <a data-seccion> dentro de .navegacion: de ahí tiran el pie, los
+    lanzamientos (js/lanzamientos.js) y la marca de la sección activa.
+    Fauna y Flora tiene su propia cabecera (Orquídeas es una de sus
+    secciones). Administración solo se ve con sesión de administrador.
+-->
 <nav
-    class="navegacion"
+    class="navegacion menu-agrupado"
     id="navegacion-principal"
     aria-label="Navegación principal"
 >
 
-<a
-    href="/"
-    data-seccion="actualidad"
->
-    Actualidad
-</a>
+<div class="menu-grupo" data-grupo="tiempo">
+<button
+    type="button"
+    class="menu-grupo-boton"
+    aria-expanded="false"
+    aria-controls="menu-grupo-tiempo"
+>El tiempo</button>
+<div class="menu-grupo-panel" id="menu-grupo-tiempo">
+    <a
+        href="/"
+        data-seccion="actualidad"
+    >
+        <span class="menu-enlace-nombre">Actualidad</span>
+        <span class="menu-enlace-texto">El tiempo ahora en nuestras estaciones</span>
+    </a>
+    <a
+        href="/observaciones?v=20261005-vps2"
+        data-seccion="observaciones"
+    >
+        <span class="menu-enlace-nombre">Seguimiento</span>
+        <span class="menu-enlace-texto">Estaciones, radar, satélite y rayos</span>
+    </a>
+    <a
+        href="/prediccion"
+        data-seccion="prediccion"
+    >
+        <span class="menu-enlace-nombre">Predicción</span>
+        <span class="menu-enlace-texto">AEMET y modelos para los próximos días</span>
+    </a>
+    <a
+        href="/estadisticas"
+        data-seccion="estadisticas"
+    >
+        <span class="menu-enlace-nombre">Estadísticas</span>
+        <span class="menu-enlace-texto">Gráficas y tablas con nuestros datos</span>
+    </a>
+    <a
+        href="/climatologia"
+        data-seccion="climatologia"
+    >
+        <span class="menu-enlace-nombre">Climatología</span>
+        <span class="menu-enlace-texto">El clima de la comarca desde 1940</span>
+    </a>
+</div>
+</div>
 
+<div class="menu-grupo" data-grupo="camaras">
+<button
+    type="button"
+    class="menu-grupo-boton"
+    aria-expanded="false"
+    aria-controls="menu-grupo-camaras"
+>Cámaras</button>
+<div class="menu-grupo-panel" id="menu-grupo-camaras">
+    <a
+        href="/en-vivo"
+        data-seccion="en-vivo"
+    >
+        <span class="menu-enlace-nombre">En vivo</span>
+        <span class="menu-enlace-texto">Los Llanos y Sierra Nevada en directo</span>
+    </a>
+    <a
+        href="/sala-camaras"
+        data-seccion="sala-camaras"
+    >
+        <span class="menu-enlace-nombre">Sala de cámaras</span>
+        <span class="menu-enlace-texto">Todas las cámaras a la vez</span>
+    </a>
+</div>
+</div>
+
+<div class="menu-grupo" data-grupo="cielo">
+<button
+    type="button"
+    class="menu-grupo-boton"
+    aria-expanded="false"
+    aria-controls="menu-grupo-cielo"
+>Cielo</button>
+<div class="menu-grupo-panel" id="menu-grupo-cielo">
+    <a
+        href="/sol"
+        data-seccion="sol"
+    >
+        <span class="menu-enlace-nombre">Sol</span>
+        <span class="menu-enlace-texto">El Sol en directo y el tiempo espacial</span>
+    </a>
+    <a
+        href="/luna"
+        data-seccion="luna"
+    >
+        <span class="menu-enlace-nombre">Astronomía</span>
+        <span class="menu-enlace-texto">La Luna, los planetas y el cielo de esta noche</span>
+    </a>
+</div>
+</div>
+
+<div class="menu-grupo" data-grupo="entorno">
+<button
+    type="button"
+    class="menu-grupo-boton"
+    aria-expanded="false"
+    aria-controls="menu-grupo-entorno"
+>Entorno</button>
+<div class="menu-grupo-panel" id="menu-grupo-entorno">
+    <a
+        href="/embalses"
+        data-seccion="embalses"
+    >
+        <span class="menu-enlace-nombre">Agua y sequía</span>
+        <span class="menu-enlace-texto">Embalses, ríos y sequía de la comarca</span>
+    </a>
+    <a
+        href="/incendios"
+        data-seccion="incendios"
+    >
+        <span class="menu-enlace-nombre">Incendios</span>
+        <span class="menu-enlace-texto">Peligro de incendio hoy y los próximos días</span>
+    </a>
+    <a
+        href="/calidad-aire"
+        data-seccion="calidad-aire"
+    >
+        <span class="menu-enlace-nombre">Calidad del aire</span>
+        <span class="menu-enlace-texto">Índice del aire, partículas y calima</span>
+    </a>
+    <a
+        href="/polen"
+        data-seccion="polen"
+    >
+        <span class="menu-enlace-nombre">Polen</span>
+        <span class="menu-enlace-texto">Nivel de hoy y la temporada de alergias</span>
+    </a>
+    <a
+        href="/sismologia"
+        data-seccion="sismologia"
+    >
+        <span class="menu-enlace-nombre">Sismología</span>
+        <span class="menu-enlace-texto">Terremotos cerca de Archidona</span>
+    </a>
+    <a
+        href="/costas"
+        data-seccion="costas"
+    >
+        <span class="menu-enlace-nombre">Costas</span>
+        <span class="menu-enlace-texto">Oleaje, agua y mareas de Andalucía</span>
+    </a>
+    <a
+        href="/olivar"
+        data-seccion="olivar"
+    >
+        <span class="menu-enlace-nombre">El Olivar</span>
+        <span class="menu-enlace-texto">Frío, heladas y agua para el olivo</span>
+    </a>
+    <a
+        href="/fauna-flora"
+        data-seccion="fauna-flora"
+    >
+        <span class="menu-enlace-nombre">Fauna y Flora</span>
+        <span class="menu-enlace-texto">La naturaleza de la Sierra Norte</span>
+    </a>
+</div>
+</div>
 
 <a
     href="/novedades"
@@ -90,166 +254,39 @@
     Novedades y avisos
 </a>
 
-
-<a
-    href="/observaciones?v=20261005-vps2"
-    data-seccion="observaciones"
->
-    Seguimiento
-</a>
-
-
-<a
-    href="/prediccion"
-    data-seccion="prediccion"
->
-    Predicción
-</a>
-
-
-<a
-    href="/estadisticas"
-    data-seccion="estadisticas"
->
-    Estadísticas
-</a>
-
-
-<a
-    href="/en-vivo"
-    data-seccion="en-vivo"
->
-    En vivo
-</a>
-
-
-<!-- Sala de cámaras (José, 20-11-2026): todos los directos a la vez; sale con los lanzamientos. -->
-<a
-    href="/sala-camaras"
-    data-seccion="sala-camaras"
->
-    Sala de cámaras
-</a>
-
-
-<a
-    href="/sol"
-    data-seccion="sol"
->
-    Sol
-</a>
-
-
-<a
-    href="/luna"
-    data-seccion="luna"
->
-    Astronomía
-</a>
-
-
-<a
-    href="/climatologia"
-    data-seccion="climatologia"
->
-    Climatología
-</a>
-
-
-<a
-    href="/embalses"
-    data-seccion="embalses"
->
-    Agua y sequía
-</a>
-
-
-<a
-    href="/incendios"
-    data-seccion="incendios"
->
-    Incendios
-</a>
-
-
-<a
-    href="/calidad-aire"
-    data-seccion="calidad-aire"
->
-    Calidad del aire
-</a>
-
-
-<a
-    href="/polen"
-    data-seccion="polen"
->
-    Polen
-</a>
-
-
-<a
-    href="/sismologia"
-    data-seccion="sismologia"
->
-    Sismología
-</a>
-
-
-<a
-    href="/olivar"
-    data-seccion="olivar"
->
-    El Olivar
-</a>
-
-
-<a
-    href="/costas"
-    data-seccion="costas"
->
-    Costas
-</a>
-
-
-<!--
-    Fauna y Flora (José, 25-11-2026): una página hermana, con su propia
-    cabecera y sus secciones (Orquídeas, privada, es una de ellas).
--->
-<a
-    href="/fauna-flora"
-    data-seccion="fauna-flora"
->
-    Fauna y Flora
-</a>
-
-
-<!--
-    Didáctica (José, 29-11-2026): glosario y, más adelante, fenómenos
-    explicados y cómo leer los mapas. Sale con su lanzamiento.
--->
-<a
-    href="/didactica"
-    data-seccion="didactica"
->
-    Didáctica
-</a>
-
-
-<a
-    href="/informacion"
-    data-seccion="informacion"
->
-    Información
-</a>
-
-
-<a
-    href="/administracion"
-    data-seccion="administracion"
->
-    Administración
-</a>
+<div class="menu-grupo" data-grupo="informacion">
+<button
+    type="button"
+    class="menu-grupo-boton"
+    aria-expanded="false"
+    aria-controls="menu-grupo-informacion"
+>Información</button>
+<div class="menu-grupo-panel" id="menu-grupo-informacion">
+    <a
+        href="/informacion"
+        data-seccion="informacion"
+    >
+        <span class="menu-enlace-nombre">Información</span>
+        <span class="menu-enlace-texto">Quiénes somos, las estaciones y contacto</span>
+    </a>
+    <a
+        href="/didactica"
+        data-seccion="didactica"
+    >
+        <span class="menu-enlace-nombre">Didáctica</span>
+        <span class="menu-enlace-texto">Las palabras del tiempo, de la A a la Z</span>
+    </a>
+    <a
+        href="/administracion"
+        data-seccion="administracion"
+        data-solo-admin
+        hidden
+    >
+        <span class="menu-enlace-nombre">Administración</span>
+        <span class="menu-enlace-texto">Panel de gestión</span>
+    </a>
+</div>
+</div>
 
 </nav>
 

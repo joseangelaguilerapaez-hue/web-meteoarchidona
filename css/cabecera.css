@@ -1299,3 +1299,256 @@ html.lluvia-detenida .capa-gotas-cristal-ficha {
 main[tabindex="-1"]:focus {
     outline: none;
 }
+
+
+/* ==========================================================
+   MENÚ AGRUPADO (Mario, 6-12-2026)
+   ==========================================================
+
+   Seis entradas en vez de 21: cinco grupos que se abren y Novedades
+   directo (componentes/cabecera.html). Va al final para mandar sobre
+   las reglas de la cuadrícula de cinco de arriba. Los selectores son
+   largos a propósito: css/contador-visitas.css retoca
+   «.cabecera:has(.contador-visitas…) .navegacion a» y aquí tiene que
+   perder.
+*/
+
+.navegacion a[hidden],
+.navegacion .menu-grupo[hidden] {
+    display: none !important;
+}
+
+.navegacion .menu-grupo {
+    position: relative;
+    min-width: 0;
+}
+
+/* El botón de cada grupo, con el mismo aspecto que los de siempre. */
+.navegacion .menu-grupo-boton {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    min-height: 34px;
+    padding: 7px 14px;
+    color: var(--text-soft);
+    background: rgba(17, 30, 46, 0.88);
+    border: 1px solid var(--border-strong);
+    border-radius: 9px;
+    font: inherit;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+
+.navegacion .menu-grupo-boton::after {
+    content: "";
+    width: 0;
+    height: 0;
+    border-left: 4px solid transparent;
+    border-right: 4px solid transparent;
+    border-top: 5px solid var(--cyan);
+    transition: transform 0.18s ease;
+}
+
+.navegacion .menu-grupo.abierto > .menu-grupo-boton::after {
+    transform: rotate(180deg);
+}
+
+.navegacion .menu-grupo-boton:focus-visible {
+    outline: 2px solid var(--cyan);
+    outline-offset: 2px;
+}
+
+.navegacion .menu-grupo.abierto > .menu-grupo-boton {
+    color: var(--text);
+    background: rgba(22, 40, 60, 0.95);
+    border-color: rgba(54, 213, 255, 0.55);
+}
+
+.navegacion .menu-grupo-boton.activo {
+    color: var(--amber-light);
+    background: rgba(240, 165, 0, 0.14);
+    border-color: rgba(242, 191, 88, 0.65);
+}
+
+/* El panel con las secciones del grupo. */
+.navegacion .menu-grupo-panel {
+    display: none;
+}
+
+.navegacion .menu-grupo.abierto > .menu-grupo-panel {
+    display: grid;
+}
+
+.cabecera .navegacion.menu-agrupado .menu-grupo .menu-grupo-panel a {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 2px;
+    width: auto;
+    min-height: 44px;
+    padding: 8px 12px;
+    color: var(--text);
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 9px;
+    box-shadow: none;
+    font-size: 14px;
+    text-align: left;
+    text-transform: none;
+    transform: none;
+}
+
+/* La marca de lanzamientos (🚧 u «oculta», js/lanzamientos.js) se añade
+   al final del enlace; aquí va arriba a la derecha, junto al nombre. */
+.cabecera .navegacion.menu-agrupado .menu-grupo .menu-grupo-panel a {
+    position: relative;
+}
+
+.navegacion .menu-grupo-panel a > .lanzamiento-marca {
+    position: absolute;
+    top: 9px;
+    right: 10px;
+    margin: 0;
+}
+
+.cabecera .navegacion.menu-agrupado .menu-grupo .menu-grupo-panel a:hover,
+.cabecera .navegacion.menu-agrupado .menu-grupo .menu-grupo-panel a:focus-visible {
+    background: rgba(22, 40, 60, 0.95);
+    border-color: rgba(54, 213, 255, 0.35);
+}
+
+.navegacion .menu-enlace-nombre {
+    font-weight: 700;
+}
+
+.navegacion .menu-enlace-texto {
+    color: var(--text-soft);
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 1.35;
+}
+
+.cabecera .navegacion.menu-agrupado .menu-grupo .menu-grupo-panel a.activo {
+    border-color: rgba(242, 191, 88, 0.45);
+}
+
+.navegacion .menu-grupo-panel a.activo .menu-enlace-nombre {
+    color: var(--amber-light);
+}
+
+
+/* Ordenador: una fila de seis y paneles desplegables. Vale también con
+   poca altura (portátil apaisado bajo): los paneles flotan y no empujan. */
+@media (min-width: 1051px) {
+
+    .cabecera .navegacion.menu-agrupado {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: stretch;
+        gap: 8px;
+        width: auto;
+        overflow: visible;
+    }
+
+    .cabecera .navegacion.menu-agrupado > a,
+    .cabecera .navegacion.menu-agrupado > .menu-grupo {
+        flex: 0 0 auto;
+    }
+
+    .cabecera .navegacion.menu-agrupado > a {
+        min-height: 34px;
+        padding: 7px 14px;
+        font-size: 11px;
+        letter-spacing: 0.04em;
+    }
+
+    .navegacion .menu-grupo-panel {
+        position: absolute;
+        top: calc(100% + 8px);
+        left: 0;
+        z-index: 200;
+        grid-template-columns: 1fr;
+        gap: 2px;
+        min-width: 300px;
+        padding: 8px;
+        background: #0d1828;
+        border: 1px solid rgba(54, 213, 255, 0.30);
+        border-radius: 12px;
+        box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+    }
+
+    /* Puente invisible: que el ratón no lo cierre al bajar al panel. */
+    .navegacion .menu-grupo-panel::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: -10px;
+        height: 10px;
+    }
+
+    .navegacion .menu-grupo[data-grupo="entorno"] > .menu-grupo-panel {
+        left: 50%;
+        grid-template-columns: 1fr 1fr;
+        min-width: 560px;
+        transform: translateX(-50%);
+    }
+
+    .navegacion .menu-grupo[data-grupo="informacion"] > .menu-grupo-panel {
+        left: auto;
+        right: 0;
+    }
+
+    @media (hover: hover) {
+
+        .navegacion .menu-grupo:hover > .menu-grupo-panel {
+            display: grid;
+        }
+
+        .navegacion .menu-grupo:hover > .menu-grupo-boton {
+            color: var(--text);
+            border-color: rgba(54, 213, 255, 0.55);
+        }
+
+    }
+
+}
+
+
+/* Móvil y tableta: dentro del menú desplegable, grupos en acordeón. */
+@media (max-width: 1050px) {
+
+    /* Una sola columna también en apaisado: la rejilla de dos de
+       «max-height: 560px» descolocaba los grupos abiertos. */
+    .cabecera .navegacion.menu-agrupado {
+        grid-template-columns: 1fr;
+    }
+
+
+    .navegacion .menu-grupo-boton {
+        justify-content: space-between;
+        min-height: 48px;
+        padding: 0 16px;
+        font-size: 14px;
+        text-align: left;
+    }
+
+    .navegacion .menu-grupo.abierto > .menu-grupo-panel {
+        gap: 2px;
+        padding: 6px 0 4px 10px;
+    }
+
+    .cabecera .navegacion.menu-agrupado .menu-grupo .menu-grupo-panel a {
+        min-height: 48px;
+    }
+
+}

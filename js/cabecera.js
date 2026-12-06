@@ -30,7 +30,7 @@
 
 
 const RUTA_CABECERA =
-    "/componentes/cabecera.html?v=20261125-orquideas1";
+    "/componentes/cabecera.html?v=20261206-menu1";
 
 
 /* ==========================================================
@@ -96,7 +96,189 @@ function marcarSeccionActual() {
 
         enlace.setAttribute("aria-current", "page");
 
+        // Menú agrupado: también se marca el botón del grupo.
+        enlace
+            .closest(".menu-grupo")
+            ?.querySelector(".menu-grupo-boton")
+            ?.classList.add("activo");
+
     }
+
+}
+
+
+/* ==========================================================
+   MENÚ AGRUPADO
+   ========================================================== */
+
+/*
+ * Mario, 6-12-2026: las secciones van en grupos que se abren al pulsar
+ * (y, en el ordenador, también al pasar el ratón: eso lo hace el CSS).
+ * Solo uno abierto a la vez; Escape o un clic fuera lo cierran.
+ */
+function abrirGrupo(grupo, abierto) {
+
+    grupo.classList.toggle("abierto", abierto);
+
+    grupo
+        .querySelector(".menu-grupo-boton")
+        ?.setAttribute("aria-expanded", String(abierto));
+
+}
+
+
+function cerrarGrupos(excepto = null) {
+
+    document
+        .querySelectorAll(".navegacion .menu-grupo.abierto")
+        .forEach((grupo) => {
+
+            if (grupo !== excepto) {
+
+                abrirGrupo(grupo, false);
+
+            }
+
+        });
+
+}
+
+
+function configurarGrupos() {
+
+    const menu = document.getElementById("navegacion-principal");
+
+    if (!menu || !menu.querySelector(".menu-grupo")) {
+
+        return;
+
+    }
+
+    menu.addEventListener("click", (evento) => {
+
+        const boton = evento.target.closest(".menu-grupo-boton");
+
+        if (!boton) {
+
+            return;
+
+        }
+
+        const grupo = boton.closest(".menu-grupo");
+
+        cerrarGrupos(grupo);
+
+        abrirGrupo(grupo, !grupo.classList.contains("abierto"));
+
+    });
+
+    document.addEventListener("keydown", (evento) => {
+
+        if (evento.key !== "Escape") {
+
+            return;
+
+        }
+
+        const abierto = menu.querySelector(".menu-grupo.abierto");
+
+        if (abierto) {
+
+            abrirGrupo(abierto, false);
+
+            abierto.querySelector(".menu-grupo-boton")?.focus();
+
+        }
+
+    });
+
+    // Un clic fuera del menú cierra el grupo abierto.
+    document.addEventListener("click", (evento) => {
+
+        if (!menu.contains(evento.target)) {
+
+            cerrarGrupos();
+
+        }
+
+    });
+
+    // Con el tabulador: al salir del grupo, se cierra.
+    menu.addEventListener("focusout", (evento) => {
+
+        const grupo = evento.target.closest(".menu-grupo");
+
+        if (grupo && !grupo.contains(evento.relatedTarget)) {
+
+            abrirGrupo(grupo, false);
+
+        }
+
+    });
+
+}
+
+
+/*
+ * Un grupo cuyas secciones están todas escondidas (lanzamientos que no
+ * han salido, Administración sin sesión) no se enseña: sería un botón
+ * que abre un panel vacío.
+ */
+function actualizarGrupos() {
+
+    document
+        .querySelectorAll(".navegacion .menu-grupo")
+        .forEach((grupo) => {
+
+            const visibles = [...grupo.querySelectorAll("a[data-seccion]")]
+                .filter((enlace) => !enlace.hidden
+                    && getComputedStyle(enlace).display !== "none");
+
+            grupo.hidden = visibles.length === 0;
+
+        });
+
+}
+
+
+/*
+ * «Administración» solo se enseña a los administradores (auditoría del
+ * 6-12-2026: anunciaba la puerta a todo el mundo). Lo dice la API en
+ * /lanzamientos, que js/lanzamientos.js acaba de leer y guardar.
+ */
+function mostrarAdministracion() {
+
+    let administrador = false;
+
+    try {
+
+        administrador = Boolean(
+            JSON.parse(window.localStorage.getItem("ma_lanzamientos") || "null")
+                ?.administrador
+        );
+
+    } catch (error) {
+
+        administrador = false;
+
+    }
+
+    document
+        .querySelectorAll(".navegacion a[data-solo-admin]")
+        .forEach((enlace) => {
+
+            enlace.hidden = !(administrador
+                || document.body.dataset.seccion === "administracion");
+
+        });
+
+    document
+        .querySelectorAll('#pie-secciones a[data-seccion="administracion"]')
+        .forEach((enlace) => {
+
+            enlace.closest("li").hidden = !administrador;
+
+        });
 
 }
 
@@ -291,7 +473,7 @@ const RUTA_LANZAMIENTOS_CSS = "/css/lanzamientos.css?v=20261115-lanzamientos1";
 
 const RUTA_LANZAMIENTOS_JS = "/js/lanzamientos.js?v=20261115-lanzamientos2";
 
-const RUTA_MI_WEB_JS = "/js/mi-web/menu.js?v=20261117-miweb1";
+const RUTA_MI_WEB_JS = "/js/mi-web/menu.js?v=20261206-menu1";
 
 
 /*
@@ -370,7 +552,11 @@ async function montarPie() {
 
         enlace.href = original.getAttribute("href");
 
-        enlace.textContent = original.textContent.trim();
+        // En el menú agrupado el enlace lleva nombre y explicación; al pie
+        // solo va el nombre.
+        enlace.textContent = (
+            original.querySelector(".menu-enlace-nombre") || original
+        ).textContent.trim();
 
         // Para que js/lanzamientos.js esconda también aquí lo que no ha salido.
         enlace.dataset.seccion = original.dataset.seccion;
@@ -387,6 +573,13 @@ async function montarPie() {
         if (original.dataset.privada) {
 
             enlace.dataset.privada = original.dataset.privada;
+
+            elemento.hidden = original.hidden;
+
+        }
+
+        // Administración, igual: escondida hasta saber si es administrador.
+        if (original.hasAttribute("data-solo-admin")) {
 
             elemento.hidden = original.hidden;
 
@@ -518,6 +711,10 @@ function cargarLanzamientos() {
         .then((modulo) => modulo.aplicarLanzamientos())
         .catch((error) => {
             console.error("No se han podido aplicar los lanzamientos:", error);
+        })
+        .finally(() => {
+            mostrarAdministracion();
+            actualizarGrupos();
         });
 }
 
@@ -680,6 +877,8 @@ async function montarCabecera() {
     montarPie();
 
     configurarMenu();
+
+    configurarGrupos();
 
     recogerControlesDePagina();
 

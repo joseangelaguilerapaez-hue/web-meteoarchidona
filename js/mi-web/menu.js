@@ -60,7 +60,10 @@ async function pintar() {
     quitar(menu);
     asegurarHoja();
 
-    const delante = menu.querySelector('a[data-seccion="informacion"]');
+    // Delante de Información. Con el menú agrupado (6-12-2026) Información
+    // va dentro de su grupo, así que se busca entre los hijos directos.
+    const delante = [...menu.children].find((hijo) =>
+        hijo.matches('[data-grupo="informacion"], a[data-seccion="informacion"]')) || null;
     const enPagina = document.body.dataset.seccion === "mi-web"
         ? Number(new URLSearchParams(window.location.search).get("pestana")) || 1
         : null;
