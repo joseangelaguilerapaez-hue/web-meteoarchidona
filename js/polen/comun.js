@@ -22,7 +22,7 @@
  * oscuro.
  */
 
-const HOJA = "/css/polen-componentes.css?v=20261106-polen1";
+const HOJA = "/css/polen-componentes.css?v=20261206-contraste1";
 
 const CACHE_MS = 10 * 60 * 1000;
 
