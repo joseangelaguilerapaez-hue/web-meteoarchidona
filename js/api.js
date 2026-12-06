@@ -3,8 +3,8 @@
  * Dirección de la API
  *
  * Un solo sitio donde se decide a quién se le piden los datos.
- * Publica window.API_BASE, que leen js/actualidad.js,
- * js/administracion.js y visores/radar.js.
+ * Publica window.API_BASE, que leen los módulos de js/actualidad/,
+ * js/administracion/ y otras secciones, y visores/radar.js.
  *
  * En producción se habla directamente con la API en Render, que manda
  * las cabeceras CORS para meteoarchidona.com.
