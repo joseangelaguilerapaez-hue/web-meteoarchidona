@@ -1635,7 +1635,7 @@ class TestMiWeb(unittest.TestCase):
         self.assertIn("css/mi-web.css?v=20261117-miweb1", pagina)
 
     def test_menu_desde_la_cabecera(self):
-        self.assertIn("/js/mi-web/menu.js?v=20261117-miweb1", leer(RAIZ / "js" / "cabecera.js"))
+        self.assertIn("/js/mi-web/menu.js?v=20261206-menu1", leer(RAIZ / "js" / "cabecera.js"))
         menu = leer(RAIZ / "js" / "mi-web" / "menu.js")
         self.assertIn("meteoarchidona:cuenta", menu)
         self.assertIn('"/usuarios/mi-web"', menu)
@@ -1669,7 +1669,7 @@ class TestLluviaEnTodasLasPaginas(unittest.TestCase):
                 continue
             texto = leer(pagina)
             self.assertIn("js/lluvia.js?v=20261117-lluvia1", texto, pagina.name)
-            self.assertIn("css/cabecera.css?v=20261206-estructura1", texto, pagina.name)
+            self.assertIn("css/cabecera.css?v=20261206-menu1", texto, pagina.name)
 
     def test_boton_y_lluvia_real(self):
         codigo = leer(RAIZ / "js" / "lluvia.js")
