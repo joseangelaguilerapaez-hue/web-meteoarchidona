@@ -23,11 +23,11 @@
  * Detalle de datos y fuentes en docs/costas.md de api-meteoarchidona.
  */
 
-import {montarResumenCostas} from "./costas/resumen.js?v=20261206-contraste2";
-import {montarMapaCostas} from "./costas/mapa.js?v=20261206-contraste2";
-import {montarPlayaCostas} from "./costas/playa.js?v=20261206-contraste2";
-import {montarMareasCostas} from "./costas/mareas.js?v=20261206-contraste2";
-import {montarBoyaCostas} from "./costas/boya.js?v=20261206-contraste2";
+import {montarResumenCostas} from "./costas/resumen.js?v=20261206-toque1";
+import {montarMapaCostas} from "./costas/mapa.js?v=20261206-toque1";
+import {montarPlayaCostas} from "./costas/playa.js?v=20261206-toque1";
+import {montarMareasCostas} from "./costas/mareas.js?v=20261206-toque1";
+import {montarBoyaCostas} from "./costas/boya.js?v=20261206-toque1";
 
 
 export const COMPONENTES_COSTAS = {
