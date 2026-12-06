@@ -13,7 +13,7 @@
 
 import {
     pedir, base, crear, aviso, prepararRaiz, titulo, pie, diaCorto, diaLargo, textoError
-} from "./comun.js?v=20261206-contraste1";
+} from "./comun.js?v=20261206-contraste2";
 
 
 const NOMBRES = { aemet: "AEMET", effis: "EFFIS" };

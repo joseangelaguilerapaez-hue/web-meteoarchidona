@@ -16,7 +16,7 @@
  * 13-11-2026), así se ve igual en la página que en un dashboard oscuro.
  */
 
-const HOJA = "/css/climatologia-componentes.css?v=20261113-clima1";
+const HOJA = "/css/climatologia-componentes.css?v=20261206-contraste2";
 
 const CACHE_MS = 30 * 60 * 1000;
 

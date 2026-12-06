@@ -20,7 +20,7 @@
 import {
     pedir, crear, crearSvg, prepararRaiz, aviso, avisoError, titulo, pie, leerLocalidad,
     microgramos, hora, diaDeHora, claveDia, horaActualizacion, FUENTE_MODELO
-} from "./comun.js?v=20261206-estructura1";
+} from "./comun.js?v=20261206-contraste2";
 
 
 const SERIES = [

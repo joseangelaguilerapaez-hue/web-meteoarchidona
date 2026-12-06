@@ -18,7 +18,7 @@
 import {
     pedir, crear, prepararRaiz, leerRadio, leerNumero, pastillaMagnitud, magnitud,
     kilometros, fechaHora, haceCuanto, lugar, enlaceFicha, FUENTE
-} from "./comun.js?v=20261109-heli1";
+} from "./comun.js?v=20261206-contraste2";
 
 
 export async function montarAvisoTerremoto(raiz) {

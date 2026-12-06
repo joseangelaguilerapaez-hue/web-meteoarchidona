@@ -25,7 +25,7 @@
 export const AMBITO_DEFECTO = "COMUNIDAD";
 export const CODIGO_DEFECTO = "Andalucía";
 
-const HOJA = "/css/embalses-componentes.css?v=20261105-embalses1";
+const HOJA = "/css/embalses-componentes.css?v=20261206-contraste2";
 
 const CACHE_MS = 10 * 60 * 1000;
 const ESPERA_MAXIMA_MS = 20000;

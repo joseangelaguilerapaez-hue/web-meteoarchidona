@@ -22,7 +22,7 @@
 import {
     pedir, crear, vaciar, aviso, prepararRaiz, pie,
     leerEstacion, granos, centroSemana, MESES, TIPO_DEFECTO, FUENTE_UGR, NOMBRES_NIVEL
-} from "./comun.js?v=20261206-contraste1";
+} from "./comun.js?v=20261206-contraste2";
 
 
 const NS = "http://www.w3.org/2000/svg";

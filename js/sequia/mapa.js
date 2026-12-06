@@ -15,7 +15,7 @@
  * API: GET /agua/sequia/mapas y la imagen /agua/sequia/mapas/{id} (WebP).
  */
 
-import { aviso, crear, fecha, leyenda, pedir, pie, prepararRaiz } from "./comun.js?v=20261114-sequia2";
+import { aviso, crear, fecha, leyenda, pedir, pie, prepararRaiz } from "./comun.js?v=20261206-contraste2";
 
 
 const PRODUCTOS = ["SPEI", "SPI", "HUMEDAD_SUELO", "VEGETACION", "COMBINADO"];

@@ -28,13 +28,13 @@
  * Detalle de datos y fuentes en docs/sismologia.md de api-meteoarchidona.
  */
 
-import {montarAvisoTerremoto} from "./sismologia/aviso.js?v=20261109-heli1";
-import {montarUltimoTerremoto} from "./sismologia/ultimo.js?v=20261109-heli1";
-import {montarResumenSismico} from "./sismologia/resumen.js?v=20261109-heli1";
-import {montarMapaTerremotos} from "./sismologia/mapa.js?v=20261109-heli1";
-import {montarListaTerremotos} from "./sismologia/lista.js?v=20261109-heli1";
-import {montarEstadisticasSismicas} from "./sismologia/estadisticas.js?v=20261109-heli1";
-import {montarHelicorder} from "./sismologia/helicorder.js?v=20261109-heli1";
+import {montarAvisoTerremoto} from "./sismologia/aviso.js?v=20261206-contraste2";
+import {montarUltimoTerremoto} from "./sismologia/ultimo.js?v=20261206-contraste2";
+import {montarResumenSismico} from "./sismologia/resumen.js?v=20261206-contraste2";
+import {montarMapaTerremotos} from "./sismologia/mapa.js?v=20261206-contraste2";
+import {montarListaTerremotos} from "./sismologia/lista.js?v=20261206-contraste2";
+import {montarEstadisticasSismicas} from "./sismologia/estadisticas.js?v=20261206-contraste2";
+import {montarHelicorder} from "./sismologia/helicorder.js?v=20261206-contraste2";
 
 
 export const COMPONENTES_SISMOLOGIA = {

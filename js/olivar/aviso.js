@@ -11,7 +11,7 @@
  * No pide nada a la API.
  */
 
-import {crear, prepararRaiz} from "./comun.js?v=20261206-estructura1";
+import {crear, prepararRaiz} from "./comun.js?v=20261206-contraste2";
 
 
 export function montarAvisoOlivar(raiz) {

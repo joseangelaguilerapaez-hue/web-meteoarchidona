@@ -38,7 +38,7 @@
     --air-nube: #f7fbfe;
     --air-cielo-claro: #e6f3fb;
     --air-celeste: #7fc4e8;
-    --air-azul: #2f7fb5;
+    --air-azul: #2d7baf; /* contraste AA (auditoría 6-12-2026); antes #2f7fb5 */
     --air-azul-hondo: #1d5a85;
     --air-arena-clara: #fbf5ea;
     --air-arena: #ecd9b4;
@@ -48,7 +48,7 @@
 
     --air-texto: #23303a;
     --air-texto-suave: #4d5b66;
-    --air-texto-tenue: #85919a;
+    --air-texto-tenue: #6a7680; /* contraste AA (auditoría 6-12-2026); antes #85919a */
     --air-borde: #d9e6ef;
     --air-borde-arena: #e6d3ad;
 
@@ -74,7 +74,7 @@
 .aire .cat-BUENA, .air-componente .cat-BUENA { --air-cat: var(--air-buena); --air-cat-texto: #0c3b38; }
 .aire .cat-RAZONABLEMENTE_BUENA, .air-componente .cat-RAZONABLEMENTE_BUENA { --air-cat: var(--air-razonable); --air-cat-texto: #0d3a2c; }
 .aire .cat-REGULAR, .air-componente .cat-REGULAR { --air-cat: var(--air-regular); --air-cat-texto: #4a4300; }
-.aire .cat-DESFAVORABLE, .air-componente .cat-DESFAVORABLE { --air-cat: var(--air-desfavorable); --air-cat-texto: #ffffff; }
+.aire .cat-DESFAVORABLE, .air-componente .cat-DESFAVORABLE { --air-cat: var(--air-desfavorable); --air-cat-texto: #3a0b0b; } /* blanco daba 3,2 */
 .aire .cat-MUY_DESFAVORABLE, .air-componente .cat-MUY_DESFAVORABLE { --air-cat: var(--air-muy-desfavorable); --air-cat-texto: #ffffff; }
 .aire .cat-EXTREMADAMENTE_DESFAVORABLE, .air-componente .cat-EXTREMADAMENTE_DESFAVORABLE { --air-cat: var(--air-extrema); --air-cat-texto: #ffffff; }
 .aire .cat-NINGUNA, .air-componente .cat-NINGUNA { --air-cat: var(--air-sin-dato); --air-cat-texto: var(--air-texto); }

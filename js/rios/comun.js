@@ -10,11 +10,11 @@
  * lectura cada hora) y GloFAS (modelo) para la previsión y lo normal.
  */
 
-import { crear, pedir, prepararRaiz as prepararRaizSequia } from "../sequia/comun.js?v=20261114-sequia2";
+import { crear, pedir, prepararRaiz as prepararRaizSequia } from "../sequia/comun.js?v=20261206-contraste2";
 
 export {
     aviso, crear, escala, fecha, leyenda, pedir, pie, svg, texto, trazo, vaciar
-} from "../sequia/comun.js?v=20261114-sequia2";
+} from "../sequia/comun.js?v=20261206-contraste2";
 
 const HOJA_RIOS = "/css/rios-componentes.css?v=20261114-rios1";
 

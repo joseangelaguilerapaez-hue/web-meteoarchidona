@@ -15,7 +15,7 @@ import {
     FUENTE_CALCULO,
     aviso, cadaRato, crear, diaCorto, dibujarFase, entero, gradosAngulo, hora, hoyMadrid,
     pedir, prepararRaiz, pie, textoError, vaciar
-} from "./comun.js?v=20261206-estructura1";
+} from "./comun.js?v=20261206-contraste2";
 
 
 const CADA_MS = 30 * 60 * 1000;

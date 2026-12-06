@@ -18,7 +18,7 @@
 import {
     pedir, crear, aviso, prepararRaiz, esVigente, titulo, pie, leerRadio, leerNumero, rutaTerremotos,
     pastillaMagnitud, kilometros, fechaHora, lugar, enlaceFicha, horaActualizacion, FUENTE
-} from "./comun.js?v=20261109-heli1";
+} from "./comun.js?v=20261206-contraste2";
 
 
 function fila(sismo) {

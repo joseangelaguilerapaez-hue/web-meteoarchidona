@@ -19,7 +19,7 @@ import {
     FUENTE_CALCULO, RUMBOS,
     aviso, cadaRato, crear, dato, decimal, diaHora, dibujarFase, entero, gradosAngulo,
     hora, km, pedir, porcentaje, prepararRaiz, pie, textoError, vaciar
-} from "./comun.js?v=20261206-estructura1";
+} from "./comun.js?v=20261206-contraste2";
 
 
 const CADA_MS = 10 * 60 * 1000;

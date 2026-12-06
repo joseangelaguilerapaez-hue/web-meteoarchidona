@@ -16,7 +16,7 @@ import {
     pedir, crear, prepararRaiz, aviso, avisoError, titulo, pie, leerLocalidad,
     pastillaCalima, microgramos, diaCorto, fechaLarga, horaActualizacion,
     NOMBRES_CATEGORIA, NOMBRES_CATEGORIA_CORTOS, CONTAMINANTES_INDICE, FUENTE_MODELO
-} from "./comun.js?v=20261206-estructura1";
+} from "./comun.js?v=20261206-contraste2";
 
 
 export async function montarAireDias(raiz) {

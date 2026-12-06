@@ -25,6 +25,7 @@ body[data-ff-seccion] {
     --ff-hoja: #a9d36f;
     --ff-hoja-media: #7fae4f;
     --ff-musgo: #5d8a3a;
+    --ff-musgo-texto: #507632; /* musgo para letras pequeñas (auditoría 6-12-2026) */
     --ff-bosque: #1f3a17;
     --ff-oro: #f0b429;
 
@@ -337,7 +338,7 @@ body[data-ff-seccion] {
 }
 
 .ff-etiqueta {
-    color: var(--ff-musgo);
+    color: var(--ff-musgo-texto);
     font-family: "JetBrains Mono", monospace;
     font-size: 12px;
     font-weight: 600;
@@ -491,7 +492,7 @@ a.ff-tarjeta:focus-visible {
     letter-spacing: 0.1em;
 }
 
-.ff-tipo-flora { color: var(--ff-musgo); }
+.ff-tipo-flora { color: var(--ff-musgo-texto); }
 .ff-tipo-fauna { color: #3f6b8a; }
 .ff-tipo-hongos { color: #7a5a2a; }
 .ff-tarjeta-orquideas .ff-tarjeta-tipo { color: #8e3a7e; }
@@ -528,7 +529,7 @@ a.ff-tarjeta:focus-visible {
 
 .ff-tarjeta-pie {
     margin-top: auto;
-    color: #8a9680;
+    color: #6d7863; /* antes #8a9680: 3,1 */
     font-size: 13px;
     font-weight: 700;
 }

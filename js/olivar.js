@@ -20,12 +20,12 @@
  * Detalle de datos y modelos en docs/olivar.md de api-meteoarchidona.
  */
 
-import {montarAvisoOlivar} from "./olivar/aviso.js?v=20261206-estructura1";
-import {montarResumenOlivar} from "./olivar/resumen.js?v=20261206-estructura1";
-import {montarFrioOlivar} from "./olivar/frio.js?v=20261206-estructura1";
-import {montarHeladasOlivar} from "./olivar/heladas.js?v=20261206-estructura1";
-import {montarGradosDiaOlivar} from "./olivar/grados-dia.js?v=20261206-estructura1";
-import {montarBalanceOlivar} from "./olivar/balance.js?v=20261206-estructura1";
+import {montarAvisoOlivar} from "./olivar/aviso.js?v=20261206-contraste2";
+import {montarResumenOlivar} from "./olivar/resumen.js?v=20261206-contraste2";
+import {montarFrioOlivar} from "./olivar/frio.js?v=20261206-contraste2";
+import {montarHeladasOlivar} from "./olivar/heladas.js?v=20261206-contraste2";
+import {montarGradosDiaOlivar} from "./olivar/grados-dia.js?v=20261206-contraste2";
+import {montarBalanceOlivar} from "./olivar/balance.js?v=20261206-contraste2";
 
 
 export const COMPONENTES_OLIVAR = {

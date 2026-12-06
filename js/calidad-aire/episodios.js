@@ -18,7 +18,7 @@
 import {
     pedir, crear, prepararRaiz, aviso, avisoError, titulo, pie, leerLocalidad, vaciar,
     pastillaCalima, microgramos, espesor, fechaCorta
-} from "./comun.js?v=20261206-estructura1";
+} from "./comun.js?v=20261206-contraste2";
 
 
 const PRIMER_ANIO = 2026;

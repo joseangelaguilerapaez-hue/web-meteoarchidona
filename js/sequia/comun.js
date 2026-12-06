@@ -15,11 +15,11 @@
  * suelo y los índices se calculan cada noche; la caché es de 10 minutos.
  */
 
-import { pedir, crear, vaciar, aviso, prepararRaiz as prepararRaizEmbalses } from "../embalses/comun.js?v=20261105-embalses1";
+import { pedir, crear, vaciar, aviso, prepararRaiz as prepararRaizEmbalses } from "../embalses/comun.js?v=20261206-contraste2";
 
 export { pedir, crear, vaciar, aviso };
 
-const HOJA_SEQUIA = "/css/sequia-componentes.css?v=20261114-sequia2";
+const HOJA_SEQUIA = "/css/sequia-componentes.css?v=20261206-contraste2";
 
 /* Raíz de un componente de Sequía: la de los embalses (paleta de agua)
  * más la hoja propia de Sequía. */

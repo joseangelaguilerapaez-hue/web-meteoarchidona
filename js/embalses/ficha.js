@@ -24,8 +24,8 @@ import {
     consulta, pedir,
     crear, aviso, prepararRaiz, estado, vaso, pieBoletin,
     porcentaje, hm3, variacion, puntos, claseTendencia
-} from "./comun.js?v=20261105-embalses1";
-import {grafica, leyenda} from "./anio-hidrologico.js?v=20261105-embalses1";
+} from "./comun.js?v=20261206-contraste2";
+import {grafica, leyenda} from "./anio-hidrologico.js?v=20261206-contraste2";
 
 
 const NS = "http://www.w3.org/2000/svg";

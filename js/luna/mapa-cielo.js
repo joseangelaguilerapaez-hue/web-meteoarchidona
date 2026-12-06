@@ -31,7 +31,7 @@
 import {
     FUENTE_CALCULO, RUMBOS,
     cadaRato, crear, decimal, gradosAngulo, pedir, prepararRaiz, pie, textoError
-} from "./comun.js?v=20261206-estructura1";
+} from "./comun.js?v=20261206-contraste2";
 
 
 const VERSION_DATOS = "20261206-estructura1";

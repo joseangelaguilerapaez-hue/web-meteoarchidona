@@ -14,7 +14,7 @@
 import {
     pedir, crear, aviso, prepararRaiz, titulo, pie, decimal, fechaLarga, textoError,
     NOMBRES_FIABILIDAD, EXPLICACION_FIABILIDAD, MESES
-} from "./comun.js?v=20261113-clima1";
+} from "./comun.js?v=20261206-contraste2";
 
 
 const PASOS = [

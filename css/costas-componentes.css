@@ -34,7 +34,7 @@
     --cos-orilla: #e6f4f3;
     --cos-turquesa-claro: #8ad9d2;
     --cos-turquesa: #2fb3ae;
-    --cos-azul: #1b80b5;
+    --cos-azul: #1a7aac; /* contraste AA (auditoría 6-12-2026); antes #1b80b5 */
     --cos-profundo: #14365c;
     --cos-noche: #0d2440;
     --cos-arena-clara: #f6eedc;
@@ -94,7 +94,7 @@
 }
 
 .cos-etiqueta {
-    color: var(--cos-arena-oscura);
+    color: var(--cos-arena-texto);
     font-family: "JetBrains Mono", monospace;
     font-size: 11px;
     font-weight: 600;
@@ -634,7 +634,7 @@
 }
 
 .cos-dia-nombre {
-    color: var(--cos-arena-oscura);
+    color: var(--cos-arena-texto);
     font-family: "JetBrains Mono", monospace;
     font-size: 11px;
     font-weight: 600;
@@ -763,7 +763,7 @@
 .cos-ficha-mareas h4,
 .cos-ficha-estacion h4 {
     margin: 0;
-    color: var(--cos-arena-oscura);
+    color: var(--cos-arena-texto);
     font-family: "JetBrains Mono", monospace;
     font-size: 11px;
     font-weight: 600;

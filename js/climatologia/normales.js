@@ -16,7 +16,7 @@
 import {
     pedir, crear, aviso, prepararRaiz, titulo, pie, selectorPunto, leerPunto,
     decimal, entero, textoError, MESES_LARGOS
-} from "./comun.js?v=20261113-clima1";
+} from "./comun.js?v=20261206-contraste2";
 
 
 const COLUMNAS = [

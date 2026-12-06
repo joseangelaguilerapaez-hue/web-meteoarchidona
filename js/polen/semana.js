@@ -22,7 +22,7 @@
 import {
     pedir, crear, aviso, prepararRaiz, titulo, pie, pastillaNivel,
     leerEstacion, granos, textoSemana, NIVELES, FUENTE_UGR
-} from "./comun.js?v=20261206-contraste1";
+} from "./comun.js?v=20261206-contraste2";
 
 
 /* Escala logarítmica: el ciprés pasa de 2.000 y la artemisa de 10, y

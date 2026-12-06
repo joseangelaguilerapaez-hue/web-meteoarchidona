@@ -34,13 +34,13 @@
     --cli-papel: #fbf7ef;
     --cli-tinta: #3b2a1e;
     --cli-tinta-suave: #6e5a47;
-    --cli-tinta-tenue: #9a8670;
+    --cli-tinta-tenue: #7e6c59; /* contraste AA (auditoría 6-12-2026); antes #9a8670 */
     --cli-borde: #d8cbb5;
     --cli-borde-suave: #e8dfcf;
 
     --cli-teja: #b5452b;
     --cli-pizarra: #3e5c76;
-    --cli-lluvia: #4f7a94;
+    --cli-lluvia: #4b758d; /* contraste AA (auditoría 6-12-2026); antes #4f7a94 */
 
     --cli-sombra: 0 10px 28px rgba(80, 55, 30, 0.10);
 
@@ -417,7 +417,7 @@
 }
 
 .cli-punto.fiabilidad-ALTA { --cli-fiabilidad: #4f7a3a; }
-.cli-punto.fiabilidad-MEDIA { --cli-fiabilidad: #b8862b; }
+.cli-punto.fiabilidad-MEDIA { --cli-fiabilidad: #916922; } /* antes #b8862b: 3,0 sobre crema */
 .cli-punto.fiabilidad-BAJA { --cli-fiabilidad: var(--cli-teja); }
 
 

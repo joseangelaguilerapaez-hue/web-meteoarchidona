@@ -13,7 +13,7 @@
 import {
     pedirRiesgo, crear, aviso, prepararRaiz, titulo, pie, casilla, tintaSobre, selectorPunto, leerPunto,
     diaCorto, diaLargo, textoError
-} from "./comun.js?v=20261206-contraste1";
+} from "./comun.js?v=20261206-contraste2";
 
 
 export async function montarPuebloIncendios(raiz) {

@@ -20,7 +20,7 @@
 
 import {
     pedir, crear, aviso, prepararRaiz, esVigente, titulo, pie, kilometros
-} from "./comun.js?v=20261109-heli1";
+} from "./comun.js?v=20261206-contraste2";
 
 
 const formatoDia = new Intl.DateTimeFormat("es-ES", {

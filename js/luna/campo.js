@@ -15,7 +15,7 @@
 
 import {
     aviso, crear, dibujarFase, entero, hora, hoyMadrid, nombreMes, pedir, prepararRaiz, pie, textoError, vaciar
-} from "./comun.js?v=20261206-estructura1";
+} from "./comun.js?v=20261206-contraste2";
 
 
 const SEMANA = ["L", "M", "X", "J", "V", "S", "D"];

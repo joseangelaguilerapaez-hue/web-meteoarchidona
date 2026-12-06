@@ -21,7 +21,7 @@
 import {
     pedir, crear, aviso, prepararRaiz, titulo, pie, leerEstaciones, pastillaNivel,
     entero, grados, horas, fechaCorta, cuando, NOMBRES_NIVEL, FUENTE_ESTACIONES
-} from "./comun.js?v=20261206-estructura1";
+} from "./comun.js?v=20261206-contraste2";
 
 
 function cifra(lista, etiqueta, valor, nota, clase) {

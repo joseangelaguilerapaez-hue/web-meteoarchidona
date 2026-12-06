@@ -14,8 +14,8 @@
 import {
     pedir, crear, aviso, prepararRaiz, titulo, pie,
     granos, diaCorto, horaActualizacion, NOMBRES_NIVEL, FUENTE_MODELO
-} from "./comun.js?v=20261206-contraste1";
-import {rutaPrevision} from "./hoy.js?v=20261206-contraste1";
+} from "./comun.js?v=20261206-contraste2";
+import {rutaPrevision} from "./hoy.js?v=20261206-contraste2";
 
 
 function casilla(nivel, media) {

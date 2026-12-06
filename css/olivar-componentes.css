@@ -39,12 +39,17 @@
     --oli-oro: #d4a72c;
     --oli-ambar: #b9821a;
     --oli-aceite: #8f8a1e;
+    /* Ámbar, aceite y lluvia para letras: los de arriba no llegan a 4,5
+     * sobre blanco y se quedan para gráficas (auditoría 6-12-2026). */
+    --oli-ambar-texto: #956915;
+    --oli-aceite-texto: #7c781a;
+    --oli-lluvia-texto: #3974b2;
     --oli-aceituna: #5f5c17;
     --oli-hueso: #3f3a12;
 
     --oli-texto: #2f2a14;
     --oli-texto-suave: #5d5636;
-    --oli-texto-tenue: #8c8463;
+    --oli-texto-tenue: #716b50; /* contraste AA (auditoría 6-12-2026); antes #8c8463 */
     --oli-borde: #ece2c0;
     --oli-borde-fuerte: #d9c78e;
 
@@ -110,7 +115,7 @@
 }
 
 .oli-etiqueta {
-    color: var(--oli-ambar);
+    color: var(--oli-ambar-texto);
     font-family: "JetBrains Mono", monospace;
     font-size: 11px;
     font-weight: 600;
@@ -138,7 +143,7 @@
 }
 
 .oli-componente a {
-    color: var(--oli-aceite);
+    color: var(--oli-aceite-texto);
     text-decoration: none;
 }
 
@@ -675,11 +680,11 @@
 }
 
 .oli-agua .oli-agua-lluvia dd {
-    color: var(--oli-lluvia);
+    color: var(--oli-lluvia-texto);
 }
 
 .oli-agua .oli-agua-evapo dd {
-    color: var(--oli-ambar);
+    color: var(--oli-ambar-texto);
 }
 
 .oli-agua .oli-agua-balance.negativo dd {
@@ -687,7 +692,7 @@
 }
 
 .oli-agua .oli-agua-balance.positivo dd {
-    color: var(--oli-lluvia);
+    color: var(--oli-lluvia-texto);
 }
 
 .oli-prevision td.oli-con-lluvia {

@@ -23,7 +23,7 @@ import {
     leerAmbito, consulta, pedir,
     crear, aviso, prepararRaiz, estado, vaso, pieBoletin,
     porcentaje, hm3, variacion, puntos, claseTendencia
-} from "./comun.js?v=20261105-embalses1";
+} from "./comun.js?v=20261206-contraste2";
 
 
 export async function montarResumenEmbalses(raiz) {

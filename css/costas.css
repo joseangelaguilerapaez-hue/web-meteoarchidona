@@ -55,11 +55,11 @@ body[data-seccion="costas"] {
 }
 
 .costas-cabecera h1 span {
-    color: var(--cos-turquesa);
+    color: #22817d; /* turquesa oscurecido: el claro daba 2,6 (auditoría 6-12-2026) */
 }
 
 .cos-etiqueta-pagina {
-    color: var(--cos-arena-oscura);
+    color: var(--cos-arena-texto);
     font-family: "JetBrains Mono", monospace;
     font-size: 11px;
     font-weight: 600;

@@ -22,7 +22,7 @@
  * 10-11-2026), así se ve igual en la página que en un dashboard oscuro.
  */
 
-const HOJA = "/css/calidad-aire-componentes.css?v=20261111-aire1";
+const HOJA = "/css/calidad-aire-componentes.css?v=20261206-contraste2";
 
 const CACHE_MS = 10 * 60 * 1000;
 
