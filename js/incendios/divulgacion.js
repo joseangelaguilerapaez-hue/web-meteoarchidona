@@ -12,7 +12,7 @@
 
 import {
     pedir, crear, aviso, prepararRaiz, titulo, tintaSobre, textoError
-} from "./comun.js?v=20261206-contraste1";
+} from "./comun.js?v=20261206-contraste2";
 
 
 const FUENTES = [

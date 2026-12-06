@@ -17,7 +17,7 @@
 
 import {
     aviso, caudal, crear, EVENTO_ESTACION, FLECHAS, hora, leerRios, marcaEstado, nivel, pedir, pie, prepararRaiz
-} from "./comun.js?v=20261114-rios1";
+} from "./comun.js?v=20261206-contraste2";
 
 
 function filaEstacion(estacion) {

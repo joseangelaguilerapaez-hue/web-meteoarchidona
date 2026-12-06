@@ -39,12 +39,12 @@
     --sis-piedra: #9aa4ae;
     --sis-basalto: #56626d;
     --sis-pizarra: #2f3b45;
-    --sis-magma: #d9480f;
+    --sis-magma: #cf450e; /* contraste AA (auditoría 6-12-2026); antes #d9480f */
     --sis-brasa: #fbe9e1;
 
     --sis-texto: #2f3b45;
     --sis-texto-suave: #56626d;
-    --sis-texto-tenue: #8a949e;
+    --sis-texto-tenue: #6a7580; /* contraste AA (auditoría 6-12-2026); antes #8a949e */
     --sis-borde: #e1e5ea;
     --sis-borde-fuerte: #c7cdd3;
 

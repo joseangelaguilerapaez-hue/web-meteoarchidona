@@ -42,13 +42,13 @@
  *     data-componente="rios-prevision"       → js/rios/prevision.js
  */
 
-import {montarResumenEmbalses} from "./embalses/resumen.js?v=20261105-embalses1";
-import {montarCuencasEmbalses} from "./embalses/cuencas.js?v=20261206-estructura1";
-import {montarAnioHidrologico} from "./embalses/anio-hidrologico.js?v=20261105-embalses1";
-import {montarListaEmbalses} from "./embalses/lista.js?v=20261105-embalses1";
-import {montarFichaEmbalse} from "./embalses/ficha.js?v=20261105-embalses1";
-import {montarComarcaEmbalses} from "./embalses/comarca.js?v=20261105-embalses1";
-import {AMBITO_DEFECTO, CODIGO_DEFECTO, pedir, crear} from "./embalses/comun.js?v=20261105-embalses1";
+import {montarResumenEmbalses} from "./embalses/resumen.js?v=20261206-contraste2";
+import {montarCuencasEmbalses} from "./embalses/cuencas.js?v=20261206-contraste2";
+import {montarAnioHidrologico} from "./embalses/anio-hidrologico.js?v=20261206-contraste2";
+import {montarListaEmbalses} from "./embalses/lista.js?v=20261206-contraste2";
+import {montarFichaEmbalse} from "./embalses/ficha.js?v=20261206-contraste2";
+import {montarComarcaEmbalses} from "./embalses/comarca.js?v=20261206-contraste2";
+import {AMBITO_DEFECTO, CODIGO_DEFECTO, pedir, crear} from "./embalses/comun.js?v=20261206-contraste2";
 
 
 export const COMPONENTES_EMBALSES = {
@@ -62,14 +62,14 @@ export const COMPONENTES_EMBALSES = {
 
 
 const COMPONENTES_SEQUIA = {
-    "sequia-suelo": ["./sequia/suelo.js?v=20261114-sequia2", "montarSueloSequia"],
-    "sequia-lluvia-anio": ["./sequia/lluvia-anio.js?v=20261114-sequia2", "montarLluviaAnioSequia"],
-    "sequia-indices": ["./sequia/indices.js?v=20261114-sequia2", "montarIndicesSequia"],
-    "sequia-mapa": ["./sequia/mapa.js?v=20261114-sequia2", "montarMapaSequia"],
-    "sequia-oficial": ["./sequia/oficial.js?v=20261114-sequia2", "montarOficialSequia"],
-    "rios-resumen": ["./rios/resumen.js?v=20261114-rios1", "montarResumenRios"],
-    "rios-caudal": ["./rios/caudal.js?v=20261114-rios1", "montarCaudalRios"],
-    "rios-prevision": ["./rios/prevision.js?v=20261114-rios1", "montarPrevisionRios"]
+    "sequia-suelo": ["./sequia/suelo.js?v=20261206-contraste2", "montarSueloSequia"],
+    "sequia-lluvia-anio": ["./sequia/lluvia-anio.js?v=20261206-contraste2", "montarLluviaAnioSequia"],
+    "sequia-indices": ["./sequia/indices.js?v=20261206-contraste2", "montarIndicesSequia"],
+    "sequia-mapa": ["./sequia/mapa.js?v=20261206-contraste2", "montarMapaSequia"],
+    "sequia-oficial": ["./sequia/oficial.js?v=20261206-contraste2", "montarOficialSequia"],
+    "rios-resumen": ["./rios/resumen.js?v=20261206-contraste2", "montarResumenRios"],
+    "rios-caudal": ["./rios/caudal.js?v=20261206-contraste2", "montarCaudalRios"],
+    "rios-prevision": ["./rios/prevision.js?v=20261206-contraste2", "montarPrevisionRios"]
 };
 
 const PESTANA_POR_DEFECTO = "embalses";

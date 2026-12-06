@@ -16,7 +16,7 @@
  * 15-11-2026), así se ve igual en la página que en un dashboard.
  */
 
-const HOJA = "/css/incendios-componentes.css?v=20261206-contraste1";
+const HOJA = "/css/incendios-componentes.css?v=20261206-contraste2";
 
 const CACHE_MS = 15 * 60 * 1000;
 

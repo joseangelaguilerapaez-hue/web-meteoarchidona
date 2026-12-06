@@ -27,7 +27,7 @@ import {
     pedir, enlacePagina,
     crear, aviso, prepararRaiz, vaso, pieBoletin,
     hm3, variacion, claseTendencia
-} from "./comun.js?v=20261105-embalses1";
+} from "./comun.js?v=20261206-contraste2";
 
 
 export const EMBALSES_COMARCA = [

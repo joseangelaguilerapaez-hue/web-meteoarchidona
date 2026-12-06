@@ -18,7 +18,7 @@
 import {
     aviso, caudal, crear, diaCorto, escala, fecha, leerRios, leyenda, marcaEstado, pedir, pie, prepararRaiz,
     selectorEstacion, seguirEstacion, svg, texto, todasLasEstaciones, trazo
-} from "./comun.js?v=20261114-rios1";
+} from "./comun.js?v=20261206-contraste2";
 
 
 let ANCHO = 640;

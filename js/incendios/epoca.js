@@ -14,7 +14,7 @@
 
 import {
     pedir, crear, aviso, prepararRaiz, titulo, fechaLarga, textoError
-} from "./comun.js?v=20261206-contraste1";
+} from "./comun.js?v=20261206-contraste2";
 
 
 function dias(desde, hasta) {

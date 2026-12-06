@@ -24,7 +24,7 @@ import {
     leerAmbito, consulta, pedir, enlacePagina,
     crear, aviso, prepararRaiz, barra, pieBoletin,
     porcentaje, variacion, puntos, claseTendencia
-} from "./comun.js?v=20261105-embalses1";
+} from "./comun.js?v=20261206-contraste2";
 
 
 function tarjeta(cuenca) {

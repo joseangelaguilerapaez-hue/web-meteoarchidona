@@ -29,7 +29,7 @@ import {
     leerAmbito, consulta, pedir,
     crear, vaciar, aviso, prepararRaiz, pieBoletin,
     porcentaje, MESES_HIDROLOGICOS
-} from "./comun.js?v=20261105-embalses1";
+} from "./comun.js?v=20261206-contraste2";
 
 
 const NS = "http://www.w3.org/2000/svg";

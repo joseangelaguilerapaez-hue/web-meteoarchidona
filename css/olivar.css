@@ -48,7 +48,7 @@ body[data-seccion="olivar"] {
 
 
 .olivar-cabecera .oli-etiqueta {
-    color: var(--oli-ambar);
+    color: var(--oli-ambar-texto);
 }
 
 
@@ -127,7 +127,7 @@ body[data-seccion="olivar"] {
 
 
 .olivar-bloque a {
-    color: var(--oli-aceite);
+    color: var(--oli-aceite-texto);
     text-decoration: none;
 }
 
@@ -159,7 +159,7 @@ body[data-seccion="olivar"] {
 
 
 .olivar-glosario dt {
-    color: var(--oli-ambar);
+    color: var(--oli-ambar-texto);
     font-weight: 700;
 }
 

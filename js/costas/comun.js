@@ -19,7 +19,7 @@
  * 18-11-2026), así se ve igual en la página que en un dashboard oscuro.
  */
 
-const HOJA = "/css/costas-componentes.css?v=20261206-contraste1";
+const HOJA = "/css/costas-componentes.css?v=20261206-contraste2";
 
 const LEAFLET = "/js/vendor/leaflet-1.9.4.js";
 

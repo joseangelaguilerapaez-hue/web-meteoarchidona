@@ -21,13 +21,13 @@
  * Detalle de datos y método en docs/incendios.md de api-meteoarchidona.
  */
 
-import {montarResumenIncendios} from "./incendios/resumen.js?v=20261206-contraste1";
-import {montarEpocaIncendios} from "./incendios/epoca.js?v=20261206-contraste1";
-import {montarComarcaIncendios} from "./incendios/comarca.js?v=20261206-contraste1";
-import {montarPuebloIncendios} from "./incendios/pueblo.js?v=20261206-contraste1";
-import {montarMapaIncendios} from "./incendios/mapa.js?v=20261206-contraste1";
-import {montarTemporadaIncendios} from "./incendios/temporada.js?v=20261206-estructura1";
-import {montarDivulgacionIncendios} from "./incendios/divulgacion.js?v=20261206-estructura1";
+import {montarResumenIncendios} from "./incendios/resumen.js?v=20261206-contraste2";
+import {montarEpocaIncendios} from "./incendios/epoca.js?v=20261206-contraste2";
+import {montarComarcaIncendios} from "./incendios/comarca.js?v=20261206-contraste2";
+import {montarPuebloIncendios} from "./incendios/pueblo.js?v=20261206-contraste2";
+import {montarMapaIncendios} from "./incendios/mapa.js?v=20261206-contraste2";
+import {montarTemporadaIncendios} from "./incendios/temporada.js?v=20261206-contraste2";
+import {montarDivulgacionIncendios} from "./incendios/divulgacion.js?v=20261206-contraste2";
 
 
 export const COMPONENTES_INCENDIOS = {

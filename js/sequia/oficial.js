@@ -17,7 +17,7 @@
  * API: GET /agua/sequia/oficial y las imágenes /agua/sequia/mapas/{id}.
  */
 
-import { aviso, crear, mes, pedir, pie, prepararRaiz } from "./comun.js?v=20261114-sequia2";
+import { aviso, crear, mes, pedir, pie, prepararRaiz } from "./comun.js?v=20261206-contraste2";
 
 
 const formatoIndicador = new Intl.NumberFormat("es-ES", { minimumFractionDigits: 2, maximumFractionDigits: 2 });

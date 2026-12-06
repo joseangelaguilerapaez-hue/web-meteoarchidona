@@ -15,7 +15,7 @@
 
 import {
     aviso, cadaRato, crear, entero, fechaLarga, gradosAngulo, hora, hoyMadrid, pedir, prepararRaiz, pie, textoError, vaciar
-} from "./comun.js?v=20261206-estructura1";
+} from "./comun.js?v=20261206-contraste2";
 
 
 const CADA_MS = 6 * 60 * 60 * 1000;

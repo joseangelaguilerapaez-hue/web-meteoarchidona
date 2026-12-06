@@ -28,7 +28,7 @@ import {
     leerAmbito, consulta, pedir, enlacePagina,
     crear, vaciar, aviso, prepararRaiz, barra, pieBoletin,
     porcentaje, hm3, variacion, claseTendencia, NOMBRES_ESTADO
-} from "./comun.js?v=20261105-embalses1";
+} from "./comun.js?v=20261206-contraste2";
 
 
 const ORDENES = {

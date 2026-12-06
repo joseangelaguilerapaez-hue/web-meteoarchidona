@@ -16,7 +16,7 @@
 import {
     pedir, crear, aviso, prepararRaiz, esVigente, titulo, pie, leerRadio, leerNumero,
     magnitud, kilometros, fechaHora, lugar
-} from "./comun.js?v=20261109-heli1";
+} from "./comun.js?v=20261206-contraste2";
 
 
 export function rutaResumen(raiz) {

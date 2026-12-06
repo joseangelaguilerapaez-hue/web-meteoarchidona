@@ -22,7 +22,7 @@ import {
     pedir, crear, prepararRaiz, aviso, avisoError, pie, leerLocalidad,
     pastillaCalima, microgramos, diaCorto, fechaCorta, horaActualizacion,
     NOMBRES_CALIMA, FUENTE_MODELO, PAGINA
-} from "./comun.js?v=20261206-estructura1";
+} from "./comun.js?v=20261206-contraste2";
 
 
 export async function montarAvisoCalima(raiz) {

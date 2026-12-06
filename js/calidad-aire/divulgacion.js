@@ -17,7 +17,7 @@
  * información orientativa: ante síntomas, lo que diga el médico.
  */
 
-import { crear, prepararRaiz, titulo, pie, pastillaCategoria } from "./comun.js?v=20261206-estructura1";
+import { crear, prepararRaiz, titulo, pie, pastillaCategoria } from "./comun.js?v=20261206-contraste2";
 
 
 const CONTAMINANTES = [

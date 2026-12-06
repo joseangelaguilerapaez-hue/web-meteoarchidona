@@ -20,7 +20,7 @@ import {
     pedir, crear, prepararRaiz, aviso, avisoError, titulo, pie, leerLocalidad,
     pastillaCategoria, pastillaCalima, microgramos, espesor, hora, horaActualizacion,
     NOMBRES_CATEGORIA, CONTAMINANTES_INDICE, FUENTE_MODELO
-} from "./comun.js?v=20261206-estructura1";
+} from "./comun.js?v=20261206-contraste2";
 
 
 const NOMBRES = {

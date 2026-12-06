@@ -22,14 +22,14 @@
  * Datos y fuentes en docs/calidad-aire.md de api-meteoarchidona.
  */
 
-import {montarAvisoCalima} from "./calidad-aire/aviso-calima.js?v=20261206-estructura1";
-import {montarAireIndice} from "./calidad-aire/indice.js?v=20261206-estructura1";
-import {montarAireDias} from "./calidad-aire/dias.js?v=20261206-estructura1";
-import {montarAireHoras} from "./calidad-aire/horas.js?v=20261206-estructura1";
-import {montarAireParticulas} from "./calidad-aire/particulas.js?v=20261206-estructura1";
-import {montarEpisodiosCalima} from "./calidad-aire/episodios.js?v=20261206-estructura1";
-import {montarAireDivulgacion} from "./calidad-aire/divulgacion.js?v=20261206-estructura1";
-import {pedir, crear, pastillaCategoria, CATEGORIAS} from "./calidad-aire/comun.js?v=20261206-estructura1";
+import {montarAvisoCalima} from "./calidad-aire/aviso-calima.js?v=20261206-contraste2";
+import {montarAireIndice} from "./calidad-aire/indice.js?v=20261206-contraste2";
+import {montarAireDias} from "./calidad-aire/dias.js?v=20261206-contraste2";
+import {montarAireHoras} from "./calidad-aire/horas.js?v=20261206-contraste2";
+import {montarAireParticulas} from "./calidad-aire/particulas.js?v=20261206-contraste2";
+import {montarEpisodiosCalima} from "./calidad-aire/episodios.js?v=20261206-contraste2";
+import {montarAireDivulgacion} from "./calidad-aire/divulgacion.js?v=20261206-contraste2";
+import {pedir, crear, pastillaCategoria, CATEGORIAS} from "./calidad-aire/comun.js?v=20261206-contraste2";
 
 
 export const COMPONENTES_CALIDAD_AIRE = {

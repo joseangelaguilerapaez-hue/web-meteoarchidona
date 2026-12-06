@@ -22,7 +22,7 @@
 import {
     pedir, crear, aviso, vaciar, prepararRaiz, titulo, conSelector, metros, segundos, grados, hora,
     pastillaEstado, colorOla, CITA, ESTACION_DEFECTO
-} from "./comun.js?v=20261206-contraste1";
+} from "./comun.js?v=20261206-contraste2";
 
 
 const SVG = "http://www.w3.org/2000/svg";
@@ -111,7 +111,17 @@ function pintar(contenedor, serie, horas) {
         function cifra(texto, valor, color) {
             const caja = crear("span", "cos-cifra");
             const grande = crear("b", null, valor);
-            if (color) grande.style.color = color;
+            // El color de la ola va en un subrayado grueso y no en la letra:
+            // en las olas pequeñas (turquesa claro) la cifra no se leía sobre
+            // blanco (auditoría del 6-12-2026).
+            if (color) {
+                Object.assign(grande.style, {
+                    textDecoration: "underline",
+                    textDecorationColor: color,
+                    textDecorationThickness: "4px",
+                    textUnderlineOffset: "5px"
+                });
+            }
             caja.appendChild(grande);
             caja.appendChild(crear("small", null, texto));
             cifras.appendChild(caja);

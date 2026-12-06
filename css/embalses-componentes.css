@@ -43,7 +43,7 @@
 
     --emb-texto: #0a2a48;
     --emb-texto-suave: #3f6383;
-    --emb-texto-tenue: #6b8aa5;
+    --emb-texto-tenue: #597893; /* contraste AA (auditoría 6-12-2026); antes #6b8aa5 */
     --emb-borde: #cde3f2;
     --emb-borde-fuerte: #9ccbe8;
 
@@ -52,15 +52,15 @@
     /* Estados del embalse por su porcentaje (dominio/embalses.py de la
      * API): crítico < 25 %, bajo < 50, bueno < 75, lleno ≥ 75. Los
      * malos se salen del azul a propósito, para que se vean. */
-    --emb-critico: #d4572b;
+    --emb-critico: #c35028; /* contraste AA (auditoría 6-12-2026); antes #d4572b */
     --emb-bajo: #e3a21a;
     --emb-bueno: #2b93d1;
     --emb-lleno: #0f4f8a;
 }
 
 .emb-componente .estado-CRITICO, .embalses .estado-CRITICO { --emb-estado: var(--emb-critico); }
-.emb-componente .estado-BAJO, .embalses .estado-BAJO { --emb-estado: var(--emb-bajo); }
-.emb-componente .estado-BUENO, .embalses .estado-BUENO { --emb-estado: var(--emb-bueno); }
+.emb-componente .estado-BAJO, .embalses .estado-BAJO { --emb-estado: var(--emb-bajo); --emb-estado-texto: #10202e; }
+.emb-componente .estado-BUENO, .embalses .estado-BUENO { --emb-estado: var(--emb-bueno); --emb-estado-texto: #10202e; }
 .emb-componente .estado-LLENO, .embalses .estado-LLENO { --emb-estado: var(--emb-lleno); }
 
 
@@ -145,7 +145,7 @@
 .emb-estado {
     display: inline-block;
     padding: 2px 8px;
-    color: var(--emb-blanco);
+    color: var(--emb-estado-texto, var(--emb-blanco));
     background: var(--emb-estado, var(--emb-texto-tenue));
     border-radius: 999px;
     font-size: 11px;

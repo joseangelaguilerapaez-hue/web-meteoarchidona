@@ -17,7 +17,7 @@
 import {
     pedir, crear, aviso, prepararRaiz, titulo, pie, selectorPunto, leerPunto, svg, leyenda, fechaLarga,
     textoError, MESES
-} from "./comun.js?v=20261206-contraste1";
+} from "./comun.js?v=20261206-contraste2";
 
 
 /* El ancho del dibujo es el del hueco, para que los textos se lean igual en el móvil. */
