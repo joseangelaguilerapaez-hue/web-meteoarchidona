@@ -131,6 +131,7 @@ let opacidadRadar=.82;
 let capasRadarActuales={};
 
 let capaRayosActual=null;
+let capaEstaciones=null;
 let claveRayosActual=null;
 
 let leyendaSeguimiento=null;
@@ -1343,6 +1344,10 @@ function crearPanelesMapa(){
   [
    "localidadesPane",
    620
+  ],
+  [
+   "estacionesPane",
+   640
   ]
  ];
 
@@ -2988,6 +2993,71 @@ async function mostrarRadares(
 /* =========================================================
    RAYOS
    ========================================================= */
+
+/*
+ * Lluvia de las estaciones propias (visores/lluvia-estaciones.js).
+ * Va aparte de la línea de tiempo: es el dato de ahora.
+ */
+function actualizarSelectorEstaciones(){
+
+ const boton=
+  elemento(
+   "capa-estaciones"
+  );
+
+ if(
+  !boton||
+  !capaEstaciones
+ ){
+  return;
+ }
+
+ const activa=
+  capaEstaciones.estaActiva();
+
+ boton.classList.toggle(
+  "activa",
+  activa
+ );
+
+ boton.setAttribute(
+  "aria-pressed",
+  String(
+   activa
+  )
+ );
+
+ boton.querySelector(
+  ".selector-capa-estado"
+ ).textContent=
+  activa
+   ?"Activa"
+   :"Oculta";
+}
+
+function crearCapaEstaciones(){
+
+ /* Sin este añadido, el visor sigue funcionando. */
+ if(
+  !window.LluviaEstaciones
+ ){
+  return;
+ }
+
+ capaEstaciones=
+  window.LluviaEstaciones.crear(
+   mapa,
+   {
+    panel:"estacionesPane",
+    alCambiar:
+     actualizarSelectorEstaciones
+   }
+  );
+
+ capaEstaciones.activar(
+  true
+ );
+}
 
 function actualizarSelectorRayos(){
  const boton=
@@ -4748,6 +4818,16 @@ function instalarEventos(){
   );
  }
 
+ elemento(
+  "capa-estaciones"
+ )?.addEventListener(
+  "click",
+  ()=>
+   capaEstaciones?.activar(
+    !capaEstaciones.estaActiva()
+   )
+ );
+
  Object.entries(
   FONDOS
  ).forEach(
@@ -4847,6 +4927,7 @@ function iniciar(){
 
  actualizarLeyendaSeguimiento();
 
+ crearCapaEstaciones();
  instalarEventos();
 
  requestAnimationFrame(
