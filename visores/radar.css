@@ -199,6 +199,7 @@ box-shadow:0 0 10px var(--capa-color)
 .selector-capa-radar{--capa-color:#36d5ff}
 .selector-capa-satelite{--capa-color:#9b7cff}
 .selector-capa-rayos{--capa-color:#f0a500}
+.selector-capa-estaciones{--capa-color:#4ade80}
 
 .selector-capa-estado{
 font-size:6px;
@@ -883,13 +884,13 @@ display:none
 /* =========================================================
    PANTALLAS ANCHAS
 
-   Desde 900 px (tableta apaisada) sobra sitio de lado y falta de alto:
+   Desde 960 px (tableta apaisada) sobra sitio de lado y falta de alto:
    las filas de FONDO y CAPAS se ponen una al lado de la otra en vez de
    apiladas, y sus botones caben en una sola línea. El mapa gana unos
    90 px.
    ========================================================= */
 
-@media(min-width:900px){
+@media(min-width:960px){
 
 .visor{
 grid-template-columns:minmax(0,1fr) auto;
@@ -922,6 +923,31 @@ flex:1 1 auto
 .selector-capa{
 flex:1 1 0;
 white-space:nowrap
+}
+
+/* Cada capa, según su texto: «Estaciones» no cabe en un tercio. */
+.selector-capa{flex:1 0 auto}
+
+}
+
+/* Hasta 1199 px las dos filas juntas no caben con todo el texto y una
+   pisaría a la otra: se quita el «Activa / Oculta» de cada capa, que ya
+   se distingue por el color del botón. */
+
+@media(min-width:960px) and (max-width:1199px){
+
+.selector-capa-estado{display:none}
+
+.selector-fondos,
+.selector-capas{gap:8px;padding-left:8px;padding-right:8px}
+
+.selector-fondos-controles,
+.selector-capas-controles{gap:5px}
+
+.selector-fondo,
+.selector-capa{
+padding-left:7px;
+padding-right:7px
 }
 
 }
@@ -969,3 +995,60 @@ min-height:260px
  font-size:.85em;
 }
 
+/* =========================================================
+   LLUVIA DE LAS ESTACIONES (lluvia-estaciones.js)
+   ========================================================= */
+
+.marca-estacion{pointer-events:auto;cursor:pointer}
+.marca-estacion-llueve{animation:marca-llueve 1.6s ease-in-out infinite}
+
+@keyframes marca-llueve{
+50%{stroke-width:7;stroke-opacity:.55}
+}
+
+@media (prefers-reduced-motion:reduce){
+.marca-estacion-llueve{animation:none}
+}
+
+.leaflet-popup{position:absolute;margin-bottom:18px}
+
+.leaflet-popup-content-wrapper{
+border:1px solid var(--border);
+border-radius:9px;
+background:rgba(7,20,31,.97);
+color:var(--text);
+box-shadow:0 4px 18px rgba(0,0,0,.5)
+}
+
+.leaflet-popup-content{
+max-height:225px;
+margin:10px 32px 10px 13px;
+overflow-y:auto;
+font-size:11px;
+line-height:1.4
+}
+
+.leaflet-popup-tip-container{display:none}
+
+.leaflet-container a.leaflet-popup-close-button{
+position:absolute;
+top:0;
+right:0;
+width:32px;
+height:32px;
+color:var(--muted);
+font-size:18px;
+line-height:32px;
+text-align:center;
+text-decoration:none
+}
+
+.lluvia-estacion+.lluvia-estacion{
+margin-top:6px;
+padding-top:6px;
+border-top:1px solid var(--border)
+}
+
+.lluvia-estacion-nombre{font-weight:700}
+.lluvia-estacion-llueve .lluvia-estacion-estado{color:var(--cyan);font-weight:600}
+.lluvia-estacion-hora{color:var(--muted);font-size:9px}
