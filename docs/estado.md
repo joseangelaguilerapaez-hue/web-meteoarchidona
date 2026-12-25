@@ -105,6 +105,8 @@ comprobado en meteoarchidona.com.
 
 ## En construcción / abierto
 
+- Didáctica · Glosario (José, 29-11-2026; `docs/didactica.md` de la API), en el VPS desde el 03-12-2026 (`25e185b`, PR #230): página `/didactica` con pestañas (de momento Glosario), gama «Pizarra y tiza», entrada del menú delante de Información, componentes `glosario`, `glosario-termino` y `glosario-del-dia`, dibujos de isobaras, frentes y niveles de nubes, y Administración → Didáctica (términos, revisión, categorías e imágenes). `/didactica` en `.htaccess`, sitemap (con permiso de José) y Nginx. Oculta hasta su lanzamiento del 26-12-2026 a las 08:00. Falta: revisión de José de la letra A, el resto de letras y las pestañas «Fenómenos explicados» y «Leer mapas».
+
 - Lanzamientos escalonados (`js/lanzamientos.js`, `docs/novedades-y-avisos.md`; API `docs/lanzamientos.md`), publicados el 15-11-2026: 15 secciones y pestañas ocultas que salen cada 3 días a las 08:00, del 18-11 (semáforo de alertas) al 30-12 (El Olivar), con su novedad programada, marca de obras el primer día y panel «Lanzamientos» en Administración. Comprobado en la web: menú reducido, «Próximamente» en /sol y la pestaña Estacional escondida. Pendiente: ver salir el primero el 18-11 y, al terminar, pasarlo a Hecho.
 
 - Gráficas en Actualidad (rama `feature/actualidad-graficas`, 29 oct, elegidas por José): debajo de los timelapses, «El Silo frente a Los Llanos» con dos estadísticas del catálogo, `SILO_LLANOS_TEMPERATURA_7D` y `SILO_LLANOS_MAXIMAS_MINIMAS_30D` (esta solo la gráfica, `data-presentacion="GRAFICA"`), y enlace a «Más estadísticas». Las monta `js/estadisticas-incrustadas.js`, pieza reutilizable para los futuros dashboards: un `data-estadistica="CODIGO"` por hueco; la sección sigue oculta si no llega ninguna. Las ve cualquier visitante. **Necesita antes el PR #56 de la API** (pedir por código) desplegado.
@@ -259,3 +261,4 @@ comprobado en meteoarchidona.com.
 - 2026-11-30 · Vídeo «La quincena con Yoseba» de la tendencia de 15 días en Modelos numéricos (`cf019f2`, PR #233) en el VPS, con la migración 0083 de la API aplicada.
 - 2026-11-30 · José ve en la web el vídeo «La quincena con Yoseba» de Modelos numéricos y lo da por bueno.
 - 2026-12-01 · Vídeos del presentador y de la quincena en 16:9 con botón de pantalla completa (PR #236 y #237) en el VPS (`1960858`).
+- 2026-12-03 · Didáctica · Glosario (PR #230) en el VPS (`25e185b`): `/didactica` dada de alta en Nginx; la API (0084) cargó la letra A como borradores.
