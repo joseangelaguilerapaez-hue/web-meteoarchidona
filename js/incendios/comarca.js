@@ -14,7 +14,7 @@
 
 import {
     pedirRiesgo, crear, aviso, prepararRaiz, titulo, pie, casilla, leyenda, diaCorto, diaLargo, textoError
-} from "./comun.js?v=20261115-incendios1";
+} from "./comun.js?v=20261206-contraste1";
 
 
 function porFecha(lista) {

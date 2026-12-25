@@ -19,7 +19,7 @@
 import {
     pedir, crear, aviso, prepararRaiz, titulo, pie, pastillaNivel,
     granos, fechaLarga, horaActualizacion, NOMBRES_NIVEL, FUENTE_MODELO
-} from "./comun.js?v=20261106-polen1";
+} from "./comun.js?v=20261206-contraste1";
 
 
 export function rutaPrevision(raiz) {

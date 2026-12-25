@@ -27,7 +27,7 @@ import {
     pedir, pedirPlayas, crear, aviso, vaciar, prepararRaiz, titulo, pie, conSelector, apuntarEnDireccion,
     buscadorPlayas, nombrePlaya, metros, segundos, grados, kmh, kilometros, hora, diaDe, nombreDia, fechaLarga,
     flecha, colorOla, pastillaEstado, textoAlerta, horaActualizacion, CITA
-} from "./comun.js?v=20261118-costas1";
+} from "./comun.js?v=20261206-contraste1";
 
 
 function tarjetaDia(dia, elegido, alElegir) {

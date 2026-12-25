@@ -16,7 +16,7 @@
  * 15-11-2026), así se ve igual en la página que en un dashboard.
  */
 
-const HOJA = "/css/incendios-componentes.css?v=20261115-incendios1";
+const HOJA = "/css/incendios-componentes.css?v=20261206-contraste1";
 
 const CACHE_MS = 15 * 60 * 1000;
 
@@ -139,14 +139,34 @@ export function esHoy(texto, hoy) {
    ------------------------------------------------------------ */
 
 /* Texto oscuro sobre colores claros y claro sobre oscuros. */
+/*
+ * Tinta clara u oscura sobre el color de un nivel: la que más contraste
+ * da según la fórmula de WCAG. La de antes (brillo > 55 %) dejaba
+ * texto claro sobre el verde de «Muy bajo», con un contraste de 2,9
+ * (auditoría del 6-12-2026).
+ */
+const TINTA_OSCURA = "#1a1210";
+const TINTA_CLARA = "#fff6ee";
+
+function luminancia(hex) {
+    const limpio = hex.replace("#", "");
+    const canal = (i) => {
+        const v = parseInt(limpio.slice(i, i + 2), 16) / 255;
+        return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;
+    };
+    return 0.2126 * canal(0) + 0.7152 * canal(2) + 0.0722 * canal(4);
+}
+
+function contraste(a, b) {
+    const [x, y] = [luminancia(a), luminancia(b)];
+    return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05);
+}
+
 export function tintaSobre(color) {
-    if (!color) return "";
-    const limpio = color.replace("#", "");
-    const r = parseInt(limpio.slice(0, 2), 16);
-    const g = parseInt(limpio.slice(2, 4), 16);
-    const b = parseInt(limpio.slice(4, 6), 16);
-    const luz = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
-    return luz > 0.55 ? "#1a1210" : "#fff6ee";
+    if (!/^#?[0-9a-f]{6}$/i.test(color || "")) return "";
+    return contraste(color, TINTA_OSCURA) >= contraste(color, TINTA_CLARA)
+        ? TINTA_OSCURA
+        : TINTA_CLARA;
 }
 
 /* Casilla con el color de un nivel ({nivel, nombre, color}). */

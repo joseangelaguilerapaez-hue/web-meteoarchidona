@@ -25,7 +25,7 @@
 import {
     pedir, crear, aviso, prepararRaiz, titulo, pie, metros, segundos, grados, colorOla, cargarLeaflet,
     hora, enlaceFicha, NOMBRES_ESTADO, TRAMOS_OLA, SIN_DATO, CITA
-} from "./comun.js?v=20261118-costas1";
+} from "./comun.js?v=20261206-contraste1";
 
 
 const FONDO = {

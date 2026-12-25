@@ -20,12 +20,12 @@
  * api-meteoarchidona.
  */
 
-import {montarPolenHoy} from "./polen/hoy.js?v=20261106-polen1";
-import {montarPolenPrevision} from "./polen/prevision.js?v=20261106-polen1";
-import {montarPolenSemana} from "./polen/semana.js?v=20261106-polen1";
-import {montarPolenSerie} from "./polen/serie.js?v=20261106-polen1";
-import {montarPolenCalendario} from "./polen/calendario.js?v=20261106-polen1";
-import {pedir, crear, pastillaNivel, granos} from "./polen/comun.js?v=20261106-polen1";
+import {montarPolenHoy} from "./polen/hoy.js?v=20261206-contraste1";
+import {montarPolenPrevision} from "./polen/prevision.js?v=20261206-contraste1";
+import {montarPolenSemana} from "./polen/semana.js?v=20261206-contraste1";
+import {montarPolenSerie} from "./polen/serie.js?v=20261206-contraste1";
+import {montarPolenCalendario} from "./polen/calendario.js?v=20261206-contraste1";
+import {pedir, crear, pastillaNivel, granos} from "./polen/comun.js?v=20261206-contraste1";
 
 
 export const COMPONENTES_POLEN = {

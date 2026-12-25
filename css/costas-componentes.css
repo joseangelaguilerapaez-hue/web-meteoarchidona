@@ -40,11 +40,12 @@
     --cos-arena-clara: #f6eedc;
     --cos-arena: #e9d8b4;
     --cos-arena-oscura: #c9a26a;
+    --cos-arena-texto: #86642f; /* arena para letras: la oscura daba 2,4 sobre blanco */
     --cos-coral: #d9694a;
 
     --cos-texto: #14324a;
     --cos-texto-suave: #456779;
-    --cos-texto-tenue: #7e95a2;
+    --cos-texto-tenue: #5a7280; /* antes #7e95a2: contraste 3,1 (auditoría 6-12-2026) */
     --cos-borde: #d4e7e8;
     --cos-borde-fuerte: #a7cfd2;
 
@@ -225,7 +226,7 @@
 }
 
 .cos-provincia-nombre {
-    color: var(--cos-arena-oscura);
+    color: var(--cos-arena-texto);
     font-family: "JetBrains Mono", monospace;
     font-size: 11px;
     font-weight: 600;

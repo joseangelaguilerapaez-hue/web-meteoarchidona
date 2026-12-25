@@ -14,7 +14,7 @@
 
 import {
     pedir, crear, aviso, prepararRaiz, titulo, pie, metros, grados, colorOla, CITA
-} from "./comun.js?v=20261118-costas1";
+} from "./comun.js?v=20261206-contraste1";
 
 
 export async function montarResumenCostas(raiz) {

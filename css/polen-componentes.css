@@ -60,6 +60,10 @@
     --pol-medio: #d9ae26;
     --pol-alto: #d47a27;
     --pol-extremo: #a8361f;
+
+    /* Tinta sobre los niveles claros (nulo, bajo, medio y alto): el
+     * blanco no llegaba al contraste mínimo (auditoría del 6-12-2026). */
+    --pol-tinta: #1f140c;
 }
 
 .pol-componente .nivel-NULO, .polen .nivel-NULO { --pol-nivel: var(--pol-nulo); }
@@ -159,8 +163,11 @@
     white-space: nowrap;
 }
 
-.pol-nivel.nivel-MEDIO {
-    color: var(--pol-raiz);
+.pol-nivel.nivel-NULO,
+.pol-nivel.nivel-BAJO,
+.pol-nivel.nivel-MEDIO,
+.pol-nivel.nivel-ALTO {
+    color: var(--pol-tinta);
 }
 
 
@@ -320,8 +327,11 @@
     text-align: center;
 }
 
-.pol-prevision td.nivel-MEDIO {
-    color: var(--pol-raiz);
+.pol-prevision td.nivel-NULO,
+.pol-prevision td.nivel-BAJO,
+.pol-prevision td.nivel-MEDIO,
+.pol-prevision td.nivel-ALTO {
+    color: var(--pol-tinta);
 }
 
 .pol-prevision td small {

@@ -12,7 +12,7 @@
 
 import {
     pedir, crear, aviso, prepararRaiz, casilla, tintaSobre, textoError, PAGINA, CITA_AEMET
-} from "./comun.js?v=20261115-incendios1";
+} from "./comun.js?v=20261206-contraste1";
 
 
 export async function montarResumenIncendios(raiz) {
