@@ -161,7 +161,7 @@ const MARCADO = `
 
 const URL_API = window.API_BASE || "/api";
 
-// Las mismas claves que usa js/administracion.js.
+// Las mismas claves que usa js/administracion/api.js.
 const CLAVE_TOKEN = "meteoarchidona_admin_token";
 const CLAVE_EXPIRACION = "meteoarchidona_admin_expira_en";
 

@@ -33,7 +33,7 @@ compilación. Lo que sigue es limpieza, rendimiento y orden, no averías.
 
 ### 1. Código muerto: `js/actualidad.js` y `js/administracion.js`
 
-- [ ] Hecho
+- [x] Hecho (6-12-2026): borrados, comentarios corregidos y la prueba mira `actualidad/principal.js`.
 
 Son 61 KB y 85 KB. Desde que se partieron en `js/actualidad/` y `js/administracion/` ninguna página
 los carga (último cambio, 16 oct). Solo los nombran comentarios en `js/api.js`, `js/lluvia.js`,
@@ -89,7 +89,7 @@ menos batería y datos móviles para el visitante.
 
 ### 5. Imágenes pesadas
 
-- [ ] Hecho
+- [ ] Hecho. En parte (6-12-2026): `logo-estaciones.png` borrado y `logo-camaras.png` a 512 px y 53 KB, con versión nueva. Queda `logo-meteoarchidona.png`.
 
 | Fichero | Tamaño | Uso |
 | --- | --- | --- |

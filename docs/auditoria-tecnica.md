@@ -124,8 +124,8 @@ quien rechace una escritura sea PostgreSQL. 975 pruebas pasan.
   su configuración no está en el repositorio. Las pruebas, sin embargo,
   siguen comprobándolo, así que documenta reglas que no están en vigor.
 
-- [ ] Reducir `logo-camaras.png` o servirlo en tamaño de pantalla
-- [ ] Decidir qué hacer con `logo-estaciones.png` (borrar o usar)
+- [x] Reducir `logo-camaras.png` o servirlo en tamaño de pantalla (6-12-2026: 512 px, 53 KB)
+- [x] Decidir qué hacer con `logo-estaciones.png` (borrar o usar) (6-12-2026: borrado)
 - [ ] Decidir el futuro del `.htaccess`: guardarlo como documentación o
       sustituirlo por la configuración real de nginx
 

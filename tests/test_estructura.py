@@ -194,8 +194,8 @@ class TestPaginas(unittest.TestCase):
                     continue
                 self.assertTrue("js/lluvia.js" in texto, "falta js/lluvia.js")
                 if nombre(pagina) in CON_LLUVIA_PROPIA:
-                    self.assertLess(texto.find("js/actualidad.js"), texto.find("js/lluvia.js"),
-                                    "lluvia.js tiene que ir detrás de actualidad.js")
+                    self.assertLess(texto.find("js/actualidad/principal.js"), texto.find("js/lluvia.js"),
+                                    "lluvia.js tiene que ir detrás de actualidad/principal.js")
                     self.assertFalse("css/lluvia.css" in texto,
                                      "Actualidad tiene su propia hoja de lluvia; no debe cargar lluvia.css")
                 else:
@@ -461,7 +461,7 @@ class TestDirectoConInstrumentos(unittest.TestCase):
 
     def test_el_visor_carga_la_hoja_nueva(self):
         self.assertIn(
-            "visor-video.css?v=20261118-giro1",
+            "visor-video.css?v=20261206-limpieza1",
             leer(RAIZ / "visores" / "video.html"),
         )
 
